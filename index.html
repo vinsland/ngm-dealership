@@ -484,7 +484,28 @@
     const vehicles = [
       { id: "bmw-x7-avx7m", seoPath: "inventory/2020-bmw-x7-xdrive40i/", stock: "AVX7M", vin: "5UXCW2C00L9C91488", year: 2020, make: "BMW", model: "X7 xDrive40i", trim: "Sport Utility 4D", body: "SUV", price: 33950, miles: 719, drivetrain: "AWD", color: "Black", badge: "Luxury SUV", images: ["assets/inventory/bmw-x7/01-front-three-quarter.jpg?v=1"], description: "A full-size BMW luxury SUV with xDrive all-wheel drive, three-row versatility, and a clean reported accident history.", features: ["AutoCheck score 93", "0 reported accidents", "2 reported owners", "Odometer assured", "Title brand assured", "xDrive all-wheel drive", "Stock AVX7M"] },
       { id: "bmw-x3-avda1126x3", seoPath: "inventory/2020-bmw-x3-sdrive30i/", stock: "AVDA1126X3", vin: "5UXTY3C07L9C76180", year: 2020, make: "BMW", model: "X3 sDrive30i", trim: "Sport Utility 4D", body: "SUV", price: null, miles: 32300, drivetrain: "RWD", color: "Not listed", badge: "Low Mileage", images: [], description: "A low-mileage BMW X3 with rear-wheel drive and a clean reported accident history. Contact NGM Motors for current pricing.", features: ["AutoCheck score 92", "0 reported accidents", "2 reported owners", "Odometer assured", "Title brand assured", "Stock AVDA1126X3"] },
-      { id: "bmw-x7-mhrvr1126", seoPath: "inventory/2020-bmw-x7-xdrive40i-mhrvr1126/", stock: "MHRVR1126", vin: "5UXCW2C06L9B60209", year: 2020, make: "BMW", model: "X7 xDrive40i", trim: "Sport Utility 4D", body: "SUV", price: null, miles: 94720, drivetrain: "AWD", color: "White", badge: "One Owner", images: [], description: "A one-owner BMW X7 with xDrive all-wheel drive, three-row versatility, and no reported accidents. Contact NGM Motors for current pricing.", features: ["AutoCheck score 93", "0 reported accidents", "1 reported owner", "Odometer assured", "Title brand assured", "xDrive all-wheel drive", "Stock MHRVR1126"] }
+      { id: "bmw-x7-mhrvr1126", seoPath: "inventory/2020-bmw-x7-xdrive40i-mhrvr1126/", stock: "MHRVR1126", vin: "5UXCW2C06L9B60209", year: 2020, make: "BMW", model: "X7 xDrive40i", trim: "Sport Utility 4D", body: "SUV", price: null, miles: 94720, drivetrain: "AWD", color: "White", badge: "One Owner", images: [
+        "assets/inventory/bmw-x7-mhrvr1126/01-front-three-quarter.jpg?v=1",
+        "assets/inventory/bmw-x7-mhrvr1126/02-driver-side-three-quarter.jpg?v=1",
+        "assets/inventory/bmw-x7-mhrvr1126/03-front-passenger-three-quarter.jpg?v=1",
+        "assets/inventory/bmw-x7-mhrvr1126/04-driver-profile.jpg?v=1",
+        "assets/inventory/bmw-x7-mhrvr1126/05-rear-driver-profile.jpg?v=1",
+        "assets/inventory/bmw-x7-mhrvr1126/06-rear-passenger-profile.jpg?v=1",
+        "assets/inventory/bmw-x7-mhrvr1126/07-front.jpg?v=1",
+        "assets/inventory/bmw-x7-mhrvr1126/08-passenger-profile.jpg?v=1",
+        "assets/inventory/bmw-x7-mhrvr1126/09-rear-passenger-three-quarter.jpg?v=1",
+        "assets/inventory/bmw-x7-mhrvr1126/10-rear.jpg?v=1",
+        "assets/inventory/bmw-x7-mhrvr1126/11-driver-profile-close.jpg?v=1",
+        "assets/inventory/bmw-x7-mhrvr1126/12-front-close.jpg?v=1",
+        "assets/inventory/bmw-x7-mhrvr1126/13-driver-interior.jpg?v=1",
+        "assets/inventory/bmw-x7-mhrvr1126/14-surround-view-camera.jpg?v=1",
+        "assets/inventory/bmw-x7-mhrvr1126/15-panoramic-roof.jpg?v=1",
+        "assets/inventory/bmw-x7-mhrvr1126/16-wheel.jpg?v=1",
+        "assets/inventory/bmw-x7-mhrvr1126/17-second-row.jpg?v=1",
+        "assets/inventory/bmw-x7-mhrvr1126/18-third-row.jpg?v=1",
+        "assets/inventory/bmw-x7-mhrvr1126/19-cargo-seats-up.jpg?v=1",
+        "assets/inventory/bmw-x7-mhrvr1126/20-cargo-seats-folded.jpg?v=1"
+      ], description: "A one-owner BMW X7 with xDrive all-wheel drive, three-row versatility, and no reported accidents. Contact NGM Motors for current pricing.", features: ["AutoCheck score 93", "0 reported accidents", "1 reported owner", "Odometer assured", "Title brand assured", "xDrive all-wheel drive", "Panoramic roof", "Surround-view camera", "Stock MHRVR1126"] }
     ];
 
     vehicles.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));

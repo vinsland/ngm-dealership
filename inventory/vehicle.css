@@ -30,5 +30,9 @@ h1 { margin:0 0 8px; font-size:clamp(38px,5vw,62px); line-height:1; letter-spaci
 .details { border-top:1px solid var(--line); padding:58px 0; }
 .details h2 { font-size:32px; }
 .details ul { display:grid; grid-template-columns:1fr 1fr; gap:12px 30px; padding-left:20px; color:var(--muted); }
+.gallery { border-top:1px solid var(--line); padding:58px 0; }
+.gallery h2 { font-size:32px; }
+.gallery-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
+.gallery-grid img { width:100%; aspect-ratio:4/3; object-fit:cover; border:1px solid var(--line); border-radius:10px; background:var(--panel); }
 footer { border-top:1px solid var(--line); padding:28px 0; color:var(--muted); font-size:13px; }
-@media (max-width:760px) { .nav a:not(.button){display:none}.vehicle{grid-template-columns:1fr}.content{align-self:auto}.details ul{grid-template-columns:1fr}.specs{grid-template-columns:1fr} }
+@media (max-width:760px) { .nav a:not(.button){display:none}.vehicle{grid-template-columns:1fr}.content{align-self:auto}.details ul{grid-template-columns:1fr}.specs{grid-template-columns:1fr}.gallery-grid{grid-template-columns:repeat(2,1fr)} }
