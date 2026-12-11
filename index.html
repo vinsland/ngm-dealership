@@ -3,23 +3,24 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Shop carefully selected pre-owned vehicles from NGM Motors in Los Angeles. View details, explore inventory, and contact our team.">
+  <meta name="description" content="Shop carefully selected pre-owned vehicles from NGM in Los Angeles. View details, explore inventory, and contact our team.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://ngm.fndmycar.com/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="NGM Motors">
-  <meta property="og:title" content="NGM Motors | Quality Pre-Owned Cars in Los Angeles">
-  <meta property="og:description" content="Shop carefully selected pre-owned cars and SUVs from NGM Motors in Los Angeles.">
+  <meta property="og:site_name" content="NGM">
+  <meta property="og:title" content="NGM | Quality Pre-Owned Cars in Los Angeles">
+  <meta property="og:description" content="Shop carefully selected pre-owned cars and SUVs from NGM in Los Angeles.">
   <meta property="og:url" content="https://ngm.fndmycar.com/">
-  <meta property="og:image" content="https://ngm.fndmycar.com/assets/inventory/bmw-x7/01-front-three-quarter.jpg?v=1">
+  <meta property="og:image" content="https://ngm.fndmycar.com/assets/inventory/bmw-x7-avx7m/01-front-three-quarter.jpg?v=2">
   <meta name="twitter:card" content="summary_large_image">
-  <title>NGM Motors | Quality Pre-Owned Cars in Los Angeles</title>
+  <title>NGM | Quality Pre-Owned Cars in Los Angeles</title>
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
     "@type": "AutoDealer",
     "@id": "https://ngm.fndmycar.com/#dealer",
-    "name": "NGM Motors",
+    "name": "NGM",
+    "alternateName": "New Generation Motors",
     "url": "https://ngm.fndmycar.com/",
     "telephone": "+1-818-423-3683",
     "priceRange": "$$",
@@ -38,13 +39,13 @@
   {
     "@context": "https://schema.org",
     "@type": "ItemList",
-    "name": "NGM Motors Used Vehicle Inventory",
+    "name": "NGM Used Vehicle Inventory",
     "numberOfItems": 3,
     "itemListOrder": "https://schema.org/ItemListOrderDescending",
     "itemListElement": [
       {"@type":"ListItem","position":1,"name":"2020 BMW X7 xDrive40i","url":"https://ngm.fndmycar.com/inventory/2020-bmw-x7-xdrive40i/"},
-      {"@type":"ListItem","position":2,"name":"2020 BMW X3 sDrive30i","url":"https://ngm.fndmycar.com/inventory/2020-bmw-x3-sdrive30i/"},
-      {"@type":"ListItem","position":3,"name":"2020 BMW X7 xDrive40i","url":"https://ngm.fndmycar.com/inventory/2020-bmw-x7-xdrive40i-mhrvr1126/"}
+      {"@type":"ListItem","position":2,"name":"2020 BMW X7 xDrive40i","url":"https://ngm.fndmycar.com/inventory/2020-bmw-x7-xdrive40i-mhrvr1126/"},
+      {"@type":"ListItem","position":3,"name":"2020 BMW X3 sDrive30i","url":"https://ngm.fndmycar.com/inventory/2020-bmw-x3-sdrive30i/"}
     ]
   }
   </script>
@@ -186,9 +187,10 @@
     .hero-inventory-item:hover .hero-inventory-image { transform: scale(1.035); }
     .hero-inventory-placeholder { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at 70% 15%, rgba(214,255,79,.22), transparent 36%), linear-gradient(145deg, #303037, #111114); color: rgba(255,255,255,.08); font-size: 100px; font-weight: 950; letter-spacing: -.08em; }
     .hero-inventory-item::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(8,8,10,.25) 55%, rgba(8,8,10,.96) 100%); }
-    .hero-inventory-copy { position: relative; z-index: 1; display: grid; width: 100%; gap: 6px; padding: 24px; }
-    .hero-inventory-copy span { max-width: 85%; font-size: 21px; font-weight: 850; line-height: 1.15; text-shadow: 0 2px 16px rgba(0,0,0,.7); }
-    .hero-inventory-copy strong { color: var(--accent); font-size: 29px; white-space: nowrap; text-shadow: 0 2px 16px rgba(0,0,0,.7); }
+    .hero-inventory-copy { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto; width: 100%; gap: 4px 18px; align-items: end; padding: 24px; }
+    .hero-inventory-name { font-size: 21px; font-weight: 850; line-height: 1.15; text-shadow: 0 2px 16px rgba(0,0,0,.7); }
+    .hero-inventory-meta { color: rgba(255,255,255,.78); font-size: 13px; font-weight: 750; text-shadow: 0 2px 16px rgba(0,0,0,.8); }
+    .hero-inventory-copy strong { grid-column: 2; grid-row: 1 / 3; align-self: end; color: var(--accent); font-size: 29px; white-space: nowrap; text-shadow: 0 2px 16px rgba(0,0,0,.7); }
     .hero-carousel-controls { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
     .hero-carousel-button { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: rgba(255,255,255,.055); color: var(--text); font-size: 18px; }
     .hero-carousel-dots { display: flex; justify-content: center; gap: 7px; }
@@ -227,8 +229,11 @@
     .vehicle-placeholder-mark { display: block; margin-bottom: 8px; color: rgba(255,255,255,.08); font-size: clamp(58px,8vw,94px); font-weight: 950; line-height: .9; letter-spacing: -.08em; }
     .vehicle-placeholder-name { color: var(--muted); font-size: 12px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
     .vehicle-badge { position: absolute; left: 14px; top: 14px; border-radius: 999px; background: var(--accent); color: var(--ink); padding: 7px 11px; font-size: 10px; font-weight: 950; letter-spacing: .08em; text-transform: uppercase; }
-    .vehicle-image-price { position: absolute; right: 14px; top: 14px; border: 1px solid rgba(255,255,255,.18); border-radius: 9px; background: rgba(11,11,13,.9); color: var(--accent); padding: 8px 12px; font-size: 19px; font-weight: 950; line-height: 1; letter-spacing: -.02em; box-shadow: 0 8px 24px rgba(0,0,0,.3); backdrop-filter: blur(10px); }
-    .photo-count { position: absolute; right: 14px; bottom: 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(11,11,13,.75); padding: 6px 10px; font-size: 11px; backdrop-filter: blur(10px); }
+    .vehicle-preview-info { position: absolute; right: 0; bottom: 0; left: 0; z-index: 1; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 3px 12px; align-items: end; padding: 56px 16px 16px; background: linear-gradient(transparent,rgba(8,8,10,.94)); }
+    .vehicle-preview-name { overflow: hidden; font-size: 18px; font-weight: 900; line-height: 1.15; text-overflow: ellipsis; white-space: nowrap; }
+    .vehicle-preview-meta { color: rgba(255,255,255,.76); font-size: 12px; font-weight: 750; }
+    .vehicle-preview-price { grid-column: 2; grid-row: 1 / 3; align-self: end; color: var(--accent); font-size: 21px; font-weight: 950; white-space: nowrap; }
+    .photo-count { position: absolute; z-index: 2; right: 14px; top: 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(11,11,13,.78); padding: 6px 10px; font-size: 11px; backdrop-filter: blur(10px); }
     .vehicle-body { padding: 20px; }
     .vehicle-title-row { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
     .vehicle-title { margin-bottom: 5px; font-size: 21px; line-height: 1.15; }
@@ -356,9 +361,9 @@
 <body>
   <header class="site-header">
     <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="NGM Motors home">
+      <a class="brand" href="#top" aria-label="NGM home">
         <span class="brand-mark">NG</span>
-        <span><span class="brand-name">NGM Motors</span><span class="brand-note">Powered by FindMyCar LA</span></span>
+        <span><span class="brand-name">NGM</span><span class="brand-note">New Generation Motors</span></span>
       </a>
       <nav class="nav" aria-label="Main navigation">
         <a href="#inventory">Inventory</a><a href="financing.html">Financing</a><a href="#why-us">Why NGM</a><a href="#contact">Contact</a>
@@ -456,13 +461,13 @@
           <label class="field field-full">How can we help?<textarea name="message" placeholder="I'd like to schedule a viewing..."></textarea></label>
           <button class="button button-primary" type="submit">Send My Request</button>
           <p id="formSuccess" class="form-success">Thanks - we received your request and will be in touch shortly.</p>
-          <p class="form-note">By submitting, you agree that NGM Motors may contact you about your request.</p>
+          <p class="form-note">By submitting, you agree that NGM may contact you about your request.</p>
         </form>
       </div>
     </section>
   </main>
 
-  <footer class="footer"><div class="container footer-inner"><span>&copy; 2026 NGM Motors. 6829 Lankershim Blvd, STE 116, North Hollywood, CA 91605.</span><span class="footer-links"><a href="financing.html">Financing</a><a href="https://fndmycar.com/privacy.html">Privacy</a><a href="#inventory">Inventory</a></span></div></footer>
+  <footer class="footer"><div class="container footer-inner"><span>&copy; 2026 NGM. 6829 Lankershim Blvd, STE 116, North Hollywood, CA 91605.</span><span class="footer-links"><a href="financing.html">Financing</a><a href="https://fndmycar.com/privacy.html">Privacy</a><a href="#inventory">Inventory</a></span></div></footer>
 
   <div id="vehicleModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
     <div class="modal-card">
@@ -482,8 +487,29 @@
 
   <script>
     const vehicles = [
-      { id: "bmw-x7-avx7m", seoPath: "inventory/2020-bmw-x7-xdrive40i/", stock: "AVX7M", vin: "5UXCW2C00L9C91488", year: 2020, make: "BMW", model: "X7 xDrive40i", trim: "Sport Utility 4D", body: "SUV", price: 33950, miles: 719, drivetrain: "AWD", color: "Black", badge: "Luxury SUV", images: ["assets/inventory/bmw-x7/01-front-three-quarter.jpg?v=1"], description: "A full-size BMW luxury SUV with xDrive all-wheel drive, three-row versatility, and a clean reported accident history.", features: ["AutoCheck score 93", "0 reported accidents", "2 reported owners", "Odometer assured", "Title brand assured", "xDrive all-wheel drive", "Stock AVX7M"] },
-      { id: "bmw-x3-avda1126x3", seoPath: "inventory/2020-bmw-x3-sdrive30i/", stock: "AVDA1126X3", vin: "5UXTY3C07L9C76180", year: 2020, make: "BMW", model: "X3 sDrive30i", trim: "Sport Utility 4D", body: "SUV", price: null, miles: 32300, drivetrain: "RWD", color: "Black", badge: "Low Mileage", images: [
+      { id: "bmw-x7-avx7m", seoPath: "inventory/2020-bmw-x7-xdrive40i/", stock: "AVX7M", vin: "5UXCW2C00L9C91488", year: 2020, make: "BMW", model: "X7 xDrive40i", trim: "Sport Utility 4D", body: "SUV", price: 31475, miles: 719, drivetrain: "AWD", color: "Black", badge: "Luxury SUV", images: [
+        "assets/inventory/bmw-x7-avx7m/01-front-three-quarter.jpg?v=2",
+        "assets/inventory/bmw-x7-avx7m/02-driver-profile.jpg?v=2",
+        "assets/inventory/bmw-x7-avx7m/03-headlight-detail.jpg?v=2",
+        "assets/inventory/bmw-x7-avx7m/04-front-three-quarter-alt.jpg?v=2",
+        "assets/inventory/bmw-x7-avx7m/05-driver-side-profile.jpg?v=2",
+        "assets/inventory/bmw-x7-avx7m/06-rear-driver-three-quarter.jpg?v=2",
+        "assets/inventory/bmw-x7-avx7m/07-rear-passenger-three-quarter.jpg?v=2",
+        "assets/inventory/bmw-x7-avx7m/08-rear.jpg?v=2",
+        "assets/inventory/bmw-x7-avx7m/09-passenger-side-profile.jpg?v=2",
+        "assets/inventory/bmw-x7-avx7m/10-front.jpg?v=2",
+        "assets/inventory/bmw-x7-avx7m/11-driver-interior.jpg?v=2",
+        "assets/inventory/bmw-x7-avx7m/12-cockpit.jpg?v=2",
+        "assets/inventory/bmw-x7-avx7m/13-instrument-cluster.jpg?v=2",
+        "assets/inventory/bmw-x7-avx7m/14-rear-cabin.jpg?v=2",
+        "assets/inventory/bmw-x7-avx7m/15-front-seats-panoramic-roof.jpg?v=2",
+        "assets/inventory/bmw-x7-avx7m/16-dashboard-steering.jpg?v=2",
+        "assets/inventory/bmw-x7-avx7m/17-door-controls.jpg?v=2",
+        "assets/inventory/bmw-x7-avx7m/18-rear-climate-controls.jpg?v=2",
+        "assets/inventory/bmw-x7-avx7m/19-second-row.jpg?v=2",
+        "assets/inventory/bmw-x7-avx7m/20-center-console.jpg?v=2"
+      ], description: "A full-size BMW luxury SUV with xDrive all-wheel drive, three-row versatility, and a clean reported accident history.", features: ["AutoCheck score 93", "0 reported accidents", "2 reported owners", "Odometer assured", "Title brand assured", "xDrive all-wheel drive", "Panoramic roof", "Stock AVX7M"] },
+      { id: "bmw-x3-avda1126x3", seoPath: "inventory/2020-bmw-x3-sdrive30i/", stock: "AVDA1126X3", vin: "5UXTY3C07L9C76180", year: 2020, make: "BMW", model: "X3 sDrive30i", trim: "Sport Utility 4D", body: "SUV", price: 23550, miles: 32300, drivetrain: "RWD", color: "Black", badge: "Low Mileage", images: [
         "assets/inventory/bmw-x3-avda1126x3/01-front-three-quarter.jpg?v=1",
         "assets/inventory/bmw-x3-avda1126x3/02-front-driver-three-quarter.jpg?v=1",
         "assets/inventory/bmw-x3-avda1126x3/03-front.jpg?v=1",
@@ -504,8 +530,8 @@
         "assets/inventory/bmw-x3-avda1126x3/18-surround-view-camera.jpg?v=1",
         "assets/inventory/bmw-x3-avda1126x3/19-wheel.jpg?v=1",
         "assets/inventory/bmw-x3-avda1126x3/20-cargo-area.jpg?v=1"
-      ], description: "A low-mileage black BMW X3 with rear-wheel drive, a light interior, and a clean reported accident history. Contact NGM Motors for current pricing.", features: ["AutoCheck score 92", "0 reported accidents", "2 reported owners", "Odometer assured", "Title brand assured", "Surround-view camera", "Stock AVDA1126X3"] },
-      { id: "bmw-x7-mhrvr1126", seoPath: "inventory/2020-bmw-x7-xdrive40i-mhrvr1126/", stock: "MHRVR1126", vin: "5UXCW2C06L9B60209", year: 2020, make: "BMW", model: "X7 xDrive40i", trim: "Sport Utility 4D", body: "SUV", price: null, miles: 94720, drivetrain: "AWD", color: "White", badge: "One Owner", images: [
+      ], description: "A low-mileage black BMW X3 with rear-wheel drive, a light interior, and a clean reported accident history.", features: ["AutoCheck score 92", "0 reported accidents", "2 reported owners", "Odometer assured", "Title brand assured", "Surround-view camera", "Stock AVDA1126X3"] },
+      { id: "bmw-x7-mhrvr1126", seoPath: "inventory/2020-bmw-x7-xdrive40i-mhrvr1126/", stock: "MHRVR1126", vin: "5UXCW2C06L9B60209", year: 2020, make: "BMW", model: "X7 xDrive40i", trim: "Sport Utility 4D", body: "SUV", price: 29450, miles: 94720, drivetrain: "AWD", color: "White", badge: "One Owner", images: [
         "assets/inventory/bmw-x7-mhrvr1126/01-front-three-quarter.jpg?v=1",
         "assets/inventory/bmw-x7-mhrvr1126/02-driver-side-three-quarter.jpg?v=1",
         "assets/inventory/bmw-x7-mhrvr1126/03-front-passenger-three-quarter.jpg?v=1",
@@ -526,7 +552,7 @@
         "assets/inventory/bmw-x7-mhrvr1126/18-third-row.jpg?v=1",
         "assets/inventory/bmw-x7-mhrvr1126/19-cargo-seats-up.jpg?v=1",
         "assets/inventory/bmw-x7-mhrvr1126/20-cargo-seats-folded.jpg?v=1"
-      ], description: "A one-owner BMW X7 with xDrive all-wheel drive, three-row versatility, and no reported accidents. Contact NGM Motors for current pricing.", features: ["AutoCheck score 93", "0 reported accidents", "1 reported owner", "Odometer assured", "Title brand assured", "xDrive all-wheel drive", "Panoramic roof", "Surround-view camera", "Stock MHRVR1126"] }
+      ], description: "A one-owner BMW X7 with xDrive all-wheel drive, three-row versatility, and no reported accidents.", features: ["AutoCheck score 93", "0 reported accidents", "1 reported owner", "Odometer assured", "Title brand assured", "xDrive all-wheel drive", "Panoramic roof", "Surround-view camera", "Stock MHRVR1126"] }
     ];
 
     vehicles.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
@@ -573,7 +599,7 @@
         const media = vehicle.images.length
           ? `<img class="hero-inventory-image" src="${vehicle.images[0]}" alt="${vehicle.year} ${vehicle.make} ${vehicle.model}">`
           : `<div class="hero-inventory-placeholder" aria-hidden="true">${vehicle.make.slice(0, 3).toUpperCase()}</div>`;
-        return `<a class="hero-inventory-item" href="${listingUrl(vehicle.id)}" data-details="${vehicle.id}">${media}<span class="hero-inventory-copy"><span>${vehicle.year} ${vehicle.make} ${vehicle.model}</span><strong>${money(vehicle.price)}</strong></span></a>`;
+        return `<a class="hero-inventory-item" href="${listingUrl(vehicle.id)}" data-details="${vehicle.id}">${media}<span class="hero-inventory-copy"><span class="hero-inventory-name">${vehicle.year} ${vehicle.make} ${vehicle.model}</span><span class="hero-inventory-meta">${number(vehicle.miles)} miles</span><strong>${money(vehicle.price)}</strong></span></a>`;
       }).join("");
       dots.innerHTML = vehicles.map((vehicle, dotIndex) => `<button class="hero-carousel-dot${dotIndex === 0 ? " active" : ""}" type="button" data-carousel-index="${dotIndex}" aria-label="Show ${vehicle.year} ${vehicle.make} ${vehicle.model}"></button>`).join("");
 
@@ -608,7 +634,7 @@
           ? `<img class="vehicle-image" src="${vehicle.images[0]}" alt="${vehicle.year} ${vehicle.make} ${vehicle.model}">`
           : `<div class="vehicle-placeholder"><div class="vehicle-placeholder-inner"><span class="vehicle-placeholder-mark">${vehicle.make.slice(0, 3).toUpperCase()}</span><span class="vehicle-placeholder-name">Photos coming soon</span></div></div>`;
         const href = listingUrl(vehicle.id);
-        card.innerHTML = `<a class="vehicle-image-wrap" href="${href}" data-details="${vehicle.id}">${media}<span class="vehicle-badge">${vehicle.badge}</span><strong class="vehicle-image-price">${money(vehicle.price)}</strong><span class="photo-count">${vehicle.images.length ? `${vehicle.images.length} photo${vehicle.images.length === 1 ? "" : "s"}` : "Details"}</span></a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">${vehicle.year} ${vehicle.make} ${vehicle.model}</h3><p class="vehicle-trim">${vehicle.trim}</p></div><strong class="vehicle-price">${money(vehicle.price)}</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>${vehicle.miles == null ? "Contact us" : `${number(vehicle.miles)} mi`}</strong></div><div class="spec"><span>Stock</span><strong>${vehicle.stock}</strong></div><div class="spec"><span>Body</span><strong>${vehicle.body}</strong></div></div><div class="card-actions"><a class="button button-ghost" href="${href}" data-details="${vehicle.id}">View Details</a><button class="button button-primary" type="button" data-inquire="${vehicle.id}">I'm Interested</button></div></div>`;
+        card.innerHTML = `<a class="vehicle-image-wrap" href="${href}" data-details="${vehicle.id}">${media}<span class="vehicle-badge">${vehicle.badge}</span><span class="photo-count">${vehicle.images.length ? `${vehicle.images.length} photo${vehicle.images.length === 1 ? "" : "s"}` : "Details"}</span><span class="vehicle-preview-info"><span class="vehicle-preview-name">${vehicle.year} ${vehicle.make} ${vehicle.model}</span><span class="vehicle-preview-meta">${number(vehicle.miles)} miles</span><strong class="vehicle-preview-price">${money(vehicle.price)}</strong></span></a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">${vehicle.year} ${vehicle.make} ${vehicle.model}</h3><p class="vehicle-trim">${vehicle.trim}</p></div><strong class="vehicle-price">${money(vehicle.price)}</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>${vehicle.miles == null ? "Contact us" : `${number(vehicle.miles)} mi`}</strong></div><div class="spec"><span>Stock</span><strong>${vehicle.stock}</strong></div><div class="spec"><span>Body</span><strong>${vehicle.body}</strong></div></div><div class="card-actions"><a class="button button-ghost" href="${href}" data-details="${vehicle.id}">View Details</a><button class="button button-primary" type="button" data-inquire="${vehicle.id}">I'm Interested</button></div></div>`;
         grid.appendChild(card);
       });
     }
@@ -636,7 +662,7 @@
       if (!activeVehicle) return;
       galleryIndex = 0;
       if (updateUrl) setListingUrl(id);
-      document.title = `${activeVehicle.year} ${activeVehicle.make} ${activeVehicle.model} | NGM Motors`;
+      document.title = `${activeVehicle.year} ${activeVehicle.make} ${activeVehicle.model} | NGM`;
       document.querySelector("#modalBadge").textContent = activeVehicle.badge;
       document.querySelector("#modalTitle").textContent = `${activeVehicle.year} ${activeVehicle.make} ${activeVehicle.model}`;
       document.querySelector("#modalTrim").textContent = activeVehicle.trim;
@@ -686,7 +712,7 @@
     document.querySelector("#fullscreenPrev").addEventListener("click", () => changePhoto(-1));
     document.querySelector("#fullscreenNext").addEventListener("click", () => changePhoto(1));
     document.querySelector("#shareListing").addEventListener("click", async () => {
-      const shareData = { title: `${activeVehicle.year} ${activeVehicle.make} ${activeVehicle.model} | NGM Motors`, text: `${activeVehicle.year} ${activeVehicle.make} ${activeVehicle.model} - ${money(activeVehicle.price)}`, url: listingUrl(activeVehicle.id, true) };
+      const shareData = { title: `${activeVehicle.year} ${activeVehicle.make} ${activeVehicle.model} | NGM`, text: `${activeVehicle.year} ${activeVehicle.make} ${activeVehicle.model} - ${money(activeVehicle.price)}`, url: listingUrl(activeVehicle.id, true) };
       const status = document.querySelector("#shareStatus");
       try {
         if (navigator.share) await navigator.share(shareData); else { await navigator.clipboard.writeText(shareData.url); status.textContent = "Listing link copied."; }
