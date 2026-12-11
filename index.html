@@ -248,6 +248,17 @@
     .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .card-actions .button { min-height: 43px; padding: 0 14px; font-size: 13px; }
     .empty { grid-column: 1/-1; border: 1px dashed var(--line); border-radius: var(--radius); padding: 54px 20px; color: var(--muted); text-align: center; }
+    .auction-request { padding: 0 0 92px; }
+    .auction-panel { position: relative; display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: center; overflow: hidden; border: 1px solid rgba(214,255,79,.25); border-radius: 20px; background: radial-gradient(circle at 8% 10%,rgba(214,255,79,.16),transparent 34%),linear-gradient(145deg,#202025,#111114); padding: 44px; box-shadow: var(--shadow); }
+    .auction-panel::after { content: "NGM"; position: absolute; top: -54px; left: -18px; color: rgba(255,255,255,.025); font-size: 190px; font-weight: 950; letter-spacing: -.09em; pointer-events: none; }
+    .auction-copy { position: relative; z-index: 1; }
+    .auction-copy h2 { max-width: 560px; font-size: clamp(34px,4vw,54px); }
+    .auction-copy > p:not(.kicker) { max-width: 540px; margin: 20px 0; color: var(--muted); font-size: 17px; }
+    .auction-benefits { display: grid; gap: 9px; margin: 24px 0 0; padding: 0; list-style: none; color: rgba(255,255,255,.82); font-size: 14px; }
+    .auction-benefits li::before { content: "\2713"; margin-right: 9px; color: var(--accent); font-weight: 950; }
+    .auction-form { position: relative; z-index: 1; }
+    .auction-form-title { grid-column: 1/-1; margin: 0 0 2px; font-size: 22px; }
+    .auction-form .form-success, .auction-form .form-note { grid-column: 1/-1; }
     .seo-links { border-top: 1px solid var(--line); }
     .seo-link-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 28px; }
     .seo-link-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 24px; transition: border-color .18s ease, transform .18s ease; }
@@ -335,6 +346,7 @@
       .vehicle-preview-price { grid-column: 1; grid-row: auto; font-size: 26px; line-height: 1.1; }
       .filters { grid-template-columns: 1fr 1fr; }
       .contact-grid { grid-template-columns: 1fr; }
+      .auction-panel { grid-template-columns: 1fr; gap: 32px; padding: 34px; }
       .modal-card { grid-template-columns: 1fr; }
       .modal-gallery { position: relative; min-height: 430px; }
     }
@@ -352,6 +364,9 @@
       .trust-grid { grid-template-columns: 1fr 1fr; }
       .trust-item { border-right: 0; }
       .section { padding: 64px 0; }
+      .auction-request { padding: 0 0 64px; }
+      .auction-panel { gap: 26px; border-radius: 14px; padding: 24px 18px; }
+      .auction-copy > p:not(.kicker) { font-size: 15px; }
       .section-head { align-items: stretch; flex-direction: column; }
       .inventory-grid, .process-grid, .seo-link-grid { grid-template-columns: 1fr; }
       .filters { grid-template-columns: 1fr 1fr; gap: 7px; padding: 8px; }
@@ -443,6 +458,35 @@
           <button id="clearFilters" class="button button-ghost" type="button">Clear</button>
         </div>
         <div id="inventoryGrid" class="inventory-grid"></div>
+      </div>
+    </section>
+
+    <section id="vehicle-search" class="auction-request" aria-labelledby="vehicle-search-title">
+      <div class="container">
+        <div class="auction-panel">
+          <div class="auction-copy">
+            <p class="kicker">NGM vehicle sourcing</p>
+            <h2 id="vehicle-search-title">Didn't find the right car?</h2>
+            <p>Tell us exactly what you are looking for. We will review available dealer-auction inventory and help you find a strong option that fits your needs and budget.</p>
+            <ul class="auction-benefits"><li>Personalized search based on your criteria</li><li>Access to available dealer-auction vehicles</li><li>Clear options before you make a decision</li></ul>
+          </div>
+          <form id="auctionForm" class="contact-form auction-form" action="https://formspree.io/f/mrededgd" method="POST">
+            <h3 class="auction-form-title">Tell us what you need</h3>
+            <input type="hidden" name="request_type" value="Auction Vehicle Request">
+            <input type="hidden" name="_subject" value="NGM Auction Vehicle Request">
+            <label class="field field-full">Make and Model<input name="make_model" type="text" placeholder="Example: BMW X5 or similar" required></label>
+            <label class="field">Budget<input name="budget" type="text" inputmode="numeric" placeholder="$30,000"></label>
+            <label class="field">Preferred Year<input name="year" type="text" inputmode="numeric" placeholder="2020 or newer"></label>
+            <label class="field">Maximum Mileage<input name="max_mileage" type="text" inputmode="numeric" placeholder="60,000 miles"></label>
+            <label class="field">Preferred Color<input name="color" type="text" placeholder="Black, white, flexible"></label>
+            <label class="field">Your Name<input name="name" type="text" placeholder="Full name" required></label>
+            <label class="field">Phone Number<input name="phone" type="tel" placeholder="(818) 555-0123" required></label>
+            <label class="field field-full">Additional Preferences<textarea name="preferences" placeholder="Trim, options, drivetrain, timing, or anything else that matters to you"></textarea></label>
+            <button class="button button-primary" type="submit">Start My Vehicle Search</button>
+            <p id="auctionFormSuccess" class="form-success" aria-live="polite">Thanks - we received your vehicle request and will be in touch shortly.</p>
+            <p class="form-note">Auction availability and pricing can change. NGM will contact you to review matching options.</p>
+          </form>
+        </div>
       </div>
     </section>
 
@@ -740,22 +784,26 @@
         if (navigator.share) await navigator.share(shareData); else { await navigator.clipboard.writeText(shareData.url); status.textContent = "Listing link copied."; }
       } catch (error) { if (error.name !== "AbortError") status.textContent = "Copy the listing URL from your browser's address bar."; }
     });
-    document.querySelector("#leadForm").addEventListener("submit", async event => {
-      event.preventDefault();
-      const form = event.currentTarget;
-      const success = document.querySelector("#formSuccess");
-      success.classList.remove("visible");
-      try {
-        const response = await fetch(form.action, { method: form.method, body: new FormData(form), headers: { Accept: "application/json" } });
-        if (!response.ok) throw new Error("Request failed");
-        success.textContent = "Thanks - we received your request and will be in touch shortly.";
-        success.classList.add("visible");
-        form.reset();
-      } catch (error) {
-        success.textContent = "We couldn't send your request. Please call or text us at (818) 423-3683.";
-        success.classList.add("visible");
-      }
-    });
+    function bindRequestForm(formId, successId) {
+      document.querySelector(formId).addEventListener("submit", async event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const success = document.querySelector(successId);
+        success.classList.remove("visible");
+        try {
+          const response = await fetch(form.action, { method: form.method, body: new FormData(form), headers: { Accept: "application/json" } });
+          if (!response.ok) throw new Error("Request failed");
+          success.textContent = "Thanks - we received your request and will be in touch shortly.";
+          success.classList.add("visible");
+          form.reset();
+        } catch (error) {
+          success.textContent = "We couldn't send your request. Please call or text us at (818) 423-3683.";
+          success.classList.add("visible");
+        }
+      });
+    }
+    bindRequestForm("#leadForm", "#formSuccess");
+    bindRequestForm("#auctionForm", "#auctionFormSuccess");
     initializeHeroCarousel();
     renderInventory();
     const requestedVehicle = new URLSearchParams(window.location.search).get("vehicle");
