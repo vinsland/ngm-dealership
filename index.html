@@ -355,8 +355,16 @@
       .header-inner { min-height: 68px; }
       .header-inner > .button { display: inline-flex; min-height: 42px; padding: 0 15px; font-size: 12px; }
       .brand-note { display: none; }
-      .hero-inner { gap: 38px; padding: 52px 0; }
-      .hero-visual { min-height: 380px; }
+      .hero-inner { gap: 16px; padding: 18px 0 24px; }
+      .hero-inner > div:first-child { min-height: 0; }
+      .hero .eyebrow, .hero-copy, .hero-actions, .hero-proof { display: none; }
+      .hero h1 { max-width: none; margin: 0; font-size: clamp(27px,8vw,36px); line-height: 1; letter-spacing: -.04em; }
+      .hero h1 br { display: none; }
+      .hero-visual { min-height: 420px; }
+      .hero-inventory { padding: 13px; }
+      .hero-inventory-label { margin: 0 4px 1px; }
+      .hero-carousel { min-height: 340px; touch-action: pan-y; }
+      .hero-inventory-item { min-height: 340px; }
       .hero-inventory-copy { gap: 6px; padding: 18px 20px 20px; background: rgba(8,8,10,.94); }
       .hero-inventory-name { font-size: 20px; }
       .hero-inventory-meta { color: rgba(255,255,255,.86); font-size: 14px; }
@@ -415,7 +423,7 @@
       <div class="container hero-inner">
         <div>
           <p class="eyebrow">Los Angeles pre-owned vehicles</p>
-          <h1>Good cars.<br>Clear answers.</h1>
+          <h1>Good cars.<br> Clear answers.</h1>
           <p class="hero-copy">A focused selection of quality pre-owned vehicles, presented with the details you need and none of the dealership runaround.</p>
           <div class="hero-actions">
             <a class="button button-primary" href="#inventory">Browse Inventory</a>
@@ -649,6 +657,7 @@
       const carousel = document.querySelector("#heroCarousel");
       let index = 0;
       let timer;
+      let swiped = false;
 
       document.querySelector("#heroInventoryLabel").textContent = `${vehicles.length} vehicles available`;
       track.innerHTML = vehicles.map(vehicle => {
@@ -670,10 +679,27 @@
       document.querySelector("#heroCarouselPrev").addEventListener("click", () => { show(index - 1); restart(); });
       document.querySelector("#heroCarouselNext").addEventListener("click", () => { show(index + 1); restart(); });
       dots.addEventListener("click", event => { const dot = event.target.closest("[data-carousel-index]"); if (dot) { show(Number(dot.dataset.carouselIndex)); restart(); } });
-      track.addEventListener("click", event => { const details = event.target.closest("[data-details]"); if (details) { event.preventDefault(); openModal(details.dataset.details); } });
+      track.addEventListener("click", event => { if (swiped) { event.preventDefault(); swiped = false; return; } const details = event.target.closest("[data-details]"); if (details) { event.preventDefault(); openModal(details.dataset.details); } });
+      bindHorizontalSwipe(carousel, direction => { swiped = true; show(index + direction); restart(); });
       carousel.addEventListener("mouseenter", () => window.clearInterval(timer));
       carousel.addEventListener("mouseleave", start);
       start();
+    }
+
+    function bindHorizontalSwipe(element, onSwipe) {
+      let startX = 0;
+      let startY = 0;
+      element.addEventListener("touchstart", event => {
+        const touch = event.changedTouches[0];
+        startX = touch.clientX;
+        startY = touch.clientY;
+      }, { passive: true });
+      element.addEventListener("touchend", event => {
+        const touch = event.changedTouches[0];
+        const deltaX = touch.clientX - startX;
+        const deltaY = touch.clientY - startY;
+        if (Math.abs(deltaX) >= 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) onSwipe(deltaX < 0 ? 1 : -1);
+      }, { passive: true });
     }
 
     function renderInventory() {
@@ -767,6 +793,8 @@
     document.querySelector("#galleryNext").addEventListener("click", () => changePhoto(1));
     document.querySelector("#fullscreenPrev").addEventListener("click", () => changePhoto(-1));
     document.querySelector("#fullscreenNext").addEventListener("click", () => changePhoto(1));
+    bindHorizontalSwipe(document.querySelector(".modal-gallery"), changePhoto);
+    bindHorizontalSwipe(fullscreenViewer, changePhoto);
     document.querySelector("#shareListing").addEventListener("click", async () => {
       const shareData = { title: `${activeVehicle.year} ${activeVehicle.make} ${activeVehicle.model} | NGM`, text: `${activeVehicle.year} ${activeVehicle.make} ${activeVehicle.model} - ${money(activeVehicle.price)}`, url: listingUrl(activeVehicle.id, true) };
       const status = document.querySelector("#shareStatus");
