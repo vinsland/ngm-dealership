@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title><%= h(vehicle_seo_title(vehicle)) %></title>
+  <meta name="description" content="<%= h(vehicle_seo_description(vehicle)) %>">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="<%= canonical_url(vehicle) %>">
+  <meta property="og:type" content="product">
+  <meta property="og:title" content="<%= h(vehicle_og_title(vehicle)) %>">
+  <meta property="og:description" content="<%= h(vehicle_og_description(vehicle)) %>">
+  <meta property="og:url" content="<%= canonical_url(vehicle) %>">
+  <meta property="og:image" content="<%= absolute_image_url(vehicle, 0) %>">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="../vehicle.css">
+  <script type="application/ld+json"><%= vehicle_json_ld(vehicle) %></script>
+  <script type="application/ld+json"><%= breadcrumb_json_ld(vehicle) %></script>
+</head>
+<body>
+  <header><div class="container header-inner"><a class="brand" href="/"><span class="mark">NG</span>NGM</a><nav class="nav"><a href="/#inventory">Inventory</a><a href="/financing.html">Financing</a><a class="button" href="tel:+18184233683">Call Now</a></nav></div></header>
+  <main class="container">
+    <nav class="crumbs"><a href="/">Home</a> / <a href="/#inventory">Inventory</a> / <%= h(short_name(vehicle)) %></nav>
+    <article class="vehicle">
+      <div class="photo"><img src="/<%= image_url(vehicle, 0) %>" alt="<%= h(vehicle_image_alt(vehicle, 0)) %>"></div>
+      <div class="content">
+        <p class="kicker"><%= vehicle["availability"] == "sold" ? "Sold" : h(vehicle["badge"]) %></p>
+        <h1><%= h(full_name(vehicle)) %></h1>
+        <p class="trim"><%= h(vehicle["configuration"]) %></p>
+        <p class="price"><%= vehicle["availability"] == "sold" ? "Sold" : money(vehicle["price"]) %></p>
+        <p class="description"><%= h(vehicle["description"]) %></p>
+        <div class="specs">
+          <div class="spec"><span>Mileage</span><strong><%= number(vehicle["mileage"]) %> miles</strong></div>
+          <div class="spec"><span>Stock</span><strong><%= h(vehicle["stockNumber"]) %></strong></div>
+          <div class="spec"><span>Drivetrain</span><strong><%= h(vehicle["drivetrain"]) %></strong></div>
+          <div class="spec"><span>Exterior</span><strong><%= h(vehicle["exteriorColor"]) %></strong></div>
+          <div class="spec"><span>VIN</span><strong><%= h(vehicle["vin"]) %></strong></div>
+          <div class="spec"><span>Status</span><strong><%= vehicle["availability"] == "sold" ? "Sold" : "Available" %></strong></div>
+        </div>
+<% if vehicle["availability"] == "active" -%>
+          <div class="actions"><a class="button" href="tel:+18184233683">Call (818) 423-3683</a><a class="button secondary" href="/#contact">Ask About This Vehicle</a></div>
+<% else -%>
+          <div class="actions"><a class="button" href="/#inventory">View Available Inventory</a></div>
+<% end -%>
+      </div>
+    </article>
+    <section class="details"><h2>Vehicle highlights</h2><ul><% vehicle["features"].each do |feature| %><li><%= h(feature) %></li><% end %></ul></section>
+    <section class="gallery"><h2><%= vehicle["photographs"].length %> vehicle photos</h2><div class="gallery-grid"><% vehicle["photographs"].each_index do |index| %><img src="/<%= image_url(vehicle, index) %>" alt="<%= h(vehicle_image_alt(vehicle, index)) %>"<%= index.zero? ? "" : " loading=\"lazy\"" %>><% end %></div></section>
+  </main>
+  <% if vehicle["availability"] == "active" %><a class="mobile-call" href="tel:+18184233683">Call NGM &middot; (818) 423-3683</a><% end %>
+  <footer><div class="container">NGM · 6829 Lankershim Blvd, STE 116, North Hollywood, CA 91605</div></footer>
+</body>
+</html>

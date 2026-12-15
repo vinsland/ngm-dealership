@@ -1,0 +1,226 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "cgi"
+require "erb"
+require "fileutils"
+require "json"
+require "optparse"
+require "pathname"
+
+Encoding.default_external = Encoding::UTF_8
+Encoding.default_internal = Encoding::UTF_8
+
+ROOT = Pathname.new(__dir__).join("..").expand_path
+
+class SiteGenerator
+  attr_reader :root, :output_root, :site, :inventory, :active_vehicles
+
+  def initialize(root: ROOT, output_root: ROOT)
+    @root = Pathname.new(root)
+    @output_root = Pathname.new(output_root)
+    @site = JSON.parse(root.join("data/site.json").read)
+    @inventory = JSON.parse(root.join("data/inventory.json").read).fetch("vehicles")
+    @active_vehicles = inventory.select { |vehicle| vehicle["availability"] == "active" }
+                                 .sort_by { |vehicle| [-vehicle.fetch("price"), vehicle.fetch("vin")] }
+  end
+
+  def generate
+    render_homepage
+    inventory.each { |vehicle| render_vehicle(vehicle) }
+    render_categories
+    render_sitemap
+  end
+
+  def h(value); CGI.escapeHTML(value.to_s); end
+  def number(value); value.to_i.to_s.reverse.scan(/.{1,3}/).join(",").reverse; end
+  def money(value); "$#{number(value)}"; end
+  def base_url; site.fetch("baseUrl").sub(%r{/$}, ""); end
+  def model_name(vehicle); "#{vehicle.fetch("model")} #{vehicle.fetch("trim")}".strip; end
+  def full_name(vehicle); "#{vehicle.fetch("year")} #{vehicle.fetch("make")} #{model_name(vehicle)}"; end
+  def short_name(vehicle); "#{vehicle.fetch("year")} #{vehicle.fetch("make")} #{vehicle.fetch("model")}"; end
+  def canonical_url(vehicle); "#{base_url}/#{vehicle.fetch("slug")}"; end
+  def vehicle_seo_title(vehicle); vehicle["availability"] == "sold" ? "#{full_name(vehicle)} Sold | NGM" : vehicle.dig("seo", "title"); end
+  def vehicle_seo_description(vehicle); vehicle["availability"] == "sold" ? "This #{full_name(vehicle)} has been sold. Browse current pre-owned vehicle inventory from NGM in North Hollywood, Los Angeles." : vehicle.dig("seo", "description"); end
+  def vehicle_og_title(vehicle); vehicle["availability"] == "sold" ? "#{full_name(vehicle)} - Sold" : vehicle.dig("seo", "ogTitle"); end
+  def vehicle_og_description(vehicle); vehicle["availability"] == "sold" ? "This vehicle has been sold. View currently available inventory from NGM." : vehicle.dig("seo", "ogDescription"); end
+
+  def safe_json(value)
+    JSON.generate(value)
+        .gsub("<", "\\u003c")
+        .gsub(">", "\\u003e")
+        .gsub("&", "\\u0026")
+        .gsub("\u2028", "\\u2028")
+        .gsub("\u2029", "\\u2029")
+  end
+
+  def image_url(vehicle, index)
+    path = "#{vehicle.fetch("imageDirectory")}/#{vehicle.fetch("photographs").fetch(index)}"
+    version = vehicle["imageVersion"]
+    version ? "#{path}?v=#{version}" : path
+  end
+
+  def absolute_image_url(vehicle, index); "#{base_url}/#{image_url(vehicle, index)}"; end
+
+  def vehicle_image_alt(vehicle, index)
+    descriptor = vehicle.fetch("photographs").fetch(index).sub(/\A\d+-/, "").sub(/\.jpg\z/i, "").tr("-", " ")
+    "#{vehicle.fetch("exteriorColor")} #{full_name(vehicle)} #{descriptor}"
+  end
+
+  def item_list_json
+    safe_json(
+      "@context" => "https://schema.org",
+      "@type" => "ItemList",
+      "name" => "NGM Used Vehicle Inventory",
+      "numberOfItems" => active_vehicles.length,
+      "itemListOrder" => "https://schema.org/ItemListOrderDescending",
+      "itemListElement" => active_vehicles.each_with_index.map do |vehicle, index|
+        { "@type" => "ListItem", "position" => index + 1, "name" => full_name(vehicle), "url" => canonical_url(vehicle) }
+      end
+    )
+  end
+
+  def homepage_cards
+    active_vehicles.map do |vehicle|
+      <<~HTML.chomp
+        <article class="vehicle-card"><a class="vehicle-image-wrap" href="/#{h(vehicle.fetch("slug"))}" data-details="#{h(vehicle.fetch("id"))}"><img class="vehicle-image" src="#{h(image_url(vehicle, 0))}" alt="#{h(full_name(vehicle))}"><span class="vehicle-badge">#{h(vehicle.fetch("badge"))}</span><span class="photo-count">#{vehicle.fetch("photographs").length} photos</span><span class="vehicle-preview-info"><span class="vehicle-preview-name">#{h(full_name(vehicle))}</span><span class="vehicle-preview-meta">#{number(vehicle.fetch("mileage"))} miles</span><strong class="vehicle-preview-price">#{money(vehicle.fetch("price"))}</strong></span></a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">#{h(full_name(vehicle))}</h3><p class="vehicle-trim">#{h(vehicle.fetch("configuration"))}</p></div><strong class="vehicle-price">#{money(vehicle.fetch("price"))}</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>#{number(vehicle.fetch("mileage"))} mi</strong></div><div class="spec"><span>Stock</span><strong>#{h(vehicle.fetch("stockNumber"))}</strong></div><div class="spec"><span>Body</span><strong>#{h(vehicle.fetch("bodyStyle"))}</strong></div></div><div class="card-actions"><a class="button button-ghost" href="/#{h(vehicle.fetch("slug"))}" data-details="#{h(vehicle.fetch("id"))}">View Details</a><button class="button button-primary" type="button" data-inquire="#{h(vehicle.fetch("id"))}">I'm Interested</button></div></div></article>
+      HTML
+    end.join("\n")
+  end
+
+  def javascript_inventory
+    payload = active_vehicles.map do |vehicle|
+      {
+        id: vehicle.fetch("id"), seoPath: vehicle.fetch("slug"), stock: vehicle.fetch("stockNumber"), vin: vehicle.fetch("vin"),
+        year: vehicle.fetch("year"), make: vehicle.fetch("make"), model: model_name(vehicle), trim: vehicle.fetch("configuration"),
+        body: vehicle.fetch("bodyStyle"), price: vehicle.fetch("price"), miles: vehicle.fetch("mileage"),
+        drivetrain: vehicle.fetch("drivetrain"), color: vehicle.fetch("exteriorColor"), badge: vehicle.fetch("badge"),
+        images: vehicle.fetch("photographs").each_index.map { |index| image_url(vehicle, index) },
+        description: vehicle.fetch("description"), features: vehicle.fetch("features") + ["Stock #{vehicle.fetch("stockNumber")}"]
+      }
+    end
+    safe_json(payload)
+  end
+
+  def vehicle_json_ld(vehicle)
+    offer = {
+      "@type" => "Offer", "price" => vehicle.fetch("price"), "priceCurrency" => "USD",
+      "availability" => vehicle["availability"] == "active" ? "https://schema.org/InStock" : "https://schema.org/SoldOut",
+      "url" => canonical_url(vehicle), "seller" => { "@id" => "#{base_url}/#dealer" }
+    }
+    safe_json(
+      "@context" => "https://schema.org", "@type" => "Vehicle", "name" => full_name(vehicle), "url" => canonical_url(vehicle),
+      "image" => vehicle.fetch("photographs").each_index.map { |index| absolute_image_url(vehicle, index) },
+      "description" => vehicle.fetch("description"), "sku" => vehicle.fetch("stockNumber"),
+      "vehicleIdentificationNumber" => vehicle.fetch("vin"),
+      "mileageFromOdometer" => { "@type" => "QuantitativeValue", "value" => vehicle.fetch("mileage"), "unitCode" => "SMI" },
+      "vehicleModelDate" => vehicle.fetch("year").to_s, "manufacturer" => { "@type" => "Organization", "name" => vehicle.fetch("make") },
+      "model" => model_name(vehicle), "vehicleConfiguration" => vehicle.fetch("configuration"),
+      "driveWheelConfiguration" => drive_schema(vehicle.fetch("drivetrain")), "color" => vehicle.fetch("exteriorColor"),
+      "itemCondition" => "https://schema.org/#{vehicle.fetch("condition")}", "offers" => offer
+    )
+  end
+
+  def breadcrumb_json_ld(vehicle)
+    safe_json(
+      "@context" => "https://schema.org", "@type" => "BreadcrumbList",
+      "itemListElement" => [
+        { "@type" => "ListItem", "position" => 1, "name" => "Home", "item" => "#{base_url}/" },
+        { "@type" => "ListItem", "position" => 2, "name" => "Inventory", "item" => "#{base_url}/#inventory" },
+        { "@type" => "ListItem", "position" => 3, "name" => full_name(vehicle), "item" => canonical_url(vehicle) }
+      ]
+    )
+  end
+
+  def drive_schema(drivetrain)
+    { "AWD" => "https://schema.org/AllWheelDriveConfiguration", "RWD" => "https://schema.org/RearWheelDriveConfiguration", "FWD" => "https://schema.org/FrontWheelDriveConfiguration" }.fetch(drivetrain, drivetrain)
+  end
+
+  def category_card(vehicle, category)
+    stock = category[:include_stock] ? " · Stock #{h(vehicle.fetch("stockNumber"))}" : ""
+    %(<a class="card" href="/#{h(vehicle.fetch("slug"))}"><img src="/#{h(image_url(vehicle, 0))}" alt="#{h(vehicle_image_alt(vehicle, 0))}"><div class="card-body"><h3>#{h(full_name(vehicle))}</h3><span class="price">#{money(vehicle.fetch("price"))}</span><p class="meta">#{number(vehicle.fetch("mileage"))} miles · #{h(vehicle.fetch("drivetrain"))}#{stock}</p></div></a>)
+  end
+
+  def category_json_ld(category)
+    category_vehicles = active_vehicles.select { |vehicle| category[:filter].call(vehicle) }
+    safe_json(
+      "@context" => "https://schema.org", "@graph" => [
+        { "@type" => "CollectionPage", "name" => category[:heading], "url" => category[:canonical], "description" => category[:schema_description], "isPartOf" => { "@id" => "#{base_url}/#dealer" } },
+        { "@type" => "ItemList", "numberOfItems" => category_vehicles.length, "itemListElement" => category_vehicles.each_with_index.map { |vehicle, index| { "@type" => "ListItem", "position" => index + 1, "name" => full_name(vehicle), "url" => canonical_url(vehicle) } } }
+      ]
+    )
+  end
+
+  private
+
+  def render_homepage
+    render("index.html.erb", "index.html")
+  end
+
+  def render_vehicle(vehicle)
+    render("vehicle.html.erb", "#{vehicle.fetch("slug")}index.html", vehicle: vehicle)
+  end
+
+  def render_categories
+    categories.each_value do |category|
+      vehicles = active_vehicles.select { |vehicle| category[:filter].call(vehicle) }
+      render("category.html.erb", "#{category[:path]}index.html", category: category, vehicles: vehicles)
+    end
+  end
+
+  def render_sitemap
+    sitemap_paths = site.fetch("staticSitemapUrls") + active_vehicles.map { |vehicle| vehicle.fetch("slug") }
+    render("sitemap.xml.erb", "sitemap.xml", sitemap_paths: sitemap_paths, base_url: base_url)
+  end
+
+  def render(template_name, destination, locals = {})
+    locals.each { |name, value| define_singleton_method(name) { value } }
+    template = root.join("templates", template_name).read(encoding: "UTF-8")
+    output = ERB.new(template, trim_mode: "-").result(binding)
+    destination_path = output_root.join(destination)
+    FileUtils.mkdir_p(destination_path.dirname)
+    destination_path.write(output, encoding: "UTF-8")
+  end
+
+  def categories
+    primary = active_vehicles.first
+    image = primary ? absolute_image_url(primary, 0) : "#{base_url}/assets/bmw-330i.png"
+    {
+      cars: {
+        path: "used-cars-los-angeles/", title: "Used Cars for Sale in Los Angeles | NGM",
+        description: "Shop current pre-owned vehicles at NGM in North Hollywood. Browse BMW X3 and BMW X7 inventory with mileage and pricing.",
+        canonical: "#{base_url}/used-cars-los-angeles/", og_description: "Browse current pre-owned BMW vehicles from NGM.", og_image: image,
+        crumb: "Used Cars in Los Angeles", eyebrow: "North Hollywood used car dealer", heading: "Used Cars for Sale in Los Angeles",
+        lead: "Explore our current pre-owned inventory with visible mileage, vehicle history highlights and available pricing.",
+        secondary_href: "/financing.html", secondary_text: "Apply for Financing",
+        inventory_heading: "Current inventory", inventory_copy: "Our current selection includes one BMW X3 and two BMW X7 SUVs.", include_stock: false,
+        schema_description: "Current pre-owned vehicles offered by NGM in North Hollywood, Los Angeles.",
+        supporting_html: "",
+        footer: "NGM · Used vehicles in North Hollywood and Los Angeles · (818) 423-3683", filter: ->(_vehicle) { true }
+      },
+      suvs: {
+        path: "used-suvs-los-angeles/", title: "Used SUVs for Sale in Los Angeles | NGM",
+        description: "Browse current used BMW SUVs for sale in Los Angeles. View prices, mileage and details at NGM in North Hollywood.",
+        canonical: "#{base_url}/used-suvs-los-angeles/", og_description: "Explore our current pre-owned BMW SUV inventory.", og_image: image,
+        crumb: "Used SUVs in Los Angeles", eyebrow: "Current BMW SUV inventory", heading: "Used SUVs for Sale in Los Angeles",
+        lead: "Compare our current BMW X3 and BMW X7 inventory with mileage, history details and available pricing.",
+        secondary_href: "tel:+18184233683", secondary_text: "Call (818) 423-3683",
+        inventory_heading: "Available used SUVs", inventory_copy: "Inventory is updated as vehicles arrive or sell. Contact us to confirm availability before visiting.", include_stock: true,
+        schema_description: "Current used BMW SUVs offered by NGM in North Hollywood, Los Angeles.",
+        supporting_html: "<div><h2>BMW X3 versatility</h2><p>The X3 offers compact luxury SUV practicality with useful cargo space and everyday maneuverability.</p></div><div><h2>BMW X7 space</h2><p>The X7 adds three-row flexibility, premium comfort and xDrive all-wheel drive.</p></div>",
+        footer: "NGM · Used SUVs in North Hollywood and Los Angeles · (818) 423-3683", filter: ->(vehicle) { vehicle["bodyStyle"] == "SUV" }
+      }
+    }
+  end
+end
+
+if $PROGRAM_NAME == __FILE__
+  options = { output: ROOT }
+  OptionParser.new do |parser|
+    parser.banner = "Usage: ruby scripts/generate_site.rb [--output PATH]"
+    parser.on("--output PATH", "Write generated files under PATH") { |path| options[:output] = Pathname.new(path).expand_path }
+  end.parse!
+
+  SiteGenerator.new(output_root: options[:output]).generate
+  puts "Generated site files in #{options[:output]}"
+end

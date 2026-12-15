@@ -1,0 +1,113 @@
+#!/usr/bin/env ruby
+# frozen_string_literal: true
+
+require "digest"
+require "fileutils"
+require "json"
+require "pathname"
+require "tmpdir"
+require_relative "generate_site"
+
+SOURCE_ROOT = Pathname.new(__dir__).join("..").expand_path
+
+def assert(condition, message)
+  raise "Build test failed: #{message}" unless condition
+end
+
+def write_inventory(path, inventory)
+  path.write(JSON.pretty_generate(inventory) + "\n")
+end
+
+def generate(source, output)
+  FileUtils.rm_rf(output)
+  FileUtils.mkdir_p(output)
+  SiteGenerator.new(root: source, output_root: output).generate
+end
+
+Dir.mktmpdir("ngm-lifecycle-source") do |source_dir|
+  source = Pathname.new(source_dir)
+  FileUtils.cp_r(SOURCE_ROOT.join("data"), source.join("data"))
+  FileUtils.cp_r(SOURCE_ROOT.join("templates"), source.join("templates"))
+
+  inventory_path = source.join("data/inventory.json")
+  inventory = JSON.parse(inventory_path.read)
+  original = Marshal.load(Marshal.dump(inventory))
+
+  Dir.mktmpdir("ngm-lifecycle-output") do |output_dir|
+    output = Pathname.new(output_dir)
+
+    # Add two same-model vehicles with different VIN-based URLs.
+    first_new = Marshal.load(Marshal.dump(inventory.fetch("vehicles").first))
+    first_new.merge!("vin" => "5UXCW2C00L9A10001", "stockNumber" => "FIXTURE1", "id" => "fixture-x7-1", "slugPolicy" => "vin", "slug" => "inventory/2020-bmw-x7-xdrive40i-l9a10001/", "price" => 32001)
+    second_new = Marshal.load(Marshal.dump(first_new))
+    second_new.merge!("vin" => "5UXCW2C00L9A10002", "stockNumber" => "FIXTURE2", "id" => "fixture-x7-2", "slug" => "inventory/2020-bmw-x7-xdrive40i-l9a10002/", "price" => 32002)
+    inventory["vehicles"].concat([first_new, second_new])
+    write_inventory(inventory_path, inventory)
+    generate(source, output)
+    homepage = output.join("index.html").read
+    sitemap = output.join("sitemap.xml").read
+    [first_new, second_new].each do |vehicle|
+      assert(output.join(vehicle["slug"], "index.html").file?, "new VDP was not generated")
+      assert(homepage.include?(vehicle["vin"]), "new vehicle missing from homepage data")
+      assert(sitemap.include?(vehicle["slug"]), "new active vehicle missing from sitemap")
+    end
+    assert(first_new["slug"] != second_new["slug"], "identical models collided on URL")
+
+    # Update all content types and photograph ordering.
+    updated = inventory.fetch("vehicles").find { |vehicle| vehicle["vin"] == original.fetch("vehicles").first["vin"] }
+    old_cover = updated["photographs"].first
+    new_cover = updated["photographs"][1]
+    updated["price"] = 30_123
+    updated["mileage"] = 72_456
+    updated["description"] = "Verified fixture description <script>alert('x')</script>"
+    updated["features"] = ["Fixture equipment"]
+    updated["photographs"] = [new_cover, old_cover] + updated["photographs"][2..]
+    write_inventory(inventory_path, inventory)
+    generate(source, output)
+    homepage = output.join("index.html").read
+    vdp = output.join(updated["slug"], "index.html").read
+    category = output.join("used-suvs-los-angeles/index.html").read
+    assert(homepage.include?("$30,123") && category.include?("$30,123") && vdp.include?("$30,123"), "price did not propagate")
+    assert(homepage.include?("72,456") && category.include?("72,456") && vdp.include?("72,456"), "mileage did not propagate")
+    assert(vdp.include?("Fixture equipment"), "equipment did not propagate")
+    assert(vdp.include?("&lt;script&gt;") && !vdp.include?("<script>alert"), "VDP content was not escaped")
+    assert(homepage.include?("\\u003cscript\\u003e") && vdp.include?("\\u003c/script\\u003e"), "embedded JSON was not safely encoded")
+    assert(vdp.index(new_cover) < vdp.index(old_cover), "photograph order did not propagate")
+    assert(homepage.include?(new_cover), "new cover photograph did not propagate")
+
+    # Sold state and restoration.
+    sold = updated
+    sold["availability"] = "sold"
+    sold["soldDate"] = "2026-12-14"
+    write_inventory(inventory_path, inventory)
+    generate(source, output)
+
+    homepage = output.join("index.html").read
+    sitemap = output.join("sitemap.xml").read
+    vdp = output.join(sold.fetch("slug"), "index.html").read
+
+    assert(!homepage.include?(sold.fetch("vin")), "sold VIN remains in homepage inventory")
+    assert(!sitemap.include?(sold.fetch("slug")), "sold URL remains in sitemap")
+    assert(vdp.include?("Sold"), "sold status is not visible on retained VDP")
+    assert(vdp.include?("https://schema.org/SoldOut"), "sold structured availability is missing")
+    assert(!vdp.include?("Ask About This Vehicle"), "sold VDP retains vehicle purchase CTA")
+    assert(!vdp.include?("mobile-call"), "sold VDP retains sticky vehicle call CTA")
+    assert(vdp.include?("View Available Inventory"), "sold VDP does not link to active inventory")
+
+    sold["availability"] = "active"
+    sold["soldDate"] = nil
+    write_inventory(inventory_path, inventory)
+    generate(source, output)
+    assert(output.join("index.html").read.include?(sold["vin"]), "restored vehicle missing from homepage")
+    assert(output.join("sitemap.xml").read.include?(sold["slug"]), "restored vehicle missing from sitemap")
+    assert(output.join(sold["slug"], "index.html").read.include?("https://schema.org/InStock"), "restored structured status is not active")
+
+    # Repeated builds must produce identical bytes.
+    first_hashes = Dir.glob("**/*", base: output).select { |path| File.file?(output.join(path)) }.sort.to_h { |path| [path, Digest::SHA256.file(output.join(path)).hexdigest] }
+    generate(source, output)
+    second_hashes = Dir.glob("**/*", base: output).select { |path| File.file?(output.join(path)) }.sort.to_h { |path| [path, Digest::SHA256.file(output.join(path)).hexdigest] }
+    assert(first_hashes == second_hashes, "repeated lifecycle build was not deterministic")
+  end
+end
+
+puts "Build lifecycle tests passed."

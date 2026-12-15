@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title><%= h(category[:title]) %></title>
+  <meta name="description" content="<%= h(category[:description]) %>">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="<%= category[:canonical] %>">
+  <meta property="og:type" content="website"><meta property="og:title" content="<%= h(category[:title]) %>"><meta property="og:description" content="<%= h(category[:og_description]) %>"><meta property="og:url" content="<%= category[:canonical] %>"><meta property="og:image" content="<%= category[:og_image] %>"><meta name="twitter:card" content="summary_large_image">
+  <link rel="stylesheet" href="/local.css">
+  <script type="application/ld+json"><%= category_json_ld(category) %></script>
+</head>
+<body>
+  <header><div class="container header-inner"><a class="brand" href="/"><span class="mark">NG</span>NGM</a><nav class="nav"><a href="/#inventory">Inventory</a><a href="/financing.html">Financing</a><a class="button" href="tel:+18184233683">Call Now</a></nav></div></header>
+  <main>
+    <section class="hero"><div class="container"><nav class="crumbs"><a href="/">Home</a> / <%= h(category[:crumb]) %></nav><p class="eyebrow"><%= h(category[:eyebrow]) %></p><h1><%= h(category[:heading]) %></h1><p class="lead"><%= h(category[:lead]) %></p><div class="actions"><a class="button" href="/#inventory">View All Inventory</a><a class="button secondary" href="<%= h(category[:secondary_href]) %>"><%= h(category[:secondary_text]) %></a></div></div></section>
+    <section class="section"><div class="container"><h2><%= h(category[:inventory_heading]) %></h2><p class="copy"><%= h(category[:inventory_copy]) %></p><div class="grid"><% vehicles.each do |vehicle| %><%= category_card(vehicle, category) %><% end %></div></div></section>
+<% unless category[:supporting_html].empty? -%>
+    <section class="section alt"><div class="container text-grid"><%= category[:supporting_html] %></div></section>
+<% end -%>
+  </main>
+  <footer><div class="container"><%= h(category[:footer]) %></div></footer>
+</body>
+</html>

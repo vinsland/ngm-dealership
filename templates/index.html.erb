@@ -1,0 +1,751 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Shop carefully selected pre-owned vehicles from NGM in Los Angeles. View details, explore inventory, and contact our team.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://ngm.fndmycar.com/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="NGM">
+  <meta property="og:title" content="NGM | Quality Pre-Owned Cars in Los Angeles">
+  <meta property="og:description" content="Shop carefully selected pre-owned cars and SUVs from NGM in Los Angeles.">
+  <meta property="og:url" content="https://ngm.fndmycar.com/">
+  <meta property="og:image" content="https://ngm.fndmycar.com/assets/inventory/bmw-x7-avx7m/01-front-three-quarter.jpg?v=2">
+  <meta name="twitter:card" content="summary_large_image">
+  <title>NGM | Quality Pre-Owned Cars in Los Angeles</title>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoDealer",
+    "@id": "https://ngm.fndmycar.com/#dealer",
+    "name": "NGM",
+    "alternateName": "New Generation Motors",
+    "url": "https://ngm.fndmycar.com/",
+    "telephone": "+1-818-423-3683",
+    "priceRange": "$$",
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "6829 Lankershim Blvd, STE 116",
+      "addressLocality": "North Hollywood",
+      "addressRegion": "CA",
+      "postalCode": "91605",
+      "addressCountry": "US"
+    },
+    "areaServed": ["Los Angeles", "North Hollywood", "San Fernando Valley"]
+  }
+  </script>
+  <script type="application/ld+json"><%= item_list_json %></script>
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --panel: #17171a;
+      --panel-2: #202024;
+      --text: #fff;
+      --muted: rgba(255,255,255,.66);
+      --faint: rgba(255,255,255,.42);
+      --line: rgba(255,255,255,.12);
+      --accent: #d6ff4f;
+      --ink: #111113;
+      --radius: 14px;
+      --shadow: 0 24px 70px rgba(0,0,0,.4);
+    }
+
+    * { box-sizing: border-box; }
+    [hidden] { display: none !important; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.5;
+    }
+    body.modal-open { overflow: hidden; }
+    a { color: inherit; text-decoration: none; }
+    button, input, select, textarea { font: inherit; }
+    button, select { cursor: pointer; }
+    img { display: block; max-width: 100%; }
+    h1, h2, h3, p { margin-top: 0; }
+    .container { width: min(1180px, calc(100% - 32px)); margin: 0 auto; }
+
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      border-bottom: 1px solid var(--line);
+      background: rgba(11,11,13,.86);
+      backdrop-filter: blur(18px);
+    }
+    .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 28px; min-height: 76px; }
+    .brand { display: flex; align-items: center; gap: 12px; }
+    .brand-mark {
+      display: grid;
+      width: 42px;
+      height: 42px;
+      place-items: center;
+      border-radius: 10px;
+      background: var(--accent);
+      color: var(--ink);
+      font-weight: 950;
+      letter-spacing: -.08em;
+    }
+    .brand-name { display: block; font-size: 18px; font-weight: 900; line-height: 1; }
+    .brand-note { display: block; margin-top: 4px; color: var(--faint); font-size: 11px; }
+    .nav { display: flex; gap: 28px; color: var(--muted); font-size: 14px; }
+    .nav a:hover { color: var(--text); }
+    .button {
+      display: inline-flex;
+      min-height: 48px;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border: 1px solid transparent;
+      border-radius: 999px;
+      padding: 0 22px;
+      font-weight: 850;
+      transition: transform .16s ease, background .16s ease, border-color .16s ease;
+    }
+    .button:hover { transform: translateY(-1px); }
+    .button-primary { background: var(--accent); color: var(--ink); }
+    .button-primary:hover { background: #e2ff76; }
+    .button-ghost { border-color: var(--line); background: rgba(255,255,255,.05); color: var(--text); }
+    .button-ghost:hover { background: rgba(255,255,255,.1); }
+
+    .hero {
+      position: relative;
+      overflow: hidden;
+      border-bottom: 1px solid var(--line);
+      background:
+        radial-gradient(circle at 12% 15%, rgba(214,255,79,.14), transparent 30%),
+        radial-gradient(circle at 86% 30%, rgba(125,211,252,.1), transparent 26%),
+        var(--bg);
+    }
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,.025) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.025) 1px, transparent 1px);
+      background-size: 54px 54px;
+      mask-image: linear-gradient(to bottom, #000, transparent 80%);
+      pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 56px; min-height: 680px; padding: 70px 0; }
+    .eyebrow { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 22px; color: var(--muted); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .1em; }
+    .eyebrow::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 18px var(--accent); }
+    h1 { max-width: 700px; margin-bottom: 24px; font-size: clamp(48px, 7.4vw, 86px); line-height: .95; letter-spacing: -.055em; }
+    .hero-copy { max-width: 620px; margin-bottom: 32px; color: var(--muted); font-size: 19px; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-proof { display: flex; flex-wrap: wrap; gap: 18px; margin-top: 30px; color: var(--faint); font-size: 13px; }
+    .hero-proof span { display: flex; align-items: center; gap: 7px; }
+    .hero-proof i { color: var(--accent); font-style: normal; }
+    .hero-visual { position: relative; min-height: 470px; }
+    .hero-car {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      box-shadow: var(--shadow);
+    }
+    .hero-inventory {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      align-content: center;
+      gap: 10px;
+      overflow: hidden;
+      border: 1px solid var(--line);
+      border-radius: 18px;
+      background:
+        radial-gradient(circle at 80% 10%, rgba(214,255,79,.16), transparent 34%),
+        linear-gradient(145deg, #242429, #111114);
+      padding: 32px;
+      box-shadow: var(--shadow);
+    }
+    .hero-inventory::before { content: "NGM"; position: absolute; right: -14px; top: -42px; color: rgba(255,255,255,.035); font-size: 180px; font-weight: 950; letter-spacing: -.09em; }
+    .hero-inventory-label { position: relative; margin-bottom: 6px; color: var(--accent); font-size: 11px; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
+    .hero-carousel { position: relative; min-height: 310px; overflow: hidden; border-radius: 12px; }
+    .hero-carousel-track { display: flex; height: 100%; transition: transform .45s ease; }
+    .hero-inventory-item { position: relative; display: flex; flex: 0 0 100%; align-items: flex-end; min-width: 100%; min-height: 310px; overflow: hidden; border: 1px solid var(--line); border-radius: 12px; background: #202024; color: var(--text); }
+    .hero-inventory-image { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s ease; }
+    .hero-inventory-item:hover .hero-inventory-image { transform: scale(1.035); }
+    .hero-inventory-placeholder { position: absolute; inset: 0; display: grid; place-items: center; background: radial-gradient(circle at 70% 15%, rgba(214,255,79,.22), transparent 36%), linear-gradient(145deg, #303037, #111114); color: rgba(255,255,255,.08); font-size: 100px; font-weight: 950; letter-spacing: -.08em; }
+    .hero-inventory-item::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 30%, rgba(8,8,10,.25) 55%, rgba(8,8,10,.96) 100%); }
+    .hero-inventory-copy { position: relative; z-index: 1; display: grid; grid-template-columns: 1fr auto; width: 100%; gap: 4px 18px; align-items: end; padding: 24px; }
+    .hero-inventory-name { font-size: 21px; font-weight: 850; line-height: 1.15; text-shadow: 0 2px 16px rgba(0,0,0,.7); }
+    .hero-inventory-meta { color: rgba(255,255,255,.78); font-size: 13px; font-weight: 750; text-shadow: 0 2px 16px rgba(0,0,0,.8); }
+    .hero-inventory-copy strong { grid-column: 2; grid-row: 1 / 3; align-self: end; color: var(--accent); font-size: 29px; white-space: nowrap; text-shadow: 0 2px 16px rgba(0,0,0,.7); }
+    .hero-carousel-controls { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
+    .hero-carousel-button { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: rgba(255,255,255,.055); color: var(--text); font-size: 18px; }
+    .hero-carousel-dots { display: flex; justify-content: center; gap: 7px; }
+    .hero-carousel-dot { width: 7px; height: 7px; border: 0; border-radius: 50%; background: rgba(255,255,255,.25); padding: 0; }
+    .hero-carousel-dot.active { background: var(--accent); }
+    .hero-card { position: absolute; right: -18px; bottom: 24px; width: min(310px, 78%); border: 1px solid var(--line); border-radius: var(--radius); background: rgba(15,15,17,.88); padding: 22px; backdrop-filter: blur(18px); box-shadow: var(--shadow); }
+    .hero-card-label { margin-bottom: 7px; color: var(--accent); font-size: 11px; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
+    .hero-card strong { display: block; margin-bottom: 3px; font-size: 22px; }
+    .hero-card p { margin: 0; color: var(--muted); font-size: 13px; }
+
+    .trust-strip { border-bottom: 1px solid var(--line); background: rgba(255,255,255,.035); }
+    .trust-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; padding: 22px 0; }
+    .trust-item { display: flex; align-items: center; gap: 10px; border-right: 1px solid var(--line); color: var(--muted); font-size: 13px; font-weight: 750; }
+    .trust-item:last-child { border-right: 0; }
+    .trust-icon { display: grid; width: 32px; height: 32px; flex: 0 0 auto; place-items: center; border-radius: 50%; background: rgba(214,255,79,.1); color: var(--accent); }
+
+    .section { padding: 92px 0; }
+    .section-head { display: flex; align-items: end; justify-content: space-between; gap: 30px; margin-bottom: 34px; }
+    .kicker { margin-bottom: 10px; color: var(--accent); font-size: 12px; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; }
+    h2 { margin-bottom: 0; font-size: clamp(36px, 5vw, 58px); line-height: 1; letter-spacing: -.04em; }
+    .section-note { max-width: 430px; margin: 0; color: var(--muted); }
+    .filters { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 8px; margin-bottom: 20px; border: 1px solid var(--line); border-radius: 11px; background: var(--panel); padding: 9px; }
+    .filters .button { min-height: 42px; padding: 0 17px; font-size: 13px; }
+    .control { width: 100%; min-height: 42px; border: 1px solid var(--line); border-radius: 8px; outline: 0; background: rgba(255,255,255,.055); color: var(--text); padding: 0 12px; font-size: 13px; }
+    .control:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(214,255,79,.1); }
+    select.control { appearance: none; }
+    select.control option { background: var(--panel); }
+    .inventory-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
+    .vehicle-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); transition: transform .18s ease, border-color .18s ease; }
+    .vehicle-card:hover { transform: translateY(-4px); border-color: rgba(214,255,79,.35); }
+    .vehicle-image-wrap { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--panel-2); cursor: pointer; }
+    .vehicle-image { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
+    .vehicle-card:hover .vehicle-image { transform: scale(1.025); }
+    .vehicle-placeholder { display: grid; width: 100%; height: 100%; place-items: center; background: radial-gradient(circle at 72% 18%, rgba(214,255,79,.18), transparent 32%), linear-gradient(145deg, #29292e, #121215); color: var(--text); text-align: center; }
+    .vehicle-placeholder::before { content: ""; position: absolute; inset: 18px; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; }
+    .vehicle-placeholder-inner { position: relative; z-index: 1; padding: 24px; }
+    .vehicle-placeholder-mark { display: block; margin-bottom: 8px; color: rgba(255,255,255,.08); font-size: clamp(58px,8vw,94px); font-weight: 950; line-height: .9; letter-spacing: -.08em; }
+    .vehicle-placeholder-name { color: var(--muted); font-size: 12px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
+    .vehicle-badge { position: absolute; left: 14px; top: 14px; border-radius: 999px; background: var(--accent); color: var(--ink); padding: 7px 11px; font-size: 10px; font-weight: 950; letter-spacing: .08em; text-transform: uppercase; }
+    .vehicle-preview-info { position: absolute; right: 0; bottom: 0; left: 0; z-index: 1; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 3px 12px; align-items: end; padding: 56px 16px 16px; background: linear-gradient(transparent,rgba(8,8,10,.94)); }
+    .vehicle-preview-name { overflow: visible; font-size: 18px; font-weight: 900; line-height: 1.15; text-overflow: clip; white-space: normal; }
+    .vehicle-preview-meta { color: rgba(255,255,255,.76); font-size: 12px; font-weight: 750; }
+    .vehicle-preview-price { grid-column: 2; grid-row: 1 / 3; align-self: end; color: var(--accent); font-size: 21px; font-weight: 950; white-space: nowrap; }
+    .photo-count { position: absolute; z-index: 2; right: 14px; top: 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(11,11,13,.78); padding: 6px 10px; font-size: 11px; backdrop-filter: blur(10px); }
+    .vehicle-body { padding: 20px; }
+    .vehicle-title-row { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
+    .vehicle-title { margin-bottom: 5px; font-size: 21px; line-height: 1.15; }
+    .vehicle-trim { margin-bottom: 0; color: var(--muted); font-size: 13px; }
+    .vehicle-price { color: var(--accent); font-size: 21px; font-weight: 900; white-space: nowrap; }
+    .vehicle-specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 0; }
+    .spec { border-right: 1px solid var(--line); }
+    .spec:last-child { border-right: 0; }
+    .spec span { display: block; color: var(--faint); font-size: 10px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+    .spec strong { display: block; margin-top: 3px; font-size: 13px; }
+    .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
+    .card-actions .button { min-height: 43px; padding: 0 14px; font-size: 13px; }
+    .empty { grid-column: 1/-1; border: 1px dashed var(--line); border-radius: var(--radius); padding: 54px 20px; color: var(--muted); text-align: center; }
+    .auction-request { padding: 0 0 92px; }
+    .auction-panel { position: relative; display: grid; grid-template-columns: .9fr 1.1fr; gap: 48px; align-items: center; overflow: hidden; border: 1px solid rgba(214,255,79,.25); border-radius: 20px; background: radial-gradient(circle at 8% 10%,rgba(214,255,79,.16),transparent 34%),linear-gradient(145deg,#202025,#111114); padding: 44px; box-shadow: var(--shadow); }
+    .auction-panel::after { content: "NGM"; position: absolute; top: -54px; left: -18px; color: rgba(255,255,255,.025); font-size: 190px; font-weight: 950; letter-spacing: -.09em; pointer-events: none; }
+    .auction-copy { position: relative; z-index: 1; }
+    .auction-copy h2 { max-width: 560px; font-size: clamp(34px,4vw,54px); }
+    .auction-copy > p:not(.kicker) { max-width: 540px; margin: 20px 0; color: var(--muted); font-size: 17px; }
+    .auction-benefits { display: grid; gap: 9px; margin: 24px 0 0; padding: 0; list-style: none; color: rgba(255,255,255,.82); font-size: 14px; }
+    .auction-benefits li::before { content: "\2713"; margin-right: 9px; color: var(--accent); font-weight: 950; }
+    .auction-form { position: relative; z-index: 1; }
+    .auction-form-title { grid-column: 1/-1; margin: 0 0 2px; font-size: 22px; }
+    .auction-form .form-success, .auction-form .form-note { grid-column: 1/-1; }
+    .seo-links { border-top: 1px solid var(--line); }
+    .seo-link-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 16px; margin-top: 28px; }
+    .seo-link-card { border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); padding: 24px; transition: border-color .18s ease, transform .18s ease; }
+    .seo-link-card:hover { border-color: rgba(214,255,79,.4); transform: translateY(-3px); }
+    .seo-link-card h3 { margin-bottom: 8px; font-size: 20px; }
+    .seo-link-card p { margin: 0; color: var(--muted); font-size: 14px; }
+    .seo-link-card span { display: inline-block; margin-top: 17px; color: var(--accent); font-size: 13px; font-weight: 900; }
+
+    .process { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #f4f2ed; color: var(--ink); }
+    .process .kicker { color: #63751f; }
+    .process-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 14px; margin-top: 38px; }
+    .process-card { border: 1px solid rgba(17,17,19,.1); border-radius: var(--radius); background: #fff; padding: 26px; }
+    .process-number { display: grid; width: 38px; height: 38px; margin-bottom: 22px; place-items: center; border-radius: 50%; background: var(--accent); font-weight: 950; }
+    .process-card h3 { margin-bottom: 10px; font-size: 20px; }
+    .process-card p { margin-bottom: 0; color: #626267; font-size: 14px; }
+
+    .contact-grid { display: grid; grid-template-columns: .9fr 1.1fr; gap: 52px; align-items: start; }
+    .contact-copy p:not(.kicker) { margin: 22px 0 28px; color: var(--muted); font-size: 17px; }
+    .contact-links { display: grid; gap: 10px; }
+    .contact-link { display: flex; align-items: center; gap: 13px; color: var(--muted); }
+    .contact-link strong { color: var(--text); }
+    .contact-form { display: grid; grid-template-columns: 1fr 1fr; gap: 13px; border-radius: var(--radius); background: #fff; color: var(--ink); padding: 30px; box-shadow: var(--shadow); }
+    .field { display: grid; gap: 6px; font-size: 12px; font-weight: 800; }
+    .field-full { grid-column: 1/-1; }
+    .field input, .field select, .field textarea { width: 100%; border: 1px solid #d8d7d2; border-radius: 8px; background: #fff; color: var(--ink); outline: 0; padding: 13px; }
+    .field input, .field select { min-height: 50px; }
+    .field textarea { min-height: 100px; resize: vertical; }
+    .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--ink); box-shadow: 0 0 0 3px rgba(17,17,19,.08); }
+    .contact-form .button { grid-column: 1/-1; width: 100%; }
+    .form-note { grid-column: 1/-1; margin: 0; color: #6d6d72; font-size: 11px; text-align: center; }
+    .form-success { display: none; grid-column: 1/-1; border-radius: 8px; background: #eaf7cf; padding: 12px; color: #344409; font-size: 13px; font-weight: 800; text-align: center; }
+    .form-success.visible { display: block; }
+
+    .footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--faint); font-size: 13px; }
+    .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
+    .footer-links { display: flex; gap: 18px; }
+    .footer a:hover { color: var(--text); }
+
+    .modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(0,0,0,.78); opacity: 0; visibility: hidden; transition: opacity .18s ease, visibility .18s ease; backdrop-filter: blur(10px); }
+    .modal.open { opacity: 1; visibility: visible; }
+    .modal-card { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; width: min(1060px,100%); max-height: calc(100vh - 40px); overflow: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); box-shadow: var(--shadow); }
+    .modal-gallery { position: sticky; top: 0; min-height: 610px; background: #08080a; }
+    .modal-image { width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; }
+    .modal-placeholder { display: grid; width: 100%; height: 100%; min-height: inherit; place-items: center; background: radial-gradient(circle at 72% 18%, rgba(214,255,79,.18), transparent 32%), linear-gradient(145deg, #29292e, #121215); text-align: center; }
+    .gallery-nav { position: absolute; inset: 50% 16px auto; display: flex; justify-content: space-between; transform: translateY(-50%); pointer-events: none; }
+    .gallery-button { display: grid; width: 46px; height: 46px; place-items: center; border: 1px solid rgba(255,255,255,.28); border-radius: 50%; background: rgba(11,11,13,.58); color: var(--text); font-size: 20px; box-shadow: 0 6px 22px rgba(0,0,0,.25); backdrop-filter: blur(8px); pointer-events: auto; transition: background .16s ease, transform .16s ease; }
+    .gallery-button:hover { background: rgba(11,11,13,.82); transform: scale(1.05); }
+    .gallery-meta { position: absolute; left: 50%; bottom: 23px; transform: translateX(-50%); border: 1px solid var(--line); border-radius: 999px; background: rgba(11,11,13,.78); padding: 6px 11px; color: var(--muted); font-size: 11px; backdrop-filter: blur(8px); }
+    .modal-content { padding: 38px; }
+    .modal-close { position: absolute; z-index: 2; top: 14px; right: 14px; display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: rgba(11,11,13,.8); color: var(--text); font-size: 22px; }
+    .modal-content h2 { margin-bottom: 6px; font-size: 36px; }
+    .modal-price { margin: 18px 0; color: var(--accent); font-size: 34px; font-weight: 950; }
+    .modal-description { color: var(--muted); }
+    .modal-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin: 24px 0; }
+    .modal-spec { border-radius: 8px; background: rgba(255,255,255,.055); padding: 13px; }
+    .modal-spec span { display: block; color: var(--faint); font-size: 10px; font-weight: 850; text-transform: uppercase; letter-spacing: .08em; }
+    .modal-spec strong { display: block; margin-top: 4px; font-size: 14px; }
+    .feature-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 18px 0 28px; padding: 0; list-style: none; color: var(--muted); font-size: 13px; }
+    .feature-list li::before { content: "\2713"; margin-right: 7px; color: var(--accent); font-weight: 900; }
+    .modal-actions { display: grid; gap: 9px; }
+    .share-status { min-height: 18px; margin: 8px 0 0; color: var(--muted); font-size: 12px; text-align: center; }
+    .mobile-call { display: none; }
+
+    .fullscreen-viewer { position: fixed; inset: 0; z-index: 80; display: grid; min-width: 0; min-height: 0; place-items: center; overflow: hidden; background: rgba(0,0,0,.96); padding: 20px 76px; opacity: 0; visibility: hidden; transition: opacity .18s ease, visibility .18s ease; }
+    .fullscreen-viewer.open { opacity: 1; visibility: visible; }
+    .fullscreen-image { display: block; width: auto; height: auto; max-width: 100%; max-height: calc(100vh - 40px); max-height: calc(100dvh - 40px); object-fit: contain; }
+    .fullscreen-close { position: absolute; z-index: 2; top: 20px; right: 20px; display: grid; width: 48px; height: 48px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: rgba(11,11,13,.78); color: var(--text); font-size: 28px; }
+    .fullscreen-button { position: absolute; z-index: 2; top: 50%; display: grid; width: 52px; height: 52px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: rgba(11,11,13,.78); color: var(--text); font-size: 24px; transform: translateY(-50%); }
+    .fullscreen-prev { left: 20px; }
+    .fullscreen-next { right: 20px; }
+    .fullscreen-counter { position: absolute; z-index: 2; bottom: 22px; left: 50%; transform: translateX(-50%); border: 1px solid var(--line); border-radius: 999px; background: rgba(11,11,13,.78); padding: 8px 13px; color: var(--muted); font-size: 12px; }
+
+    @media (max-width: 980px) {
+      .nav { display: none; }
+      .hero-inner { grid-template-columns: 1fr; min-height: auto; }
+      .hero-visual { min-height: 520px; }
+      .hero-inventory-copy { grid-template-columns: 1fr; gap: 7px; padding: 76px 22px 20px; border-top: 0; background: linear-gradient(180deg,transparent 0%,rgba(8,8,10,.48) 34%,rgba(8,8,10,.82) 100%); backdrop-filter: none; }
+      .hero-inventory-name { font-size: 22px; line-height: 1.22; }
+      .hero-inventory-meta { font-size: 14px; }
+      .hero-inventory-copy strong { grid-column: 1; grid-row: auto; font-size: 30px; line-height: 1.1; }
+      .inventory-grid { grid-template-columns: repeat(2,1fr); }
+      .vehicle-preview-info { grid-template-columns: 1fr; gap: 6px; padding: 17px 18px 19px; border-top: 1px solid rgba(255,255,255,.12); background: rgba(8,8,10,.9); backdrop-filter: blur(12px); }
+      .vehicle-preview-name { font-size: 19px; line-height: 1.25; }
+      .vehicle-preview-meta { font-size: 13px; line-height: 1.3; }
+      .vehicle-preview-price { grid-column: 1; grid-row: auto; font-size: 26px; line-height: 1.1; }
+      .filters { grid-template-columns: 1fr 1fr; }
+      .contact-grid { grid-template-columns: 1fr; }
+      .auction-panel { grid-template-columns: 1fr; gap: 32px; padding: 34px; }
+      .modal-card { grid-template-columns: 1fr; }
+      .modal-gallery { position: relative; min-height: 430px; }
+    }
+    @media (max-width: 680px) {
+      .container { width: min(100% - 24px,1180px); }
+      .header-inner { min-height: 68px; }
+      .header-inner > .button { display: inline-flex; min-height: 42px; padding: 0 15px; font-size: 12px; }
+      .brand-note { display: none; }
+      .hero-inner { gap: 16px; padding: 18px 0 24px; }
+      .hero-inner > div:first-child { min-height: 0; }
+      .hero .eyebrow, .hero-copy, .hero-actions, .hero-proof { display: none; }
+      .hero h1 { max-width: none; margin: 0; font-size: clamp(27px,8vw,36px); line-height: 1; letter-spacing: -.04em; }
+      .hero h1 br { display: none; }
+      .hero-visual { min-height: 420px; }
+      .hero-inventory { padding: 13px; }
+      .hero-inventory-label { margin: 0 4px 1px; }
+      .hero-carousel { min-height: 340px; touch-action: pan-y; }
+      .hero-inventory-item { min-height: 340px; }
+      .hero-inventory-copy { gap: 6px; padding: 82px 20px 20px; background: linear-gradient(180deg,transparent 0%,rgba(8,8,10,.44) 36%,rgba(8,8,10,.8) 100%); }
+      .hero-inventory-name { font-size: 20px; }
+      .hero-inventory-meta { color: rgba(255,255,255,.86); font-size: 14px; }
+      .hero-inventory-copy strong { font-size: 29px; }
+      .hero-card { right: 12px; bottom: 12px; }
+      .trust-grid { grid-template-columns: 1fr 1fr; }
+      .trust-item { border-right: 0; }
+      .section { padding: 64px 0; }
+      .auction-request { padding: 0 0 64px; }
+      .auction-panel { gap: 26px; border-radius: 14px; padding: 24px 18px; }
+      .auction-copy > p:not(.kicker) { font-size: 15px; }
+      .section-head { align-items: stretch; flex-direction: column; }
+      .inventory-grid, .process-grid, .seo-link-grid { grid-template-columns: 1fr; }
+      .filters { grid-template-columns: 1fr 1fr; gap: 7px; padding: 8px; }
+      .filters #search, .filters .button { grid-column: 1 / -1; }
+      .vehicle-preview-info { gap: 6px; padding: 17px 18px 19px; background: rgba(8,8,10,.95); }
+      .vehicle-preview-name { font-size: 19px; }
+      .vehicle-preview-meta { color: rgba(255,255,255,.88); font-size: 14px; }
+      .vehicle-preview-price { font-size: 27px; }
+      .filters .button { width: 100%; min-height: 42px; }
+      .contact-form { grid-template-columns: 1fr; padding: 22px; }
+      .field-full, .contact-form .button, .form-note, .form-success { grid-column: auto; }
+      .footer-inner { flex-direction: column; }
+      .modal { padding: 0; }
+      .modal-card { max-height: 100vh; min-height: 100vh; border: 0; border-radius: 0; }
+      .modal-gallery { min-height: 310px; }
+      .modal-content { padding: 28px 20px; }
+      .modal-content { padding-bottom: 100px; }
+      .mobile-call { position: fixed; z-index: 90; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); left: 12px; display: flex; min-height: 56px; align-items: center; justify-content: center; border-radius: 999px; background: var(--accent); color: var(--ink); font-size: 16px; font-weight: 950; box-shadow: 0 12px 34px rgba(0,0,0,.5); }
+      .gallery-nav { right: 10px; left: 10px; }
+      .gallery-button { width: 42px; height: 42px; }
+      .fullscreen-viewer { padding: 64px 12px; }
+      .fullscreen-image { max-height: calc(100vh - 128px); max-height: calc(100dvh - 128px); }
+      .fullscreen-button { width: 44px; height: 44px; background: rgba(11,11,13,.58); }
+      .fullscreen-prev { left: 10px; }
+      .fullscreen-next { right: 10px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="NGM home">
+        <span class="brand-mark">NG</span>
+        <span><span class="brand-name">NGM</span><span class="brand-note">New Generation Motors</span></span>
+      </a>
+      <nav class="nav" aria-label="Main navigation">
+        <a href="#inventory">Inventory</a><a href="financing.html">Financing</a><a href="#contact">Contact</a>
+      </nav>
+      <a class="button button-primary" href="#vehicle-search">Find Me a Car</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <p class="eyebrow">Los Angeles pre-owned vehicles</p>
+          <h1>Good cars.<br> Clear answers.</h1>
+          <p class="hero-copy">A focused selection of quality pre-owned vehicles, presented with the details you need and none of the dealership runaround.</p>
+          <div class="hero-actions">
+            <a class="button button-primary" href="#inventory">Browse Inventory</a>
+            <a class="button button-ghost" href="tel:+18184233683">Call (818) 423-3683</a>
+          </div>
+          <div class="hero-proof"><span><i>&check;</i> Transparent vehicle details</span><span><i>&check;</i> No-pressure communication</span><span><i>&check;</i> Los Angeles based</span></div>
+        </div>
+        <div class="hero-visual">
+          <div class="hero-inventory">
+            <span id="heroInventoryLabel" class="hero-inventory-label"></span>
+            <div id="heroCarousel" class="hero-carousel"><div id="heroCarouselTrack" class="hero-carousel-track"></div></div>
+            <div class="hero-carousel-controls">
+              <button id="heroCarouselPrev" class="hero-carousel-button" type="button" aria-label="Previous vehicle">&larr;</button>
+              <div id="heroCarouselDots" class="hero-carousel-dots" aria-label="Select a vehicle"></div>
+              <button id="heroCarouselNext" class="hero-carousel-button" type="button" aria-label="Next vehicle">&rarr;</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="trust-strip" aria-label="Dealer benefits">
+      <div class="container trust-grid">
+        <div class="trust-item"><span class="trust-icon">&check;</span> Carefully selected inventory</div>
+        <div class="trust-item"><span class="trust-icon">$</span> Straightforward pricing</div>
+        <div class="trust-item"><span class="trust-icon">i</span> Vehicle history available</div>
+        <div class="trust-item"><span class="trust-icon">+</span> Trade-ins considered</div>
+      </div>
+    </section>
+
+    <section id="inventory" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div><p class="kicker">Available now</p><h2>Current Inventory</h2></div>
+          <p class="section-note">Every vehicle is shown with key specs, pricing, and a direct way to reach our team.</p>
+        </div>
+        <div class="filters">
+          <input id="search" class="control" type="search" placeholder="Search make, model or year" aria-label="Search inventory">
+          <select id="bodyFilter" class="control" aria-label="Filter by body style"><option value="">All Body Styles</option><option>SUV</option><option>Sedan</option></select>
+          <select id="priceFilter" class="control" aria-label="Filter by price"><option value="">Any Price</option><option value="20000">Under $20,000</option><option value="25000">Under $25,000</option><option value="30000">Under $30,000</option></select>
+          <button id="clearFilters" class="button button-ghost" type="button">Clear</button>
+        </div>
+        <div id="inventoryGrid" class="inventory-grid"><%= homepage_cards %></div>
+      </div>
+    </section>
+
+    <section id="vehicle-search" class="auction-request" aria-labelledby="vehicle-search-title">
+      <div class="container">
+        <div class="auction-panel">
+          <div class="auction-copy">
+            <p class="kicker">NGM vehicle sourcing</p>
+            <h2 id="vehicle-search-title">Didn't find the right car?</h2>
+            <p>Tell us exactly what you are looking for. We will review available dealer-auction inventory and help you find a strong option that fits your needs and budget.</p>
+            <ul class="auction-benefits"><li>Personalized search based on your criteria</li><li>Access to available dealer-auction vehicles</li><li>Clear options before you make a decision</li></ul>
+          </div>
+          <form id="auctionForm" class="contact-form auction-form" action="https://formspree.io/f/mrededgd" method="POST">
+            <h3 class="auction-form-title">Tell us what you need</h3>
+            <input type="hidden" name="request_type" value="Auction Vehicle Request">
+            <input type="hidden" name="_subject" value="NGM Auction Vehicle Request">
+            <label class="field field-full">Make and Model<input name="make_model" type="text" placeholder="Example: BMW X5 or similar" required></label>
+            <label class="field">Budget<input name="budget" type="text" inputmode="numeric" placeholder="$30,000"></label>
+            <label class="field">Preferred Year<input name="year" type="text" inputmode="numeric" placeholder="2020 or newer"></label>
+            <label class="field">Maximum Mileage<input name="max_mileage" type="text" inputmode="numeric" placeholder="60,000 miles"></label>
+            <label class="field">Preferred Color<input name="color" type="text" placeholder="Black, white, flexible"></label>
+            <label class="field">Your Name<input name="name" type="text" placeholder="Full name" required></label>
+            <label class="field">Phone Number<input name="phone" type="tel" placeholder="(818) 555-0123" required></label>
+            <label class="field field-full">Additional Preferences<textarea name="preferences" placeholder="Trim, options, drivetrain, timing, or anything else that matters to you"></textarea></label>
+            <button class="button button-primary" type="submit">Start My Vehicle Search</button>
+            <p id="auctionFormSuccess" class="form-success" aria-live="polite">Thanks - we received your vehicle request and will be in touch shortly.</p>
+            <p class="form-note">Auction availability and pricing can change. NGM will contact you to review matching options.</p>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <section class="section seo-links" aria-labelledby="shop-los-angeles">
+      <div class="container">
+        <p class="kicker">Shop by category</p>
+        <h2 id="shop-los-angeles">Used vehicles in Los Angeles</h2>
+        <div class="seo-link-grid">
+          <a class="seo-link-card" href="used-cars-los-angeles/"><h3>Used Cars</h3><p>Explore our current selection of pre-owned sedans and vehicles available in North Hollywood.</p><span>Shop used cars &rarr;</span></a>
+          <a class="seo-link-card" href="used-suvs-los-angeles/"><h3>Used SUVs</h3><p>Browse premium and practical SUVs, including available BMW and Audi models.</p><span>Shop used SUVs &rarr;</span></a>
+          <a class="seo-link-card" href="financing.html"><h3>Vehicle Financing</h3><p>Start a preliminary financing request for one of our current vehicles.</p><span>Explore financing &rarr;</span></a>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section">
+      <div class="container contact-grid">
+        <div class="contact-copy">
+          <p class="kicker">Let's talk</p><h2>Found something you like?</h2>
+          <p>Tell us which vehicle caught your eye. We can answer questions, share more photos, or arrange a viewing.</p>
+          <div class="contact-links"><a class="contact-link" href="tel:+18184233683"><span class="trust-icon">#</span><span><strong>(818) 423-3683</strong><br>Call or text us</span></a><a class="contact-link" href="https://maps.google.com/?q=6829+Lankershim+Blvd+STE+116+North+Hollywood+CA+91605" target="_blank" rel="noopener"><span class="trust-icon">LA</span><span><strong>6829 Lankershim Blvd, STE 116</strong><br>North Hollywood, CA 91605</span></a></div>
+        </div>
+        <form id="leadForm" class="contact-form" action="https://formspree.io/f/mrededgd" method="POST">
+          <label class="field">Your Name<input name="name" type="text" placeholder="Full name" required></label>
+          <label class="field">Phone Number<input name="phone" type="tel" placeholder="(818) 555-0123" required></label>
+          <label class="field field-full">Vehicle<select id="vehicleSelect" name="vehicle"><option value="">General question</option></select></label>
+          <label class="field field-full">How can we help?<textarea name="message" placeholder="I'd like to schedule a viewing..."></textarea></label>
+          <button class="button button-primary" type="submit">Send My Request</button>
+          <p id="formSuccess" class="form-success">Thanks - we received your request and will be in touch shortly.</p>
+          <p class="form-note">By submitting, you agree that NGM may contact you about your request.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer"><div class="container footer-inner"><span>&copy; 2026 NGM. 6829 Lankershim Blvd, STE 116, North Hollywood, CA 91605.</span><span class="footer-links"><a href="financing.html">Financing</a><a href="https://fndmycar.com/privacy.html">Privacy</a><a href="#inventory">Inventory</a></span></div></footer>
+
+  <div id="vehicleModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
+    <div class="modal-card">
+      <button id="modalClose" class="modal-close" type="button" aria-label="Close vehicle details">&times;</button>
+      <div class="modal-gallery"><img id="modalImage" class="modal-image" src="" alt="" title="View full size"><div id="modalPlaceholder" class="modal-placeholder" hidden><div class="vehicle-placeholder-inner"><span id="modalPlaceholderMark" class="vehicle-placeholder-mark"></span><span id="modalPlaceholderName" class="vehicle-placeholder-name"></span></div></div><div class="gallery-nav"><button id="galleryPrev" class="gallery-button" type="button" aria-label="Previous photo">&larr;</button><button id="galleryNext" class="gallery-button" type="button" aria-label="Next photo">&rarr;</button></div><span id="galleryMeta" class="gallery-meta" hidden></span></div>
+      <div class="modal-content"><p id="modalBadge" class="kicker"></p><h2 id="modalTitle"></h2><p id="modalTrim" class="vehicle-trim"></p><div id="modalPrice" class="modal-price"></div><p id="modalDescription" class="modal-description"></p><div id="modalSpecs" class="modal-specs"></div><h3>Highlights</h3><ul id="modalFeatures" class="feature-list"></ul><div class="modal-actions"><button id="modalInquiry" class="button button-primary" type="button">Ask About This Vehicle</button><button id="shareListing" class="button button-ghost" type="button">Share Listing</button><a class="button button-ghost" href="tel:+18184233683">Call (818) 423-3683</a></div><p id="shareStatus" class="share-status" aria-live="polite"></p></div><a class="mobile-call" href="tel:+18184233683">Call NGM · (818) 423-3683</a>
+    </div>
+  </div>
+
+  <div id="fullscreenViewer" class="fullscreen-viewer" role="dialog" aria-modal="true" aria-label="Full-size vehicle photo" aria-hidden="true">
+    <button id="fullscreenClose" class="fullscreen-close" type="button" aria-label="Close full-size photo">&times;</button>
+    <button id="fullscreenPrev" class="fullscreen-button fullscreen-prev" type="button" aria-label="Previous photo">&larr;</button>
+    <img id="fullscreenImage" class="fullscreen-image" src="" alt="">
+    <button id="fullscreenNext" class="fullscreen-button fullscreen-next" type="button" aria-label="Next photo">&rarr;</button>
+    <span id="fullscreenCounter" class="fullscreen-counter"></span>
+  </div>
+
+  <script>
+    const vehicles = <%= javascript_inventory %>;
+
+    vehicles.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
+
+    const grid = document.querySelector("#inventoryGrid");
+    const search = document.querySelector("#search");
+    const bodyFilter = document.querySelector("#bodyFilter");
+    const priceFilter = document.querySelector("#priceFilter");
+    const modal = document.querySelector("#vehicleModal");
+    const fullscreenViewer = document.querySelector("#fullscreenViewer");
+    const vehicleSelect = document.querySelector("#vehicleSelect");
+    let activeVehicle = null;
+    let galleryIndex = 0;
+    const defaultTitle = document.title;
+
+    const money = value => value == null ? "Call for price" : new Intl.NumberFormat("en-US", { style: "currency", currency: "USD", maximumFractionDigits: 0 }).format(value);
+    const number = value => new Intl.NumberFormat("en-US").format(value);
+
+    function listingUrl(id, absolute = false) {
+      const vehicle = vehicles.find(item => item.id === id);
+      if (vehicle && !absolute) return `/${vehicle.seoPath}`;
+      const url = new URL(window.location.href);
+      url.searchParams.set("vehicle", id);
+      url.hash = "inventory";
+      return absolute ? url.href : `${url.pathname}${url.search}${url.hash}`;
+    }
+
+    function setListingUrl(id) {
+      const url = new URL(window.location.href);
+      if (id) url.searchParams.set("vehicle", id); else url.searchParams.delete("vehicle");
+      url.hash = "inventory";
+      window.history.replaceState({}, "", `${url.pathname}${url.search}${url.hash}`);
+    }
+
+    function initializeHeroCarousel() {
+      const track = document.querySelector("#heroCarouselTrack");
+      const dots = document.querySelector("#heroCarouselDots");
+      const carousel = document.querySelector("#heroCarousel");
+      let index = 0;
+      let timer;
+      let swiped = false;
+
+      document.querySelector("#heroInventoryLabel").textContent = `${vehicles.length} vehicles available`;
+      track.innerHTML = vehicles.map(vehicle => {
+        const media = vehicle.images.length
+          ? `<img class="hero-inventory-image" src="${vehicle.images[0]}" alt="${vehicle.year} ${vehicle.make} ${vehicle.model}">`
+          : `<div class="hero-inventory-placeholder" aria-hidden="true">${vehicle.make.slice(0, 3).toUpperCase()}</div>`;
+        return `<a class="hero-inventory-item" href="${listingUrl(vehicle.id)}" data-details="${vehicle.id}">${media}<span class="hero-inventory-copy"><span class="hero-inventory-name">${vehicle.year} ${vehicle.make} ${vehicle.model}</span><span class="hero-inventory-meta">${number(vehicle.miles)} miles</span><strong>${money(vehicle.price)}</strong></span></a>`;
+      }).join("");
+      dots.innerHTML = vehicles.map((vehicle, dotIndex) => `<button class="hero-carousel-dot${dotIndex === 0 ? " active" : ""}" type="button" data-carousel-index="${dotIndex}" aria-label="Show ${vehicle.year} ${vehicle.make} ${vehicle.model}"></button>`).join("");
+
+      const show = nextIndex => {
+        index = (nextIndex + vehicles.length) % vehicles.length;
+        track.style.transform = `translateX(-${index * 100}%)`;
+        dots.querySelectorAll(".hero-carousel-dot").forEach((dot, dotIndex) => dot.classList.toggle("active", dotIndex === index));
+      };
+      const start = () => { if (!window.matchMedia("(prefers-reduced-motion: reduce)").matches) timer = window.setInterval(() => show(index + 1), 4000); };
+      const restart = () => { window.clearInterval(timer); start(); };
+
+      document.querySelector("#heroCarouselPrev").addEventListener("click", () => { show(index - 1); restart(); });
+      document.querySelector("#heroCarouselNext").addEventListener("click", () => { show(index + 1); restart(); });
+      dots.addEventListener("click", event => { const dot = event.target.closest("[data-carousel-index]"); if (dot) { show(Number(dot.dataset.carouselIndex)); restart(); } });
+      track.addEventListener("click", event => { if (swiped) { event.preventDefault(); swiped = false; return; } const details = event.target.closest("[data-details]"); if (details) { event.preventDefault(); openModal(details.dataset.details); } });
+      bindHorizontalSwipe(carousel, direction => { swiped = true; show(index + direction); restart(); });
+      carousel.addEventListener("mouseenter", () => window.clearInterval(timer));
+      carousel.addEventListener("mouseleave", start);
+      start();
+    }
+
+    function bindHorizontalSwipe(element, onSwipe) {
+      let startX = 0;
+      let startY = 0;
+      element.addEventListener("touchstart", event => {
+        const touch = event.changedTouches[0];
+        startX = touch.clientX;
+        startY = touch.clientY;
+      }, { passive: true });
+      element.addEventListener("touchend", event => {
+        const touch = event.changedTouches[0];
+        const deltaX = touch.clientX - startX;
+        const deltaY = touch.clientY - startY;
+        if (Math.abs(deltaX) >= 48 && Math.abs(deltaX) > Math.abs(deltaY) * 1.2) onSwipe(deltaX < 0 ? 1 : -1);
+      }, { passive: true });
+    }
+
+    function renderInventory() {
+      const query = search.value.toLowerCase().trim();
+      const body = bodyFilter.value;
+      const maxPrice = Number(priceFilter.value) || Infinity;
+      const filtered = vehicles.filter(vehicle => `${vehicle.year} ${vehicle.make} ${vehicle.model} ${vehicle.trim}`.toLowerCase().includes(query) && (!body || vehicle.body === body) && (vehicle.price == null ? maxPrice === Infinity : vehicle.price <= maxPrice));
+      grid.innerHTML = "";
+      if (!filtered.length) { grid.innerHTML = '<p class="empty">No vehicles match those filters. Try broadening your search.</p>'; return; }
+      filtered.forEach(vehicle => {
+        const card = document.createElement("article");
+        card.className = "vehicle-card";
+        const media = vehicle.images.length
+          ? `<img class="vehicle-image" src="${vehicle.images[0]}" alt="${vehicle.year} ${vehicle.make} ${vehicle.model}">`
+          : `<div class="vehicle-placeholder"><div class="vehicle-placeholder-inner"><span class="vehicle-placeholder-mark">${vehicle.make.slice(0, 3).toUpperCase()}</span><span class="vehicle-placeholder-name">Photos coming soon</span></div></div>`;
+        const href = listingUrl(vehicle.id);
+        card.innerHTML = `<a class="vehicle-image-wrap" href="${href}" data-details="${vehicle.id}">${media}<span class="vehicle-badge">${vehicle.badge}</span><span class="photo-count">${vehicle.images.length ? `${vehicle.images.length} photo${vehicle.images.length === 1 ? "" : "s"}` : "Details"}</span><span class="vehicle-preview-info"><span class="vehicle-preview-name">${vehicle.year} ${vehicle.make} ${vehicle.model}</span><span class="vehicle-preview-meta">${number(vehicle.miles)} miles</span><strong class="vehicle-preview-price">${money(vehicle.price)}</strong></span></a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">${vehicle.year} ${vehicle.make} ${vehicle.model}</h3><p class="vehicle-trim">${vehicle.trim}</p></div><strong class="vehicle-price">${money(vehicle.price)}</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>${vehicle.miles == null ? "Contact us" : `${number(vehicle.miles)} mi`}</strong></div><div class="spec"><span>Stock</span><strong>${vehicle.stock}</strong></div><div class="spec"><span>Body</span><strong>${vehicle.body}</strong></div></div><div class="card-actions"><a class="button button-ghost" href="${href}" data-details="${vehicle.id}">View Details</a><button class="button button-primary" type="button" data-inquire="${vehicle.id}">I'm Interested</button></div></div>`;
+        grid.appendChild(card);
+      });
+    }
+
+    function updateGallery() {
+      if (!activeVehicle || !activeVehicle.images.length) return;
+      const image = activeVehicle.images[galleryIndex];
+      const alt = `${activeVehicle.year} ${activeVehicle.make} ${activeVehicle.model}, photo ${galleryIndex + 1}`;
+      document.querySelector("#modalImage").src = image;
+      document.querySelector("#modalImage").alt = alt;
+      document.querySelector("#fullscreenImage").src = image;
+      document.querySelector("#fullscreenImage").alt = alt;
+      document.querySelector("#galleryMeta").textContent = `${galleryIndex + 1} / ${activeVehicle.images.length} - View full size`;
+      document.querySelector("#fullscreenCounter").textContent = `${galleryIndex + 1} / ${activeVehicle.images.length}`;
+    }
+
+    function changePhoto(direction) {
+      if (!activeVehicle || !activeVehicle.images.length) return;
+      galleryIndex = (galleryIndex + direction + activeVehicle.images.length) % activeVehicle.images.length;
+      updateGallery();
+    }
+
+    function openModal(id, updateUrl = true) {
+      activeVehicle = vehicles.find(vehicle => vehicle.id === id);
+      if (!activeVehicle) return;
+      galleryIndex = 0;
+      if (updateUrl) setListingUrl(id);
+      document.title = `${activeVehicle.year} ${activeVehicle.make} ${activeVehicle.model} | NGM`;
+      document.querySelector("#modalBadge").textContent = activeVehicle.badge;
+      document.querySelector("#modalTitle").textContent = `${activeVehicle.year} ${activeVehicle.make} ${activeVehicle.model}`;
+      document.querySelector("#modalTrim").textContent = activeVehicle.trim;
+      document.querySelector("#modalPrice").textContent = money(activeVehicle.price);
+      document.querySelector("#modalDescription").textContent = activeVehicle.description;
+      const modalImage = document.querySelector("#modalImage");
+      const modalPlaceholder = document.querySelector("#modalPlaceholder");
+      modalImage.hidden = activeVehicle.images.length === 0;
+      modalPlaceholder.hidden = activeVehicle.images.length > 0;
+      if (activeVehicle.images.length) {
+        updateGallery();
+      } else {
+        modalImage.removeAttribute("src");
+        modalImage.alt = "";
+        document.querySelector("#modalPlaceholderMark").textContent = activeVehicle.make.slice(0, 3).toUpperCase();
+        document.querySelector("#modalPlaceholderName").textContent = "Photos coming soon";
+      }
+      document.querySelector(".gallery-nav").hidden = activeVehicle.images.length < 2;
+      document.querySelector("#galleryMeta").hidden = activeVehicle.images.length === 0;
+      document.querySelector("#shareStatus").textContent = "";
+      document.querySelector("#modalSpecs").innerHTML = [["Mileage", activeVehicle.miles == null ? "Contact us" : `${number(activeVehicle.miles)} miles`],["Stock Number", activeVehicle.stock],["VIN", activeVehicle.vin],["Drivetrain", activeVehicle.drivetrain],["Exterior", activeVehicle.color],["Body Style", activeVehicle.body]].map(([label,value]) => `<div class="modal-spec"><span>${label}</span><strong>${value}</strong></div>`).join("");
+      document.querySelector("#modalFeatures").innerHTML = activeVehicle.features.map(feature => `<li>${feature}</li>`).join("");
+      modal.classList.add("open"); modal.setAttribute("aria-hidden", "false"); document.body.classList.add("modal-open"); document.querySelector("#modalClose").focus();
+    }
+    function closeModal(updateUrl = true) { closeFullscreen(); modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); document.body.classList.remove("modal-open"); document.title = defaultTitle; if (updateUrl) setListingUrl(); }
+    function openFullscreen() { if (!activeVehicle || !activeVehicle.images.length) return; updateGallery(); fullscreenViewer.classList.add("open"); fullscreenViewer.setAttribute("aria-hidden", "false"); document.querySelector("#fullscreenClose").focus(); }
+    function closeFullscreen() { fullscreenViewer.classList.remove("open"); fullscreenViewer.setAttribute("aria-hidden", "true"); }
+    function selectVehicle(id) { const vehicle = vehicles.find(item => item.id === id); vehicleSelect.value = id; closeModal(); document.querySelector("#contact").scrollIntoView({ behavior: "smooth" }); setTimeout(() => document.querySelector('#leadForm input[name="name"]').focus(), 550); }
+
+    vehicles.forEach(vehicle => { const option = document.createElement("option"); option.value = vehicle.id; option.textContent = `${vehicle.year} ${vehicle.make} ${vehicle.model} · Stock ${vehicle.stock}`; vehicleSelect.appendChild(option); });
+    grid.addEventListener("click", event => { const details = event.target.closest("[data-details]"); const inquiry = event.target.closest("[data-inquire]"); if (details) { event.preventDefault(); openModal(details.dataset.details); } if (inquiry) selectVehicle(inquiry.dataset.inquire); });
+    [search, bodyFilter, priceFilter].forEach(control => control.addEventListener("input", renderInventory));
+    document.querySelector("#clearFilters").addEventListener("click", () => { search.value = ""; bodyFilter.value = ""; priceFilter.value = ""; renderInventory(); });
+    document.querySelector("#modalClose").addEventListener("click", closeModal);
+    modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
+    document.querySelector("#modalImage").addEventListener("click", openFullscreen);
+    document.querySelector("#fullscreenClose").addEventListener("click", closeFullscreen);
+    fullscreenViewer.addEventListener("click", event => { if (event.target === fullscreenViewer) closeFullscreen(); });
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape") { if (fullscreenViewer.classList.contains("open")) closeFullscreen(); else if (modal.classList.contains("open")) closeModal(); }
+      if (event.key === "ArrowLeft" && (modal.classList.contains("open") || fullscreenViewer.classList.contains("open"))) changePhoto(-1);
+      if (event.key === "ArrowRight" && (modal.classList.contains("open") || fullscreenViewer.classList.contains("open"))) changePhoto(1);
+    });
+    document.querySelector("#modalInquiry").addEventListener("click", () => selectVehicle(activeVehicle.id));
+    document.querySelector("#galleryPrev").addEventListener("click", () => changePhoto(-1));
+    document.querySelector("#galleryNext").addEventListener("click", () => changePhoto(1));
+    document.querySelector("#fullscreenPrev").addEventListener("click", () => changePhoto(-1));
+    document.querySelector("#fullscreenNext").addEventListener("click", () => changePhoto(1));
+    bindHorizontalSwipe(document.querySelector(".modal-gallery"), changePhoto);
+    bindHorizontalSwipe(fullscreenViewer, changePhoto);
+    document.querySelector("#shareListing").addEventListener("click", async () => {
+      const shareData = { title: `${activeVehicle.year} ${activeVehicle.make} ${activeVehicle.model} | NGM`, text: `${activeVehicle.year} ${activeVehicle.make} ${activeVehicle.model} - ${money(activeVehicle.price)}`, url: listingUrl(activeVehicle.id, true) };
+      const status = document.querySelector("#shareStatus");
+      try {
+        if (navigator.share) await navigator.share(shareData); else { await navigator.clipboard.writeText(shareData.url); status.textContent = "Listing link copied."; }
+      } catch (error) { if (error.name !== "AbortError") status.textContent = "Copy the listing URL from your browser's address bar."; }
+    });
+    function bindRequestForm(formId, successId) {
+      document.querySelector(formId).addEventListener("submit", async event => {
+        event.preventDefault();
+        const form = event.currentTarget;
+        const success = document.querySelector(successId);
+        success.classList.remove("visible");
+        try {
+          const response = await fetch(form.action, { method: form.method, body: new FormData(form), headers: { Accept: "application/json" } });
+          if (!response.ok) throw new Error("Request failed");
+          success.textContent = "Thanks - we received your request and will be in touch shortly.";
+          success.classList.add("visible");
+          form.reset();
+        } catch (error) {
+          success.textContent = "We couldn't send your request. Please call or text us at (818) 423-3683.";
+          success.classList.add("visible");
+        }
+      });
+    }
+    bindRequestForm("#leadForm", "#formSuccess");
+    bindRequestForm("#auctionForm", "#auctionFormSuccess");
+    initializeHeroCarousel();
+    renderInventory();
+    const requestedVehicle = new URLSearchParams(window.location.search).get("vehicle");
+    if (requestedVehicle && vehicles.some(vehicle => vehicle.id === requestedVehicle)) openModal(requestedVehicle, false);
+  </script>
+</body>
+</html>
