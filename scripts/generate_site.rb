@@ -7,6 +7,7 @@ require "fileutils"
 require "json"
 require "optparse"
 require "pathname"
+require_relative "tag_manager"
 
 Encoding.default_external = Encoding::UTF_8
 Encoding.default_internal = Encoding::UTF_8
@@ -177,6 +178,7 @@ class SiteGenerator
     locals.each { |name, value| define_singleton_method(name) { value } }
     template = root.join("templates", template_name).read(encoding: "UTF-8")
     output = ERB.new(template, trim_mode: "-").result(binding)
+    output = TagManager.install(output) if File.extname(destination) == ".html"
     destination_path = output_root.join(destination)
     FileUtils.mkdir_p(destination_path.dirname)
     destination_path.write(output, encoding: "UTF-8")
