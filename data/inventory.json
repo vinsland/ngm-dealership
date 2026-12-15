@@ -1,0 +1,116 @@
+{
+  "schemaVersion": 1,
+  "vehicles": [
+    {
+      "vin": "5UXCW2C00L9C91488",
+      "stockNumber": "AVX7M",
+      "slug": "inventory/2020-bmw-x7-xdrive40i/",
+      "slugPolicy": "preserved",
+      "id": "bmw-x7-avx7m",
+      "year": 2020,
+      "make": "BMW",
+      "model": "X7",
+      "trim": "xDrive40i",
+      "configuration": "Sport Utility 4D",
+      "bodyStyle": "SUV",
+      "exteriorColor": "Black",
+      "interiorColor": null,
+      "mileage": 72300,
+      "price": 30950,
+      "condition": "UsedCondition",
+      "availability": "active",
+      "soldDate": null,
+      "drivetrain": "AWD",
+      "badge": "Luxury SUV",
+      "description": "A full-size BMW luxury SUV with xDrive all-wheel drive, three-row versatility, and a clean reported accident history.",
+      "serviceHistory": null,
+      "features": ["AutoCheck score 93", "0 reported accidents", "2 reported owners", "Odometer assured", "Title brand assured", "xDrive all-wheel drive", "Panoramic roof"],
+      "options": [],
+      "photographs": [
+        "01-front-three-quarter.jpg", "02-driver-profile.jpg", "03-headlight-detail.jpg", "04-front-three-quarter-alt.jpg", "05-driver-side-profile.jpg", "06-rear-driver-three-quarter.jpg", "07-rear-passenger-three-quarter.jpg", "08-rear.jpg", "09-passenger-side-profile.jpg", "10-front.jpg", "11-driver-interior.jpg", "12-cockpit.jpg", "13-instrument-cluster.jpg", "14-rear-cabin.jpg", "15-front-seats-panoramic-roof.jpg", "16-dashboard-steering.jpg", "17-door-controls.jpg", "18-rear-climate-controls.jpg", "19-second-row.jpg", "20-center-console.jpg"
+      ],
+      "imageDirectory": "assets/inventory/bmw-x7-avx7m",
+      "imageVersion": 2,
+      "seo": {
+        "title": "2020 BMW X7 xDrive40i for Sale in Los Angeles | NGM",
+        "description": "Shop this black 2020 BMW X7 xDrive40i AWD with 72,300 miles for $30,950 at NGM in North Hollywood, Los Angeles.",
+        "ogTitle": "2020 BMW X7 xDrive40i - $30,950",
+        "ogDescription": "Black BMW X7 with xDrive, 72,300 miles and no reported accidents."
+      }
+    },
+    {
+      "vin": "5UXCW2C06L9B60209",
+      "stockNumber": "MHRVR1126",
+      "slug": "inventory/2020-bmw-x7-xdrive40i-mhrvr1126/",
+      "slugPolicy": "preserved",
+      "id": "bmw-x7-mhrvr1126",
+      "year": 2020,
+      "make": "BMW",
+      "model": "X7",
+      "trim": "xDrive40i",
+      "configuration": "Sport Utility 4D",
+      "bodyStyle": "SUV",
+      "exteriorColor": "White",
+      "interiorColor": null,
+      "mileage": 94720,
+      "price": 28945,
+      "condition": "UsedCondition",
+      "availability": "active",
+      "soldDate": null,
+      "drivetrain": "AWD",
+      "badge": "One Owner",
+      "description": "A one-owner BMW X7 with xDrive all-wheel drive, three-row versatility, and no reported accidents.",
+      "serviceHistory": null,
+      "features": ["AutoCheck score 93", "0 reported accidents", "1 reported owner", "Odometer assured", "Title brand assured", "xDrive all-wheel drive", "Panoramic roof", "Surround-view camera"],
+      "options": [],
+      "photographs": [
+        "01-front-three-quarter.jpg", "02-driver-side-three-quarter.jpg", "03-front-passenger-three-quarter.jpg", "04-driver-profile.jpg", "05-rear-driver-profile.jpg", "06-rear-passenger-profile.jpg", "07-front.jpg", "08-passenger-profile.jpg", "09-rear-passenger-three-quarter.jpg", "10-rear.jpg", "11-driver-profile-close.jpg", "12-front-close.jpg", "13-driver-interior.jpg", "14-surround-view-camera.jpg", "15-panoramic-roof.jpg", "16-wheel.jpg", "17-second-row.jpg", "18-third-row.jpg", "19-cargo-seats-up.jpg", "20-cargo-seats-folded.jpg"
+      ],
+      "imageDirectory": "assets/inventory/bmw-x7-mhrvr1126",
+      "imageVersion": 1,
+      "seo": {
+        "title": "2020 BMW X7 xDrive40i for Sale in Los Angeles | NGM",
+        "description": "Shop this white 2020 BMW X7 xDrive40i AWD with 94,720 miles at NGM in North Hollywood. Priced at $28,945.",
+        "ogTitle": "2020 BMW X7 xDrive40i - $28,945",
+        "ogDescription": "One-owner white BMW X7 with xDrive and no reported accidents."
+      }
+    },
+    {
+      "vin": "5UXTY3C07L9C76180",
+      "stockNumber": "AVDA1126X3",
+      "slug": "inventory/2020-bmw-x3-sdrive30i/",
+      "slugPolicy": "preserved",
+      "id": "bmw-x3-avda1126x3",
+      "year": 2020,
+      "make": "BMW",
+      "model": "X3",
+      "trim": "sDrive30i",
+      "configuration": "Sport Utility 4D",
+      "bodyStyle": "SUV",
+      "exteriorColor": "Black",
+      "interiorColor": null,
+      "mileage": 32300,
+      "price": 23550,
+      "condition": "UsedCondition",
+      "availability": "active",
+      "soldDate": null,
+      "drivetrain": "RWD",
+      "badge": "Low Mileage",
+      "description": "A low-mileage black BMW X3 with rear-wheel drive, a light interior, and a clean reported accident history.",
+      "serviceHistory": null,
+      "features": ["AutoCheck score 92", "0 reported accidents", "2 reported owners", "Odometer assured", "Title brand assured", "Surround-view camera"],
+      "options": [],
+      "photographs": [
+        "01-front-three-quarter.jpg", "02-front-driver-three-quarter.jpg", "03-front.jpg", "04-driver-profile.jpg", "05-rear-driver-three-quarter.jpg", "06-rear-driver-three-quarter-close.jpg", "07-rear-driver-profile.jpg", "08-rear-passenger-three-quarter.jpg", "09-rear-passenger-profile.jpg", "10-passenger-profile.jpg", "11-front-passenger-three-quarter.jpg", "12-driver-cockpit.jpg", "13-rear-seats.jpg", "14-rear-cabin.jpg", "15-front-seats.jpg", "16-rear-three-quarter-detail.jpg", "17-rear.jpg", "18-surround-view-camera.jpg", "19-wheel.jpg", "20-cargo-area.jpg"
+      ],
+      "imageDirectory": "assets/inventory/bmw-x3-avda1126x3",
+      "imageVersion": 1,
+      "seo": {
+        "title": "2020 BMW X3 sDrive30i for Sale in Los Angeles | NGM",
+        "description": "Shop this black 2020 BMW X3 sDrive30i with 32,300 miles at NGM in North Hollywood. Priced at $23,550.",
+        "ogTitle": "2020 BMW X3 sDrive30i - $23,550",
+        "ogDescription": "Low-mileage black BMW X3 with a light interior and clean reported accident history."
+      }
+    }
+  ]
+}

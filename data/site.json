@@ -1,0 +1,27 @@
+{
+  "baseUrl": "https://ngm.fndmycar.com",
+  "dealer": {
+    "name": "NGM",
+    "legalName": "New Generation Motors",
+    "phone": "+1-818-423-3683",
+    "displayPhone": "(818) 423-3683",
+    "address": {
+      "street": "6829 Lankershim Blvd, STE 116",
+      "city": "North Hollywood",
+      "region": "CA",
+      "postalCode": "91605",
+      "country": "US"
+    }
+  },
+  "preservedUrls": {
+    "5UXCW2C00L9C91488": "inventory/2020-bmw-x7-xdrive40i/",
+    "5UXCW2C06L9B60209": "inventory/2020-bmw-x7-xdrive40i-mhrvr1126/",
+    "5UXTY3C07L9C76180": "inventory/2020-bmw-x3-sdrive30i/"
+  },
+  "staticSitemapUrls": [
+    "",
+    "financing.html",
+    "used-cars-los-angeles/",
+    "used-suvs-los-angeles/"
+  ]
+}
