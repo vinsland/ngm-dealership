@@ -722,26 +722,44 @@
         if (navigator.share) await navigator.share(shareData); else { await navigator.clipboard.writeText(shareData.url); status.textContent = "Listing link copied."; }
       } catch (error) { if (error.name !== "AbortError") status.textContent = "Copy the listing URL from your browser's address bar."; }
     });
-    function bindRequestForm(formId, successId) {
+    function bindRequestForm(formId, successId, trackSourcing = false) {
+      let submitting = false;
       document.querySelector(formId).addEventListener("submit", async event => {
         event.preventDefault();
         const form = event.currentTarget;
+        if (trackSourcing && (submitting || !form.reportValidity())) return;
+        if (trackSourcing) submitting = true;
         const success = document.querySelector(successId);
         success.classList.remove("visible");
         try {
           const response = await fetch(form.action, { method: form.method, body: new FormData(form), headers: { Accept: "application/json" } });
           if (!response.ok) throw new Error("Request failed");
+          if (trackSourcing) {
+            const confirmation = await response.json();
+            if (response.redirected || typeof confirmation?.next !== "string" ||
+                !confirmation.next.trim() || confirmation.ok === false ||
+                "error" in confirmation || "errors" in confirmation) {
+              throw new Error("Submission was not confirmed");
+            }
+          }
           success.textContent = "Thanks - we received your request and will be in touch shortly.";
           success.classList.add("visible");
           form.reset();
         } catch (error) {
           success.textContent = "We couldn't send your request. Please call or text us at (818) 423-3683.";
           success.classList.add("visible");
+          return;
+        } finally {
+          submitting = false;
+        }
+        if (trackSourcing) {
+          window.dataLayer = window.dataLayer || [];
+          window.dataLayer.push({ event: "generate_lead", lead_type: "vehicle_sourcing" });
         }
       });
     }
     bindRequestForm("#leadForm", "#formSuccess");
-    bindRequestForm("#auctionForm", "#auctionFormSuccess");
+    bindRequestForm("#auctionForm", "#auctionFormSuccess", true);
     initializeHeroCarousel();
     renderInventory();
     const requestedVehicle = new URLSearchParams(window.location.search).get("vehicle");
