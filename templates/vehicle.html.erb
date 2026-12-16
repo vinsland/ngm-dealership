@@ -16,6 +16,13 @@
   <link rel="stylesheet" href="../vehicle.css">
   <script type="application/ld+json"><%= vehicle_json_ld(vehicle) %></script>
   <script type="application/ld+json"><%= breadcrumb_json_ld(vehicle) %></script>
+<% if vehicle["availability"] == "active" -%>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    window.dataLayer.push({ ecommerce: null });
+    window.dataLayer.push(<%= vehicle_view_event(vehicle) %>);
+  </script>
+<% end -%>
 </head>
 <body>
   <header><div class="container header-inner"><a class="brand" href="/"><span class="mark">NG</span>NGM</a><nav class="nav"><a href="/#inventory">Inventory</a><a href="/financing.html">Financing</a><a class="button" href="tel:+18184233683">Call Now</a></nav></div></header>

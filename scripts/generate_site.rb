@@ -103,6 +103,17 @@ class SiteGenerator
     safe_json(payload)
   end
 
+  def vehicle_view_event(vehicle)
+    item = {
+      item_id: vehicle.fetch("id"), item_name: short_name(vehicle),
+      item_brand: vehicle.fetch("make"), item_category: vehicle.fetch("bodyStyle"),
+      price: vehicle.fetch("price"), quantity: 1
+    }
+    trim = vehicle["trim"].to_s.strip
+    item[:item_variant] = trim unless trim.empty?
+    safe_json(event: "view_item", ecommerce: { currency: "USD", value: item[:price], items: [item] })
+  end
+
   def vehicle_json_ld(vehicle)
     offer = {
       "@type" => "Offer", "price" => vehicle.fetch("price"), "priceCurrency" => "USD",
