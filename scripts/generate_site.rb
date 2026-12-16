@@ -97,13 +97,14 @@ class SiteGenerator
         body: vehicle.fetch("bodyStyle"), price: vehicle.fetch("price"), miles: vehicle.fetch("mileage"),
         drivetrain: vehicle.fetch("drivetrain"), color: vehicle.fetch("exteriorColor"), badge: vehicle.fetch("badge"),
         images: vehicle.fetch("photographs").each_index.map { |index| image_url(vehicle, index) },
-        description: vehicle.fetch("description"), features: vehicle.fetch("features") + ["Stock #{vehicle.fetch("stockNumber")}"]
+        description: vehicle.fetch("description"), features: vehicle.fetch("features") + ["Stock #{vehicle.fetch("stockNumber")}"],
+        viewEvent: vehicle_view_payload(vehicle)
       }
     end
     safe_json(payload)
   end
 
-  def vehicle_view_event(vehicle)
+  def vehicle_view_payload(vehicle)
     item = {
       item_id: vehicle.fetch("id"), item_name: short_name(vehicle),
       item_brand: vehicle.fetch("make"), item_category: vehicle.fetch("bodyStyle"),
@@ -111,7 +112,7 @@ class SiteGenerator
     }
     trim = vehicle["trim"].to_s.strip
     item[:item_variant] = trim unless trim.empty?
-    safe_json(event: "view_item", ecommerce: { currency: "USD", value: item[:price], items: [item] })
+    { event: "view_item", ecommerce: { currency: "USD", value: item[:price], items: [item] } }
   end
 
   def vehicle_json_ld(vehicle)
