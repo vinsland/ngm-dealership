@@ -20,7 +20,7 @@
   <script>
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ ecommerce: null });
-    window.dataLayer.push(<%= vehicle_view_event(vehicle) %>);
+    window.dataLayer.push(<%= safe_json(vehicle_view_payload(vehicle)) %>);
   </script>
 <% end -%>
 </head>

@@ -46,10 +46,12 @@ Dir.mktmpdir("ngm-lifecycle-source") do |source_dir|
     generate(source, output)
     homepage = output.join("index.html").read
     sitemap = output.join("sitemap.xml").read
+    homepage_vehicles = JSON.parse(homepage[/const vehicles = (.+);$/, 1]).to_h { |entry| [entry.fetch("id"), entry] }
     inventory.fetch("vehicles").each do |vehicle|
       page = output.join(vehicle.fetch("slug"), "index.html").read
       events = page.scan(/window\.dataLayer\.push\((\{"event":"view_item",[^\n]+\})\);/).flatten
       assert(events.size == 1, "active VDP must emit exactly one view_item")
+      assert(homepage_vehicles.fetch(vehicle.fetch("id")).fetch("viewEvent") == JSON.parse(events.first), "modal and VDP analytics differ")
       item = {
         "item_id" => vehicle.fetch("id"),
         "item_name" => vehicle.values_at("year", "make", "model").join(" "),
@@ -64,7 +66,7 @@ Dir.mktmpdir("ngm-lifecycle-source") do |source_dir|
       }, "view_item does not match inventory")
       assert(page.include?("push({ ecommerce: null });\n    window.dataLayer.push(#{events.first}"), "ecommerce was not cleared")
     end
-    %w[index.html used-cars-los-angeles/index.html used-suvs-los-angeles/index.html].each do |path|
+    %w[used-cars-los-angeles/index.html used-suvs-los-angeles/index.html].each do |path|
       assert(!output.join(path).read.include?('"view_item"'), "non-VDP emits view_item: #{path}")
     end
     [first_new, second_new].each do |vehicle|

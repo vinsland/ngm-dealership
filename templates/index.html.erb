@@ -660,8 +660,9 @@
     }
 
     function openModal(id, updateUrl = true) {
-      activeVehicle = vehicles.find(vehicle => vehicle.id === id);
-      if (!activeVehicle) return;
+      const vehicle = vehicles.find(item => item.id === id);
+      if (!vehicle || (modal.classList.contains("open") && activeVehicle?.id === id)) return;
+      activeVehicle = vehicle;
       galleryIndex = 0;
       if (updateUrl) setListingUrl(id);
       document.title = `${activeVehicle.year} ${activeVehicle.make} ${activeVehicle.model} | NGM`;
@@ -688,6 +689,9 @@
       document.querySelector("#modalSpecs").innerHTML = [["Mileage", activeVehicle.miles == null ? "Contact us" : `${number(activeVehicle.miles)} miles`],["Stock Number", activeVehicle.stock],["VIN", activeVehicle.vin],["Drivetrain", activeVehicle.drivetrain],["Exterior", activeVehicle.color],["Body Style", activeVehicle.body]].map(([label,value]) => `<div class="modal-spec"><span>${label}</span><strong>${value}</strong></div>`).join("");
       document.querySelector("#modalFeatures").innerHTML = activeVehicle.features.map(feature => `<li>${feature}</li>`).join("");
       modal.classList.add("open"); modal.setAttribute("aria-hidden", "false"); document.body.classList.add("modal-open"); document.querySelector("#modalClose").focus();
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({ ecommerce: null });
+      window.dataLayer.push(vehicle.viewEvent);
     }
     function closeModal(updateUrl = true) { closeFullscreen(); modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); document.body.classList.remove("modal-open"); document.title = defaultTitle; if (updateUrl) setListingUrl(); }
     function openFullscreen() { if (!activeVehicle || !activeVehicle.images.length) return; updateGallery(); fullscreenViewer.classList.add("open"); fullscreenViewer.setAttribute("aria-hidden", "false"); document.querySelector("#fullscreenClose").focus(); }
@@ -762,8 +766,13 @@
     bindRequestForm("#auctionForm", "#auctionFormSuccess", true);
     initializeHeroCarousel();
     renderInventory();
-    const requestedVehicle = new URLSearchParams(window.location.search).get("vehicle");
-    if (requestedVehicle && vehicles.some(vehicle => vehicle.id === requestedVehicle)) openModal(requestedVehicle, false);
+    function syncVehicleFromUrl() {
+      const id = new URLSearchParams(window.location.search).get("vehicle");
+      if (vehicles.some(vehicle => vehicle.id === id)) openModal(id, false);
+      else if (modal.classList.contains("open")) closeModal(false);
+    }
+    window.addEventListener("popstate", syncVehicleFromUrl);
+    syncVehicleFromUrl();
   </script>
 </body>
 </html>
