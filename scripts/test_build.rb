@@ -46,6 +46,27 @@ Dir.mktmpdir("ngm-lifecycle-source") do |source_dir|
     generate(source, output)
     homepage = output.join("index.html").read
     sitemap = output.join("sitemap.xml").read
+    inventory.fetch("vehicles").each do |vehicle|
+      page = output.join(vehicle.fetch("slug"), "index.html").read
+      events = page.scan(/window\.dataLayer\.push\((\{"event":"view_item",[^\n]+\})\);/).flatten
+      assert(events.size == 1, "active VDP must emit exactly one view_item")
+      item = {
+        "item_id" => vehicle.fetch("id"),
+        "item_name" => vehicle.values_at("year", "make", "model").join(" "),
+        "item_brand" => vehicle.fetch("make"),
+        "item_category" => vehicle.fetch("bodyStyle"),
+        "price" => vehicle.fetch("price"), "quantity" => 1
+      }
+      trim = vehicle["trim"].to_s.strip
+      item["item_variant"] = trim unless trim.empty?
+      assert(JSON.parse(events.first) == {
+        "event" => "view_item", "ecommerce" => { "currency" => "USD", "value" => item["price"], "items" => [item] }
+      }, "view_item does not match inventory")
+      assert(page.include?("push({ ecommerce: null });\n    window.dataLayer.push(#{events.first}"), "ecommerce was not cleared")
+    end
+    %w[index.html used-cars-los-angeles/index.html used-suvs-los-angeles/index.html].each do |path|
+      assert(!output.join(path).read.include?('"view_item"'), "non-VDP emits view_item: #{path}")
+    end
     [first_new, second_new].each do |vehicle|
       assert(output.join(vehicle["slug"], "index.html").file?, "new VDP was not generated")
       assert(homepage.include?(vehicle["vin"]), "new vehicle missing from homepage data")
@@ -90,6 +111,7 @@ Dir.mktmpdir("ngm-lifecycle-source") do |source_dir|
     assert(!sitemap.include?(sold.fetch("slug")), "sold URL remains in sitemap")
     assert(vdp.include?("Sold"), "sold status is not visible on retained VDP")
     assert(vdp.include?("https://schema.org/SoldOut"), "sold structured availability is missing")
+    assert(!vdp.include?('"view_item"'), "sold VDP emits view_item")
     assert(!vdp.include?("Ask About This Vehicle"), "sold VDP retains vehicle purchase CTA")
     assert(!vdp.include?("mobile-call"), "sold VDP retains sticky vehicle call CTA")
     assert(vdp.include?("View Available Inventory"), "sold VDP does not link to active inventory")
