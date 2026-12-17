@@ -41,9 +41,18 @@ class SiteGenerator
   def full_name(vehicle); "#{vehicle.fetch("year")} #{vehicle.fetch("make")} #{model_name(vehicle)}"; end
   def short_name(vehicle); "#{vehicle.fetch("year")} #{vehicle.fetch("make")} #{vehicle.fetch("model")}"; end
   def canonical_url(vehicle); "#{base_url}/#{vehicle.fetch("slug")}"; end
-  def vehicle_seo_title(vehicle); vehicle["availability"] == "sold" ? "#{full_name(vehicle)} Sold | NGM" : vehicle.dig("seo", "title"); end
+  def vehicle_label(vehicle)
+    color = vehicle["exteriorColor"].to_s.strip
+    identical = inventory.count do |other|
+      full_name(other).casecmp?(full_name(vehicle)) &&
+        other["exteriorColor"].to_s.strip.casecmp?(color)
+    end
+    color.empty? || identical > 1 ? "Stock #{vehicle.fetch("stockNumber")}" : color
+  end
+
+  def vehicle_seo_title(vehicle); vehicle["availability"] == "sold" ? "#{full_name(vehicle)} Sold | NGM" : "#{full_name(vehicle)} (#{vehicle_label(vehicle)}) for Sale in Los Angeles | NGM"; end
   def vehicle_seo_description(vehicle); vehicle["availability"] == "sold" ? "This #{full_name(vehicle)} has been sold. Browse current pre-owned vehicle inventory from NGM in North Hollywood, Los Angeles." : vehicle.dig("seo", "description"); end
-  def vehicle_og_title(vehicle); vehicle["availability"] == "sold" ? "#{full_name(vehicle)} - Sold" : vehicle.dig("seo", "ogTitle"); end
+  def vehicle_og_title(vehicle); vehicle["availability"] == "sold" ? "#{full_name(vehicle)} - Sold" : vehicle_seo_title(vehicle); end
   def vehicle_og_description(vehicle); vehicle["availability"] == "sold" ? "This vehicle has been sold. View currently available inventory from NGM." : vehicle.dig("seo", "ogDescription"); end
 
   def safe_json(value)
@@ -159,7 +168,11 @@ class SiteGenerator
     safe_json(
       "@context" => "https://schema.org", "@graph" => [
         { "@type" => "CollectionPage", "name" => category[:heading], "url" => category[:canonical], "description" => category[:schema_description], "isPartOf" => { "@id" => "#{base_url}/#dealer" } },
-        { "@type" => "ItemList", "numberOfItems" => category_vehicles.length, "itemListElement" => category_vehicles.each_with_index.map { |vehicle, index| { "@type" => "ListItem", "position" => index + 1, "name" => full_name(vehicle), "url" => canonical_url(vehicle) } } }
+        { "@type" => "ItemList", "numberOfItems" => category_vehicles.length, "itemListElement" => category_vehicles.each_with_index.map { |vehicle, index| { "@type" => "ListItem", "position" => index + 1, "name" => full_name(vehicle), "url" => canonical_url(vehicle) } } },
+        { "@type" => "BreadcrumbList", "itemListElement" => [
+          { "@type" => "ListItem", "position" => 1, "name" => "Home", "item" => "#{base_url}/" },
+          { "@type" => "ListItem", "position" => 2, "name" => category[:crumb], "item" => category[:canonical] }
+        ] }
       ]
     )
   end
@@ -202,26 +215,32 @@ class SiteGenerator
     {
       cars: {
         path: "used-cars-los-angeles/", title: "Used Cars for Sale in Los Angeles | NGM",
-        description: "Shop current pre-owned vehicles at NGM in North Hollywood. Browse BMW X3 and BMW X7 inventory with mileage and pricing.",
-        canonical: "#{base_url}/used-cars-los-angeles/", og_description: "Browse current pre-owned BMW vehicles from NGM.", og_image: image,
+        description: "Browse current pre-owned vehicles at NGM in North Hollywood. Compare prices, mileage and vehicle details, or ask us to help find your next car.",
+        canonical: "#{base_url}/used-cars-los-angeles/", og_description: "Browse current pre-owned vehicles from NGM in North Hollywood.", og_image: image,
         crumb: "Used Cars in Los Angeles", eyebrow: "North Hollywood used car dealer", heading: "Used Cars for Sale in Los Angeles",
         lead: "Explore our current pre-owned inventory with visible mileage, vehicle history highlights and available pricing.",
         secondary_href: "/financing.html", secondary_text: "Apply for Financing",
-        inventory_heading: "Current inventory", inventory_copy: "Our current selection includes one BMW X3 and two BMW X7 SUVs.", include_stock: false,
+        inventory_heading: "Current inventory", inventory_copy: "Compare asking prices and mileage, then open a listing for photos, equipment and vehicle-specific details.", include_stock: false,
         schema_description: "Current pre-owned vehicles offered by NGM in North Hollywood, Los Angeles.",
-        supporting_html: "",
+        supporting_html: <<~HTML,
+          <div><h2>Compare pre-owned European vehicles</h2><p>NGM focuses on pre-owned European vehicles in North Hollywood. Look beyond price: compare mileage, equipment and the history details shown in each listing. Shopping by body style? Browse our <a href="/used-suvs-los-angeles/">used SUVs in Los Angeles</a>.</p></div>
+          <div><h2>Plan a visit or ask us to find a car</h2><p><a href="/#contact">Contact NGM</a> to confirm availability and ask about arranging a test drive. If your preferred vehicle isn't listed, <a href="/#vehicle-search">tell us what you're looking for</a>.</p></div>
+        HTML
         footer: "NGM · Used vehicles in North Hollywood and Los Angeles · (818) 423-3683", filter: ->(_vehicle) { true }
       },
       suvs: {
         path: "used-suvs-los-angeles/", title: "Used SUVs for Sale in Los Angeles | NGM",
-        description: "Browse current used BMW SUVs for sale in Los Angeles. View prices, mileage and details at NGM in North Hollywood.",
-        canonical: "#{base_url}/used-suvs-los-angeles/", og_description: "Explore our current pre-owned BMW SUV inventory.", og_image: image,
-        crumb: "Used SUVs in Los Angeles", eyebrow: "Current BMW SUV inventory", heading: "Used SUVs for Sale in Los Angeles",
-        lead: "Compare our current BMW X3 and BMW X7 inventory with mileage, history details and available pricing.",
+        description: "Explore used SUVs at New Generation Motors in North Hollywood. Compare available vehicles by price, mileage, features and individual vehicle details.",
+        canonical: "#{base_url}/used-suvs-los-angeles/", og_description: "Explore current used SUVs at NGM in North Hollywood.", og_image: image,
+        crumb: "Used SUVs in Los Angeles", eyebrow: "North Hollywood SUV inventory", heading: "Used SUVs for Sale in Los Angeles",
+        lead: "Shop current used SUVs at NGM. Open each listing to compare mileage, photos and the equipment listed for that vehicle.",
         secondary_href: "tel:+18184233683", secondary_text: "Call (818) 423-3683",
         inventory_heading: "Available used SUVs", inventory_copy: "Inventory is updated as vehicles arrive or sell. Contact us to confirm availability before visiting.", include_stock: true,
-        schema_description: "Current used BMW SUVs offered by NGM in North Hollywood, Los Angeles.",
-        supporting_html: "<div><h2>BMW X3 versatility</h2><p>The X3 offers compact luxury SUV practicality with useful cargo space and everyday maneuverability.</p></div><div><h2>BMW X7 space</h2><p>The X7 adds three-row flexibility, premium comfort and xDrive all-wheel drive.</p></div>",
+        schema_description: "Current used SUVs offered by NGM in North Hollywood, Los Angeles.",
+        supporting_html: <<~HTML,
+          <div><h2>Compact or larger SUV?</h2><p>Start with the number of passengers you carry and the cargo you need to fit. A compact SUV may be easier to park; if you need more seating or room for luggage, compare larger options and check the layout with the seats in use.</p></div>
+          <div><h2>What to check on a used luxury SUV</h2><p>Compare drivetrain and equipment on the individual listing rather than assuming all examples of a trim have the same options. Ask NGM to confirm any must-have features before visiting, or <a href="/used-cars-los-angeles/">browse all pre-owned vehicles</a> if you're also considering other body styles.</p></div>
+        HTML
         footer: "NGM · Used SUVs in North Hollywood and Los Angeles · (818) 423-3683", filter: ->(vehicle) { vehicle["bodyStyle"] == "SUV" }
       }
     }

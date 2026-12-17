@@ -32,7 +32,7 @@
       <div class="photo"><img src="/<%= image_url(vehicle, 0) %>" alt="<%= h(vehicle_image_alt(vehicle, 0)) %>"></div>
       <div class="content">
         <p class="kicker"><%= vehicle["availability"] == "sold" ? "Sold" : h(vehicle["badge"]) %></p>
-        <h1><%= h(full_name(vehicle)) %></h1>
+        <h1><%= h(full_name(vehicle)) %><% if vehicle["availability"] == "active" %> &mdash; <%= h(vehicle_label(vehicle)) %><% end %></h1>
         <p class="trim"><%= h(vehicle["configuration"]) %></p>
         <p class="price"><%= vehicle["availability"] == "sold" ? "Sold" : money(vehicle["price"]) %></p>
         <p class="description"><%= h(vehicle["description"]) %></p>
