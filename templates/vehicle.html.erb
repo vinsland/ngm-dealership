@@ -45,7 +45,7 @@
           <div class="spec"><span>Status</span><strong><%= vehicle["availability"] == "sold" ? "Sold" : "Available" %></strong></div>
         </div>
 <% if vehicle["availability"] == "active" -%>
-          <div class="actions"><a class="button" href="tel:+18184233683">Call (818) 423-3683</a><a class="button secondary" href="/#contact">Ask About This Vehicle</a></div>
+          <div class="actions"><a class="button" href="/?lead_vehicle=<%= h(CGI.escape(vehicle.fetch("id"))) %>&amp;lead_intent=test_drive#contact">Request a Test Drive</a><a class="button secondary" href="/?lead_vehicle=<%= h(CGI.escape(vehicle.fetch("id"))) %>#contact">Ask About This Vehicle</a><a class="button secondary" href="tel:+18184233683">Call (818) 423-3683</a></div>
 <% else -%>
           <div class="actions"><a class="button" href="/#inventory">View Available Inventory</a></div>
 <% end -%>

@@ -103,7 +103,7 @@ class SiteGenerator
       {
         id: vehicle.fetch("id"), seoPath: vehicle.fetch("slug"), stock: vehicle.fetch("stockNumber"), vin: vehicle.fetch("vin"),
         year: vehicle.fetch("year"), make: vehicle.fetch("make"), model: model_name(vehicle), trim: vehicle.fetch("configuration"),
-        body: vehicle.fetch("bodyStyle"), price: vehicle.fetch("price"), miles: vehicle.fetch("mileage"),
+        baseModel: vehicle.fetch("model"), body: vehicle.fetch("bodyStyle"), price: vehicle.fetch("price"), miles: vehicle.fetch("mileage"),
         drivetrain: vehicle.fetch("drivetrain"), color: vehicle.fetch("exteriorColor"), badge: vehicle.fetch("badge"),
         images: vehicle.fetch("photographs").each_index.map { |index| image_url(vehicle, index) },
         description: vehicle.fetch("description"), features: vehicle.fetch("features") + ["Stock #{vehicle.fetch("stockNumber")}"],

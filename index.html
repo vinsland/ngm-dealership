@@ -516,17 +516,18 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <section id="contact" class="section">
       <div class="container contact-grid">
         <div class="contact-copy">
-          <p class="kicker">Let's talk</p><h2>Found something you like?</h2>
+          <p class="kicker">Let's talk</p><h2>Request a test drive</h2>
           <p>Tell us which vehicle caught your eye. We can answer questions, share more photos, or arrange a viewing.</p>
           <div class="contact-links"><a class="contact-link" href="tel:+18184233683"><span class="trust-icon">#</span><span><strong>(818) 423-3683</strong><br>Call or text us</span></a><a class="contact-link" href="https://maps.google.com/?q=6829+Lankershim+Blvd+STE+116+North+Hollywood+CA+91605" target="_blank" rel="noopener"><span class="trust-icon">LA</span><span><strong>6829 Lankershim Blvd, STE 116</strong><br>North Hollywood, CA 91605</span></a></div>
         </div>
         <form id="leadForm" class="contact-form" action="https://formspree.io/f/mrededgd" method="POST" data-clarity-mask="true">
+          <label class="field field-full">Request type<select id="leadIntent" name="request_type"><option value="test_drive">Test drive</option><option value="vehicle_inquiry">Vehicle inquiry</option></select></label>
           <label class="field">Your Name<input name="name" type="text" placeholder="Full name" required></label>
           <label class="field">Phone Number<input name="phone" type="tel" placeholder="(818) 555-0123" required></label>
           <label class="field field-full">Vehicle<select id="vehicleSelect" name="vehicle"><option value="">General question</option></select></label>
           <label class="field field-full">How can we help?<textarea name="message" placeholder="I'd like to schedule a viewing..."></textarea></label>
           <button class="button button-primary" type="submit">Send My Request</button>
-          <p id="formSuccess" class="form-success">Thanks - we received your request and will be in touch shortly.</p>
+          <p id="formSuccess" class="form-success" role="status">Thanks - we received your request and will be in touch shortly.</p>
           <p class="form-note">By submitting, you agree that NGM may contact you about your request.</p>
         </form>
       </div>
@@ -539,7 +540,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="modal-card">
       <button id="modalClose" class="modal-close" type="button" aria-label="Close vehicle details">&times;</button>
       <div class="modal-gallery"><img id="modalImage" class="modal-image" src="" alt="" title="View full size"><div id="modalPlaceholder" class="modal-placeholder" hidden><div class="vehicle-placeholder-inner"><span id="modalPlaceholderMark" class="vehicle-placeholder-mark"></span><span id="modalPlaceholderName" class="vehicle-placeholder-name"></span></div></div><div class="gallery-nav"><button id="galleryPrev" class="gallery-button" type="button" aria-label="Previous photo">&larr;</button><button id="galleryNext" class="gallery-button" type="button" aria-label="Next photo">&rarr;</button></div><span id="galleryMeta" class="gallery-meta" hidden></span></div>
-      <div class="modal-content"><p id="modalBadge" class="kicker"></p><h2 id="modalTitle"></h2><p id="modalTrim" class="vehicle-trim"></p><div id="modalPrice" class="modal-price"></div><p id="modalDescription" class="modal-description"></p><div id="modalSpecs" class="modal-specs"></div><h3>Highlights</h3><ul id="modalFeatures" class="feature-list"></ul><div class="modal-actions"><button id="modalInquiry" class="button button-primary" type="button">Ask About This Vehicle</button><button id="shareListing" class="button button-ghost" type="button">Share Listing</button><a class="button button-ghost" href="tel:+18184233683">Call (818) 423-3683</a></div><p id="shareStatus" class="share-status" aria-live="polite"></p></div><a class="mobile-call" href="tel:+18184233683">Call NGM · (818) 423-3683</a>
+      <div class="modal-content"><p id="modalBadge" class="kicker"></p><h2 id="modalTitle"></h2><p id="modalTrim" class="vehicle-trim"></p><div id="modalPrice" class="modal-price"></div><p id="modalDescription" class="modal-description"></p><div id="modalSpecs" class="modal-specs"></div><h3>Highlights</h3><ul id="modalFeatures" class="feature-list"></ul><div class="modal-actions"><button id="modalTestDrive" class="button button-primary" type="button">Request a Test Drive</button><button id="modalInquiry" class="button button-ghost" type="button">Ask About This Vehicle</button><button id="shareListing" class="button button-ghost" type="button">Share Listing</button><a class="button button-ghost" href="tel:+18184233683">Call (818) 423-3683</a></div><p id="shareStatus" class="share-status" aria-live="polite"></p></div><a class="mobile-call" href="tel:+18184233683">Call NGM · (818) 423-3683</a>
     </div>
   </div>
 
@@ -552,7 +553,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   </div>
 
   <script>
-    const vehicles = [{"id":"bmw-x7-avx7m","seoPath":"inventory/2020-bmw-x7-xdrive40i/","stock":"AVX7M","vin":"5UXCW2C00L9C91488","year":2020,"make":"BMW","model":"X7 xDrive40i","trim":"Sport Utility 4D","body":"SUV","price":30950,"miles":72300,"drivetrain":"AWD","color":"Black","badge":"Luxury SUV","images":["assets/inventory/bmw-x7-avx7m/01-front-three-quarter.jpg?v=2","assets/inventory/bmw-x7-avx7m/02-driver-profile.jpg?v=2","assets/inventory/bmw-x7-avx7m/03-headlight-detail.jpg?v=2","assets/inventory/bmw-x7-avx7m/04-front-three-quarter-alt.jpg?v=2","assets/inventory/bmw-x7-avx7m/05-driver-side-profile.jpg?v=2","assets/inventory/bmw-x7-avx7m/06-rear-driver-three-quarter.jpg?v=2","assets/inventory/bmw-x7-avx7m/07-rear-passenger-three-quarter.jpg?v=2","assets/inventory/bmw-x7-avx7m/08-rear.jpg?v=2","assets/inventory/bmw-x7-avx7m/09-passenger-side-profile.jpg?v=2","assets/inventory/bmw-x7-avx7m/10-front.jpg?v=2","assets/inventory/bmw-x7-avx7m/11-driver-interior.jpg?v=2","assets/inventory/bmw-x7-avx7m/12-cockpit.jpg?v=2","assets/inventory/bmw-x7-avx7m/13-instrument-cluster.jpg?v=2","assets/inventory/bmw-x7-avx7m/14-rear-cabin.jpg?v=2","assets/inventory/bmw-x7-avx7m/15-front-seats-panoramic-roof.jpg?v=2","assets/inventory/bmw-x7-avx7m/16-dashboard-steering.jpg?v=2","assets/inventory/bmw-x7-avx7m/17-door-controls.jpg?v=2","assets/inventory/bmw-x7-avx7m/18-rear-climate-controls.jpg?v=2","assets/inventory/bmw-x7-avx7m/19-second-row.jpg?v=2","assets/inventory/bmw-x7-avx7m/20-center-console.jpg?v=2"],"description":"A full-size BMW luxury SUV with xDrive all-wheel drive, three-row versatility, and a clean reported accident history.","features":["AutoCheck score 93","0 reported accidents","2 reported owners","Odometer assured","Title brand assured","xDrive all-wheel drive","Panoramic roof","Stock AVX7M"],"viewEvent":{"event":"view_item","ecommerce":{"currency":"USD","value":30950,"items":[{"item_id":"bmw-x7-avx7m","item_name":"2020 BMW X7","item_brand":"BMW","item_category":"SUV","price":30950,"quantity":1,"item_variant":"xDrive40i"}]}}},{"id":"bmw-x7-mhrvr1126","seoPath":"inventory/2020-bmw-x7-xdrive40i-mhrvr1126/","stock":"MHRVR1126","vin":"5UXCW2C06L9B60209","year":2020,"make":"BMW","model":"X7 xDrive40i","trim":"Sport Utility 4D","body":"SUV","price":28945,"miles":94720,"drivetrain":"AWD","color":"White","badge":"One Owner","images":["assets/inventory/bmw-x7-mhrvr1126/01-front-three-quarter.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/02-driver-side-three-quarter.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/03-front-passenger-three-quarter.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/04-driver-profile.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/05-rear-driver-profile.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/06-rear-passenger-profile.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/07-front.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/08-passenger-profile.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/09-rear-passenger-three-quarter.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/10-rear.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/11-driver-profile-close.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/12-front-close.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/13-driver-interior.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/14-surround-view-camera.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/15-panoramic-roof.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/16-wheel.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/17-second-row.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/18-third-row.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/19-cargo-seats-up.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/20-cargo-seats-folded.jpg?v=1"],"description":"A one-owner BMW X7 with xDrive all-wheel drive, three-row versatility, and no reported accidents.","features":["AutoCheck score 93","0 reported accidents","1 reported owner","Odometer assured","Title brand assured","xDrive all-wheel drive","Panoramic roof","Surround-view camera","Stock MHRVR1126"],"viewEvent":{"event":"view_item","ecommerce":{"currency":"USD","value":28945,"items":[{"item_id":"bmw-x7-mhrvr1126","item_name":"2020 BMW X7","item_brand":"BMW","item_category":"SUV","price":28945,"quantity":1,"item_variant":"xDrive40i"}]}}},{"id":"bmw-x3-avda1126x3","seoPath":"inventory/2020-bmw-x3-sdrive30i/","stock":"AVDA1126X3","vin":"5UXTY3C07L9C76180","year":2020,"make":"BMW","model":"X3 sDrive30i","trim":"Sport Utility 4D","body":"SUV","price":23550,"miles":32300,"drivetrain":"RWD","color":"Black","badge":"Low Mileage","images":["assets/inventory/bmw-x3-avda1126x3/01-front-three-quarter.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/02-front-driver-three-quarter.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/03-front.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/04-driver-profile.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/05-rear-driver-three-quarter.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/06-rear-driver-three-quarter-close.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/07-rear-driver-profile.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/08-rear-passenger-three-quarter.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/09-rear-passenger-profile.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/10-passenger-profile.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/11-front-passenger-three-quarter.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/12-driver-cockpit.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/13-rear-seats.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/14-rear-cabin.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/15-front-seats.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/16-rear-three-quarter-detail.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/17-rear.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/18-surround-view-camera.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/19-wheel.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/20-cargo-area.jpg?v=1"],"description":"A low-mileage black BMW X3 with rear-wheel drive, a light interior, and a clean reported accident history.","features":["AutoCheck score 92","0 reported accidents","2 reported owners","Odometer assured","Title brand assured","Surround-view camera","Stock AVDA1126X3"],"viewEvent":{"event":"view_item","ecommerce":{"currency":"USD","value":23550,"items":[{"item_id":"bmw-x3-avda1126x3","item_name":"2020 BMW X3","item_brand":"BMW","item_category":"SUV","price":23550,"quantity":1,"item_variant":"sDrive30i"}]}}}];
+    const vehicles = [{"id":"bmw-x7-avx7m","seoPath":"inventory/2020-bmw-x7-xdrive40i/","stock":"AVX7M","vin":"5UXCW2C00L9C91488","year":2020,"make":"BMW","model":"X7 xDrive40i","trim":"Sport Utility 4D","baseModel":"X7","body":"SUV","price":30950,"miles":72300,"drivetrain":"AWD","color":"Black","badge":"Luxury SUV","images":["assets/inventory/bmw-x7-avx7m/01-front-three-quarter.jpg?v=2","assets/inventory/bmw-x7-avx7m/02-driver-profile.jpg?v=2","assets/inventory/bmw-x7-avx7m/03-headlight-detail.jpg?v=2","assets/inventory/bmw-x7-avx7m/04-front-three-quarter-alt.jpg?v=2","assets/inventory/bmw-x7-avx7m/05-driver-side-profile.jpg?v=2","assets/inventory/bmw-x7-avx7m/06-rear-driver-three-quarter.jpg?v=2","assets/inventory/bmw-x7-avx7m/07-rear-passenger-three-quarter.jpg?v=2","assets/inventory/bmw-x7-avx7m/08-rear.jpg?v=2","assets/inventory/bmw-x7-avx7m/09-passenger-side-profile.jpg?v=2","assets/inventory/bmw-x7-avx7m/10-front.jpg?v=2","assets/inventory/bmw-x7-avx7m/11-driver-interior.jpg?v=2","assets/inventory/bmw-x7-avx7m/12-cockpit.jpg?v=2","assets/inventory/bmw-x7-avx7m/13-instrument-cluster.jpg?v=2","assets/inventory/bmw-x7-avx7m/14-rear-cabin.jpg?v=2","assets/inventory/bmw-x7-avx7m/15-front-seats-panoramic-roof.jpg?v=2","assets/inventory/bmw-x7-avx7m/16-dashboard-steering.jpg?v=2","assets/inventory/bmw-x7-avx7m/17-door-controls.jpg?v=2","assets/inventory/bmw-x7-avx7m/18-rear-climate-controls.jpg?v=2","assets/inventory/bmw-x7-avx7m/19-second-row.jpg?v=2","assets/inventory/bmw-x7-avx7m/20-center-console.jpg?v=2"],"description":"A full-size BMW luxury SUV with xDrive all-wheel drive, three-row versatility, and a clean reported accident history.","features":["AutoCheck score 93","0 reported accidents","2 reported owners","Odometer assured","Title brand assured","xDrive all-wheel drive","Panoramic roof","Stock AVX7M"],"viewEvent":{"event":"view_item","ecommerce":{"currency":"USD","value":30950,"items":[{"item_id":"bmw-x7-avx7m","item_name":"2020 BMW X7","item_brand":"BMW","item_category":"SUV","price":30950,"quantity":1,"item_variant":"xDrive40i"}]}}},{"id":"bmw-x7-mhrvr1126","seoPath":"inventory/2020-bmw-x7-xdrive40i-mhrvr1126/","stock":"MHRVR1126","vin":"5UXCW2C06L9B60209","year":2020,"make":"BMW","model":"X7 xDrive40i","trim":"Sport Utility 4D","baseModel":"X7","body":"SUV","price":28945,"miles":94720,"drivetrain":"AWD","color":"White","badge":"One Owner","images":["assets/inventory/bmw-x7-mhrvr1126/01-front-three-quarter.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/02-driver-side-three-quarter.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/03-front-passenger-three-quarter.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/04-driver-profile.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/05-rear-driver-profile.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/06-rear-passenger-profile.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/07-front.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/08-passenger-profile.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/09-rear-passenger-three-quarter.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/10-rear.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/11-driver-profile-close.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/12-front-close.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/13-driver-interior.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/14-surround-view-camera.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/15-panoramic-roof.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/16-wheel.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/17-second-row.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/18-third-row.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/19-cargo-seats-up.jpg?v=1","assets/inventory/bmw-x7-mhrvr1126/20-cargo-seats-folded.jpg?v=1"],"description":"A one-owner BMW X7 with xDrive all-wheel drive, three-row versatility, and no reported accidents.","features":["AutoCheck score 93","0 reported accidents","1 reported owner","Odometer assured","Title brand assured","xDrive all-wheel drive","Panoramic roof","Surround-view camera","Stock MHRVR1126"],"viewEvent":{"event":"view_item","ecommerce":{"currency":"USD","value":28945,"items":[{"item_id":"bmw-x7-mhrvr1126","item_name":"2020 BMW X7","item_brand":"BMW","item_category":"SUV","price":28945,"quantity":1,"item_variant":"xDrive40i"}]}}},{"id":"bmw-x3-avda1126x3","seoPath":"inventory/2020-bmw-x3-sdrive30i/","stock":"AVDA1126X3","vin":"5UXTY3C07L9C76180","year":2020,"make":"BMW","model":"X3 sDrive30i","trim":"Sport Utility 4D","baseModel":"X3","body":"SUV","price":23550,"miles":32300,"drivetrain":"RWD","color":"Black","badge":"Low Mileage","images":["assets/inventory/bmw-x3-avda1126x3/01-front-three-quarter.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/02-front-driver-three-quarter.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/03-front.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/04-driver-profile.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/05-rear-driver-three-quarter.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/06-rear-driver-three-quarter-close.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/07-rear-driver-profile.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/08-rear-passenger-three-quarter.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/09-rear-passenger-profile.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/10-passenger-profile.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/11-front-passenger-three-quarter.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/12-driver-cockpit.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/13-rear-seats.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/14-rear-cabin.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/15-front-seats.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/16-rear-three-quarter-detail.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/17-rear.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/18-surround-view-camera.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/19-wheel.jpg?v=1","assets/inventory/bmw-x3-avda1126x3/20-cargo-area.jpg?v=1"],"description":"A low-mileage black BMW X3 with rear-wheel drive, a light interior, and a clean reported accident history.","features":["AutoCheck score 92","0 reported accidents","2 reported owners","Odometer assured","Title brand assured","Surround-view camera","Stock AVDA1126X3"],"viewEvent":{"event":"view_item","ecommerce":{"currency":"USD","value":23550,"items":[{"item_id":"bmw-x3-avda1126x3","item_name":"2020 BMW X3","item_brand":"BMW","item_category":"SUV","price":23550,"quantity":1,"item_variant":"sDrive30i"}]}}}];
 
     vehicles.sort((a, b) => (b.price ?? -1) - (a.price ?? -1));
 
@@ -711,7 +712,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     function closeModal(updateUrl = true) { closeFullscreen(); modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); document.body.classList.remove("modal-open"); document.title = defaultTitle; if (updateUrl) setListingUrl(); }
     function openFullscreen() { if (!activeVehicle || !activeVehicle.images.length) return; updateGallery(); fullscreenViewer.classList.add("open"); fullscreenViewer.setAttribute("aria-hidden", "false"); document.querySelector("#fullscreenClose").focus(); }
     function closeFullscreen() { fullscreenViewer.classList.remove("open"); fullscreenViewer.setAttribute("aria-hidden", "true"); }
-    function selectVehicle(id) { const vehicle = vehicles.find(item => item.id === id); vehicleSelect.value = id; closeModal(); document.querySelector("#contact").scrollIntoView({ behavior: "smooth" }); setTimeout(() => document.querySelector('#leadForm input[name="name"]').focus(), 550); }
+    const leadIntent = document.querySelector("#leadIntent");
+    function selectVehicle(id, intent = "vehicle_inquiry") { vehicleSelect.value = id; leadIntent.value = intent; closeModal(); document.querySelector("#contact").scrollIntoView({ behavior: "smooth" }); setTimeout(() => document.querySelector('#leadForm input[name="name"]').focus(), 550); }
 
     vehicles.forEach(vehicle => { const option = document.createElement("option"); option.value = vehicle.id; option.textContent = `${vehicle.year} ${vehicle.make} ${vehicle.model} · Stock ${vehicle.stock}`; vehicleSelect.appendChild(option); });
     grid.addEventListener("click", event => { const details = event.target.closest("[data-details]"); const inquiry = event.target.closest("[data-inquire]"); if (details) { event.preventDefault(); openModal(details.dataset.details); } if (inquiry) selectVehicle(inquiry.dataset.inquire); });
@@ -728,6 +730,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       if (event.key === "ArrowRight" && (modal.classList.contains("open") || fullscreenViewer.classList.contains("open"))) changePhoto(1);
     });
     document.querySelector("#modalInquiry").addEventListener("click", () => selectVehicle(activeVehicle.id));
+    document.querySelector("#modalTestDrive").addEventListener("click", () => selectVehicle(activeVehicle.id, "test_drive"));
     document.querySelector("#galleryPrev").addEventListener("click", () => changePhoto(-1));
     document.querySelector("#galleryNext").addEventListener("click", () => changePhoto(1));
     document.querySelector("#fullscreenPrev").addEventListener("click", () => changePhoto(-1));
@@ -741,19 +744,34 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         if (navigator.share) await navigator.share(shareData); else { await navigator.clipboard.writeText(shareData.url); status.textContent = "Listing link copied."; }
       } catch (error) { if (error.name !== "AbortError") status.textContent = "Copy the listing URL from your browser's address bar."; }
     });
-    function bindRequestForm(formId, successId, trackSourcing = false) {
+    function bindRequestForm(formId, successId, sourcing = false) {
       let submitting = false;
       document.querySelector(formId).addEventListener("submit", async event => {
         event.preventDefault();
         const form = event.currentTarget;
-        if (trackSourcing && (submitting || !form.reportValidity())) return;
-        if (trackSourcing) submitting = true;
+        if (submitting || !form.reportValidity()) return;
+        const leadType = sourcing ? "vehicle_sourcing" : leadIntent.value;
+        if (!["vehicle_sourcing", "test_drive", "vehicle_inquiry"].includes(leadType)) return;
+        const selectedVehicle = sourcing ? null : vehicles.find(vehicle => vehicle.id === vehicleSelect.value);
+        const item = selectedVehicle?.viewEvent.ecommerce.items[0];
+        const payload = { event: "generate_lead", lead_type: leadType };
+        if (item) Object.assign(payload, {
+          item_id: item.item_id, vehicle_year: selectedVehicle.year,
+          vehicle_make: item.item_brand, vehicle_model: selectedVehicle.baseModel,
+          vehicle_trim: item.item_variant ?? null
+        });
+        submitting = true;
+        const button = form.querySelector('[type="submit"]');
+        const buttonText = button.textContent;
+        button.disabled = true;
+        button.textContent = "Sending...";
+        form.setAttribute("aria-busy", "true");
         const success = document.querySelector(successId);
         success.classList.remove("visible");
         try {
           const response = await fetch(form.action, { method: form.method, body: new FormData(form), headers: { Accept: "application/json" } });
           if (!response.ok) throw new Error("Request failed");
-          if (trackSourcing) {
+          {
             const confirmation = await response.json();
             if (response.redirected || typeof confirmation?.next !== "string" ||
                 !confirmation.next.trim() || confirmation.ok === false ||
@@ -770,17 +788,27 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
           return;
         } finally {
           submitting = false;
+          button.disabled = false;
+          button.textContent = buttonText;
+          form.removeAttribute("aria-busy");
         }
-        if (trackSourcing) {
+        try {
           window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({ event: "generate_lead", lead_type: "vehicle_sourcing" });
-        }
+          window.dataLayer.push({ item_id: null, vehicle_year: null, vehicle_make: null, vehicle_model: null, vehicle_trim: null });
+          window.dataLayer.push(payload);
+        } catch {}
       });
     }
     bindRequestForm("#leadForm", "#formSuccess");
     bindRequestForm("#auctionForm", "#auctionFormSuccess", true);
     initializeHeroCarousel();
     renderInventory();
+    const leadParams = new URLSearchParams(window.location.search);
+    const leadVehicle = vehicles.find(vehicle => vehicle.id === leadParams.get("lead_vehicle"));
+    if (leadVehicle) {
+      vehicleSelect.value = leadVehicle.id;
+      leadIntent.value = leadParams.get("lead_intent") === "test_drive" ? "test_drive" : "vehicle_inquiry";
+    }
     function syncVehicleFromUrl() {
       const id = new URLSearchParams(window.location.search).get("vehicle");
       if (vehicles.some(vehicle => vehicle.id === id)) openModal(id, false);

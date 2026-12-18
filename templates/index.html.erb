@@ -503,17 +503,18 @@
     <section id="contact" class="section">
       <div class="container contact-grid">
         <div class="contact-copy">
-          <p class="kicker">Let's talk</p><h2>Found something you like?</h2>
+          <p class="kicker">Let's talk</p><h2>Request a test drive</h2>
           <p>Tell us which vehicle caught your eye. We can answer questions, share more photos, or arrange a viewing.</p>
           <div class="contact-links"><a class="contact-link" href="tel:+18184233683"><span class="trust-icon">#</span><span><strong>(818) 423-3683</strong><br>Call or text us</span></a><a class="contact-link" href="https://maps.google.com/?q=6829+Lankershim+Blvd+STE+116+North+Hollywood+CA+91605" target="_blank" rel="noopener"><span class="trust-icon">LA</span><span><strong>6829 Lankershim Blvd, STE 116</strong><br>North Hollywood, CA 91605</span></a></div>
         </div>
         <form id="leadForm" class="contact-form" action="https://formspree.io/f/mrededgd" method="POST" data-clarity-mask="true">
+          <label class="field field-full">Request type<select id="leadIntent" name="request_type"><option value="test_drive">Test drive</option><option value="vehicle_inquiry">Vehicle inquiry</option></select></label>
           <label class="field">Your Name<input name="name" type="text" placeholder="Full name" required></label>
           <label class="field">Phone Number<input name="phone" type="tel" placeholder="(818) 555-0123" required></label>
           <label class="field field-full">Vehicle<select id="vehicleSelect" name="vehicle"><option value="">General question</option></select></label>
           <label class="field field-full">How can we help?<textarea name="message" placeholder="I'd like to schedule a viewing..."></textarea></label>
           <button class="button button-primary" type="submit">Send My Request</button>
-          <p id="formSuccess" class="form-success">Thanks - we received your request and will be in touch shortly.</p>
+          <p id="formSuccess" class="form-success" role="status">Thanks - we received your request and will be in touch shortly.</p>
           <p class="form-note">By submitting, you agree that NGM may contact you about your request.</p>
         </form>
       </div>
@@ -526,7 +527,7 @@
     <div class="modal-card">
       <button id="modalClose" class="modal-close" type="button" aria-label="Close vehicle details">&times;</button>
       <div class="modal-gallery"><img id="modalImage" class="modal-image" src="" alt="" title="View full size"><div id="modalPlaceholder" class="modal-placeholder" hidden><div class="vehicle-placeholder-inner"><span id="modalPlaceholderMark" class="vehicle-placeholder-mark"></span><span id="modalPlaceholderName" class="vehicle-placeholder-name"></span></div></div><div class="gallery-nav"><button id="galleryPrev" class="gallery-button" type="button" aria-label="Previous photo">&larr;</button><button id="galleryNext" class="gallery-button" type="button" aria-label="Next photo">&rarr;</button></div><span id="galleryMeta" class="gallery-meta" hidden></span></div>
-      <div class="modal-content"><p id="modalBadge" class="kicker"></p><h2 id="modalTitle"></h2><p id="modalTrim" class="vehicle-trim"></p><div id="modalPrice" class="modal-price"></div><p id="modalDescription" class="modal-description"></p><div id="modalSpecs" class="modal-specs"></div><h3>Highlights</h3><ul id="modalFeatures" class="feature-list"></ul><div class="modal-actions"><button id="modalInquiry" class="button button-primary" type="button">Ask About This Vehicle</button><button id="shareListing" class="button button-ghost" type="button">Share Listing</button><a class="button button-ghost" href="tel:+18184233683">Call (818) 423-3683</a></div><p id="shareStatus" class="share-status" aria-live="polite"></p></div><a class="mobile-call" href="tel:+18184233683">Call NGM · (818) 423-3683</a>
+      <div class="modal-content"><p id="modalBadge" class="kicker"></p><h2 id="modalTitle"></h2><p id="modalTrim" class="vehicle-trim"></p><div id="modalPrice" class="modal-price"></div><p id="modalDescription" class="modal-description"></p><div id="modalSpecs" class="modal-specs"></div><h3>Highlights</h3><ul id="modalFeatures" class="feature-list"></ul><div class="modal-actions"><button id="modalTestDrive" class="button button-primary" type="button">Request a Test Drive</button><button id="modalInquiry" class="button button-ghost" type="button">Ask About This Vehicle</button><button id="shareListing" class="button button-ghost" type="button">Share Listing</button><a class="button button-ghost" href="tel:+18184233683">Call (818) 423-3683</a></div><p id="shareStatus" class="share-status" aria-live="polite"></p></div><a class="mobile-call" href="tel:+18184233683">Call NGM · (818) 423-3683</a>
     </div>
   </div>
 
@@ -698,7 +699,8 @@
     function closeModal(updateUrl = true) { closeFullscreen(); modal.classList.remove("open"); modal.setAttribute("aria-hidden", "true"); document.body.classList.remove("modal-open"); document.title = defaultTitle; if (updateUrl) setListingUrl(); }
     function openFullscreen() { if (!activeVehicle || !activeVehicle.images.length) return; updateGallery(); fullscreenViewer.classList.add("open"); fullscreenViewer.setAttribute("aria-hidden", "false"); document.querySelector("#fullscreenClose").focus(); }
     function closeFullscreen() { fullscreenViewer.classList.remove("open"); fullscreenViewer.setAttribute("aria-hidden", "true"); }
-    function selectVehicle(id) { const vehicle = vehicles.find(item => item.id === id); vehicleSelect.value = id; closeModal(); document.querySelector("#contact").scrollIntoView({ behavior: "smooth" }); setTimeout(() => document.querySelector('#leadForm input[name="name"]').focus(), 550); }
+    const leadIntent = document.querySelector("#leadIntent");
+    function selectVehicle(id, intent = "vehicle_inquiry") { vehicleSelect.value = id; leadIntent.value = intent; closeModal(); document.querySelector("#contact").scrollIntoView({ behavior: "smooth" }); setTimeout(() => document.querySelector('#leadForm input[name="name"]').focus(), 550); }
 
     vehicles.forEach(vehicle => { const option = document.createElement("option"); option.value = vehicle.id; option.textContent = `${vehicle.year} ${vehicle.make} ${vehicle.model} · Stock ${vehicle.stock}`; vehicleSelect.appendChild(option); });
     grid.addEventListener("click", event => { const details = event.target.closest("[data-details]"); const inquiry = event.target.closest("[data-inquire]"); if (details) { event.preventDefault(); openModal(details.dataset.details); } if (inquiry) selectVehicle(inquiry.dataset.inquire); });
@@ -715,6 +717,7 @@
       if (event.key === "ArrowRight" && (modal.classList.contains("open") || fullscreenViewer.classList.contains("open"))) changePhoto(1);
     });
     document.querySelector("#modalInquiry").addEventListener("click", () => selectVehicle(activeVehicle.id));
+    document.querySelector("#modalTestDrive").addEventListener("click", () => selectVehicle(activeVehicle.id, "test_drive"));
     document.querySelector("#galleryPrev").addEventListener("click", () => changePhoto(-1));
     document.querySelector("#galleryNext").addEventListener("click", () => changePhoto(1));
     document.querySelector("#fullscreenPrev").addEventListener("click", () => changePhoto(-1));
@@ -728,19 +731,34 @@
         if (navigator.share) await navigator.share(shareData); else { await navigator.clipboard.writeText(shareData.url); status.textContent = "Listing link copied."; }
       } catch (error) { if (error.name !== "AbortError") status.textContent = "Copy the listing URL from your browser's address bar."; }
     });
-    function bindRequestForm(formId, successId, trackSourcing = false) {
+    function bindRequestForm(formId, successId, sourcing = false) {
       let submitting = false;
       document.querySelector(formId).addEventListener("submit", async event => {
         event.preventDefault();
         const form = event.currentTarget;
-        if (trackSourcing && (submitting || !form.reportValidity())) return;
-        if (trackSourcing) submitting = true;
+        if (submitting || !form.reportValidity()) return;
+        const leadType = sourcing ? "vehicle_sourcing" : leadIntent.value;
+        if (!["vehicle_sourcing", "test_drive", "vehicle_inquiry"].includes(leadType)) return;
+        const selectedVehicle = sourcing ? null : vehicles.find(vehicle => vehicle.id === vehicleSelect.value);
+        const item = selectedVehicle?.viewEvent.ecommerce.items[0];
+        const payload = { event: "generate_lead", lead_type: leadType };
+        if (item) Object.assign(payload, {
+          item_id: item.item_id, vehicle_year: selectedVehicle.year,
+          vehicle_make: item.item_brand, vehicle_model: selectedVehicle.baseModel,
+          vehicle_trim: item.item_variant ?? null
+        });
+        submitting = true;
+        const button = form.querySelector('[type="submit"]');
+        const buttonText = button.textContent;
+        button.disabled = true;
+        button.textContent = "Sending...";
+        form.setAttribute("aria-busy", "true");
         const success = document.querySelector(successId);
         success.classList.remove("visible");
         try {
           const response = await fetch(form.action, { method: form.method, body: new FormData(form), headers: { Accept: "application/json" } });
           if (!response.ok) throw new Error("Request failed");
-          if (trackSourcing) {
+          {
             const confirmation = await response.json();
             if (response.redirected || typeof confirmation?.next !== "string" ||
                 !confirmation.next.trim() || confirmation.ok === false ||
@@ -757,17 +775,27 @@
           return;
         } finally {
           submitting = false;
+          button.disabled = false;
+          button.textContent = buttonText;
+          form.removeAttribute("aria-busy");
         }
-        if (trackSourcing) {
+        try {
           window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({ event: "generate_lead", lead_type: "vehicle_sourcing" });
-        }
+          window.dataLayer.push({ item_id: null, vehicle_year: null, vehicle_make: null, vehicle_model: null, vehicle_trim: null });
+          window.dataLayer.push(payload);
+        } catch {}
       });
     }
     bindRequestForm("#leadForm", "#formSuccess");
     bindRequestForm("#auctionForm", "#auctionFormSuccess", true);
     initializeHeroCarousel();
     renderInventory();
+    const leadParams = new URLSearchParams(window.location.search);
+    const leadVehicle = vehicles.find(vehicle => vehicle.id === leadParams.get("lead_vehicle"));
+    if (leadVehicle) {
+      vehicleSelect.value = leadVehicle.id;
+      leadIntent.value = leadParams.get("lead_intent") === "test_drive" ? "test_drive" : "vehicle_inquiry";
+    }
     function syncVehicleFromUrl() {
       const id = new URLSearchParams(window.location.search).get("vehicle");
       if (vehicles.some(vehicle => vehicle.id === id)) openModal(id, false);
