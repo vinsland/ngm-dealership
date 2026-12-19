@@ -1,0 +1,9 @@
+{
+  "fee": 100,
+  "currency": "USD",
+  "standardMiles": 10,
+  "extendedMiles": 20,
+  "metersPerMile": 1609.344,
+  "timezone": "America/Los_Angeles",
+  "eligibilitySeconds": 900
+}

@@ -17,6 +17,9 @@
   <script type="application/ld+json"><%= vehicle_json_ld(vehicle) %></script>
   <script type="application/ld+json"><%= breadcrumb_json_ld(vehicle) %></script>
 <% if vehicle["availability"] == "active" -%>
+<% if at_home_review? -%>
+          <div class="actions"><a class="button" href="/?lead_vehicle=<%= h(CGI.escape(vehicle.fetch("id"))) %>&amp;lead_intent=test_drive#contact">Request a Test Drive</a><a class="button secondary" href="<%= h(at_home_link(vehicle)) %>">Test Drive at Home</a><a class="button secondary" href="/?lead_vehicle=<%= h(CGI.escape(vehicle.fetch("id"))) %>#contact">Ask About This Vehicle</a><a class="button secondary" href="tel:+18184233683">Call (818) 423-3683</a></div>
+<% else -%>
   <script>
     window.dataLayer = window.dataLayer || [];
     window.dataLayer.push({ ecommerce: null });
@@ -46,6 +49,7 @@
         </div>
 <% if vehicle["availability"] == "active" -%>
           <div class="actions"><a class="button" href="/?lead_vehicle=<%= h(CGI.escape(vehicle.fetch("id"))) %>&amp;lead_intent=test_drive#contact">Request a Test Drive</a><a class="button secondary" href="/?lead_vehicle=<%= h(CGI.escape(vehicle.fetch("id"))) %>#contact">Ask About This Vehicle</a><a class="button secondary" href="tel:+18184233683">Call (818) 423-3683</a></div>
+<% end -%>
 <% else -%>
           <div class="actions"><a class="button" href="/#inventory">View Available Inventory</a></div>
 <% end -%>

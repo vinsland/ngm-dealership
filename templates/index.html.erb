@@ -459,6 +459,9 @@
       </div>
     </section>
 
+<% if at_home_review? -%>
+    <section class="section" aria-labelledby="at-home-title"><div class="container"><p class="kicker">NGM Concierge Service</p><h2 id="at-home-title">Test drive at your home or office</h2><p><%= money(at_home_rules.fetch("fee")) %> within <%= at_home_rules.fetch("standardMiles") %> driving miles, credited toward an eligible vehicle purchase.</p><a class="button button-ghost" href="<%= at_home_path %>">Explore At-Home Test Drives</a></div></section>
+<% end -%>
     <section id="vehicle-search" class="auction-request" aria-labelledby="vehicle-search-title">
       <div class="container">
         <div class="auction-panel">
@@ -523,6 +526,9 @@
 
   <footer class="footer"><div class="container footer-inner"><span>&copy; 2026 NGM. 6829 Lankershim Blvd, STE 116, North Hollywood, CA 91605.</span><span class="footer-links"><a href="financing.html">Financing</a><a href="https://fndmycar.com/privacy.html">Privacy</a><a href="#inventory">Inventory</a></span></div></footer>
 
+<% if at_home_review? -%>
+  <div hidden><a id="atHomeLink" class="button button-ghost">Test Drive at Home</a></div>
+<% end -%>
   <div id="vehicleModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
     <div class="modal-card">
       <button id="modalClose" class="modal-close" type="button" aria-label="Close vehicle details">&times;</button>
@@ -691,6 +697,11 @@
       document.querySelector("#shareStatus").textContent = "";
       document.querySelector("#modalSpecs").innerHTML = [["Mileage", activeVehicle.miles == null ? "Contact us" : `${number(activeVehicle.miles)} miles`],["Stock Number", activeVehicle.stock],["VIN", activeVehicle.vin],["Drivetrain", activeVehicle.drivetrain],["Exterior", activeVehicle.color],["Body Style", activeVehicle.body]].map(([label,value]) => `<div class="modal-spec"><span>${label}</span><strong>${value}</strong></div>`).join("");
       document.querySelector("#modalFeatures").innerHTML = activeVehicle.features.map(feature => `<li>${feature}</li>`).join("");
+<% if at_home_review? -%>
+      const requestLink = document.querySelector("#modalTestDrive").insertAdjacentElement("afterend", document.querySelector("#atHomeLink"));
+      requestLink.href = "<%= at_home_path %>?vehicle=" + encodeURIComponent(id) + "#request";
+      requestLink.hidden = false;
+<% end -%>
       modal.classList.add("open"); modal.setAttribute("aria-hidden", "false"); document.body.classList.add("modal-open"); document.querySelector("#modalClose").focus();
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ ecommerce: null });
@@ -742,6 +753,9 @@
         const selectedVehicle = sourcing ? null : vehicles.find(vehicle => vehicle.id === vehicleSelect.value);
         const item = selectedVehicle?.viewEvent.ecommerce.items[0];
         const payload = { event: "generate_lead", lead_type: leadType };
+<% if at_home_review? -%>
+        if (leadType === "test_drive") payload.test_drive_type = "dealership";
+<% end -%>
         if (item) Object.assign(payload, {
           item_id: item.item_id, vehicle_year: selectedVehicle.year,
           vehicle_make: item.item_brand, vehicle_model: selectedVehicle.baseModel,
@@ -781,7 +795,7 @@
         }
         try {
           window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({ item_id: null, vehicle_year: null, vehicle_make: null, vehicle_model: null, vehicle_trim: null });
+          window.dataLayer.push({ item_id: null, vehicle_year: null, vehicle_make: null, vehicle_model: null, vehicle_trim: null<%= ", test_drive_type: null, service_zone: null" if at_home_review? %> });
           window.dataLayer.push(payload);
         } catch {}
       });

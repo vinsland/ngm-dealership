@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>At-Home Test Drive in Los Angeles | NGM</title>
+  <meta name="description" content="Test drive your next BMW or luxury vehicle at home with New Generation Motors. <%= money(at_home_rules["fee"]) %> within <%= at_home_rules["standardMiles"] %> driving miles, credited toward an eligible purchase.">
+  <meta name="robots" content="noindex,nofollow">
+  <link rel="canonical" href="<%= base_url + at_home_path %>">
+  <meta property="og:title" content="At-Home Test Drive in Los Angeles | NGM">
+  <meta property="og:description" content="Request an at-home test drive from New Generation Motors in North Hollywood.">
+  <meta property="og:url" content="<%= base_url + at_home_path %>">
+<% if active_vehicles.first -%>
+  <meta property="og:image" content="<%= absolute_image_url(active_vehicles.first, 0) %>">
+<% end -%>
+  <link rel="stylesheet" href="/local.css">
+  <link rel="stylesheet" href="/assets/at-home-review.css">
+  <script type="application/ld+json"><%= safe_json("@context" => "https://schema.org", "@graph" => [
+    { "@type" => "Service", "name" => "At-Home Test Drive", "url" => base_url + at_home_path,
+      "provider" => { "@id" => base_url + "/#dealer" },
+      "offers" => { "@type" => "Offer", "price" => at_home_rules["fee"], "priceCurrency" => at_home_rules["currency"],
+        "description" => "Standard service within #{at_home_rules["standardMiles"]} one-way driving miles of the North Hollywood dealership. Extended service is quoted separately." } },
+    { "@type" => "BreadcrumbList", "itemListElement" => [
+      { "@type" => "ListItem", "position" => 1, "name" => "Home", "item" => base_url + "/" },
+      { "@type" => "ListItem", "position" => 2, "name" => "At-Home Test Drive", "item" => base_url + at_home_path }] }
+  ]) %></script>
+<% if at_home_review? -%>
+  <script defer src="/review-client.js"></script>
+<% end -%>
+</head>
+<body>
+  <header class="ah-header"><div class="container header-inner"><a class="brand" href="/"><span class="mark">NG</span>NGM</a><a href="/#inventory">Inventory</a></div></header>
+  <main class="ah container">
+    <section class="ah-intro" aria-labelledby="service-title">
+      <p class="eyebrow">NGM Concierge Service</p>
+      <h1 id="service-title">Your next car. At your doorstep.</h1>
+      <p>At-Home Test Drive in Los Angeles. Experience your next vehicle at home or at work.</p>
+    </section>
+    <section id="request" data-clarity-mask="true" aria-label="Request your at-home test drive">
+<% if at_home_review? -%>
+      <noscript>JavaScript is required for the simulated request form. You can still read the service information above.</noscript>
+      <form id="at-home-form" class="ah-workspace" hidden>
+<% else -%>
+      <p class="ah-preview-notice" id="preview-notice">Preview only. Online at-home test drive requests are not yet available.</p>
+      <fieldset class="ah-workspace ah-preview" disabled aria-label="Booking preview" aria-describedby="preview-notice">
+<% end -%>
+        <section class="ah-card"><h2>Your vehicle</h2><div id="selected-vehicle">
+<% if !at_home_review? && (featured = active_vehicles.first) -%>
+          <img src="/<%= h(image_url(featured, 0)) %>" alt="<%= h(vehicle_image_alt(featured, 0)) %>">
+          <strong><%= h(full_name(featured)) %></strong>
+          <p class="ah-vehicle-facts"><%= number(featured.fetch("mileage")) %> miles <span><%= money(featured.fetch("price")) %></span></p>
+<% end -%>
+        </div><label class="ah-selector"><select name="vehicle" aria-label="Select vehicle" required><option value="">Choose an active vehicle</option>
+<% active_vehicles.each do |vehicle| -%>
+          <option value="<%= h(vehicle.fetch("id")) %>"<%= " selected" if !at_home_review? && vehicle == active_vehicles.first %>><%= h(full_name(vehicle)) %> · <%= h(vehicle["exteriorColor"]) %> · <%= money(vehicle.fetch("price")) %></option>
+<% end -%>
+        </select></label></section>
+        <section class="ah-card"><h2>Test drive location</h2><div id="address-step">
+          <div class="ah-grid ah-address"><input class="ah-wide" name="street" aria-label="Street address" placeholder="Street address" autocomplete="address-line1" required><input name="city" aria-label="City" placeholder="City" autocomplete="address-level2" required><input name="state" aria-label="State" placeholder="State" value="CA" autocomplete="address-level1" maxlength="2" required><input name="zip" aria-label="ZIP code" placeholder="ZIP code" autocomplete="postal-code" inputmode="numeric" pattern="[0-9]{5}(-[0-9]{4})?" required><details class="ah-optional"><summary>Add unit number</summary><label>Unit (optional) <input name="unit" autocomplete="address-line2"></label></details>
+          </div>
+          <button class="button secondary" id="check-address" type="button">Check Availability</button>
+          <p role="status" id="availability"></p>
+          <div id="alternatives" hidden><a id="complimentary" class="button secondary" href="/#contact">Schedule a Complimentary Test Drive</a> <a href="/#inventory">Browse Our Inventory</a></div>
+        </div>
+        <fieldset id="appointment-step"><legend>Date &amp; time</legend><div class="ah-grid">
+          <label>Preferred date <input name="date" type="date" required></label><label>Time window <select name="window" required><option value="">Choose a preference</option><option>Morning</option><option>Afternoon</option><option>Evening</option><option>Flexible</option></select></label>
+          <details class="ah-optional"><summary>Add an alternative date</summary><label>Alternative date <input name="alternative" type="date"></label></details>
+        </div><p>Los Angeles time · Subject to confirmation</p></fieldset></section>
+        <section class="ah-card" id="contact-step"><h2>Your details</h2><div class="ah-contact">
+          <label><span>Full name</span><input name="name" autocomplete="name" required></label><label><span>Phone number</span><input name="phone" type="tel" autocomplete="tel" required></label><label><span>Email address</span><input name="email" type="email" autocomplete="email" required></label>
+          <details class="ah-optional"><summary>Contact preference and notes</summary><label>Preferred contact method <select name="contact"><option value="">No preference</option><option>Phone</option><option>Email</option></select></label><label>Additional notes <textarea name="notes" maxlength="1500"></textarea></label></details>
+        </div></section>
+        <section class="ah-card" id="review-step"><h2>At-home test drive</h2>
+          <div class="ah-price-row"><strong id="service-price" class="ah-service-price" data-standard="<%= money(at_home_rules["fee"]) %>"><%= money(at_home_rules["fee"]) %></strong>
+          <p id="service-area" data-standard="Within <%= at_home_rules["standardMiles"] %> one-way driving miles">Within <%= at_home_rules["standardMiles"] %> one-way driving miles</p></div>
+          <p id="purchase-credit">Fully credited toward an eligible vehicle purchase. The fee is retained if you do not buy after a completed visit.</p>
+          <p id="summary"></p>
+          <label class="ah-terms"><input type="checkbox" name="terms" value="yes" required> <span id="terms-copy"></span></label>
+          <button class="button" id="send-request" type="submit" disabled>Request Test Drive</button>
+          <p class="ah-note">No payment now. Subject to confirmation.</p>
+          <p role="status" id="request-status"></p>
+        </section>
+<% if at_home_review? -%>
+        <details class="ah-simulation ah-wide"><summary>Local review controls · Simulation only</summary><p>Use fictional details. No appointment, payment, or inquiry is sent.</p><div class="ah-grid">
+          <label>Simulated route <select name="scenario"><option value="standard">5 miles</option><option value="exact10">Exactly 10 miles</option><option value="over10">Just above 10 miles</option><option value="extended">15 miles</option><option value="exact20">Exactly 20 miles</option><option value="over20">Just above 20 miles</option><option value="santa-barbara">Santa Barbara</option><option value="invalid">Invalid address</option><option value="ambiguous">Ambiguous address</option><option value="timeout">Provider timeout</option><option value="quota">Provider quota/configuration failure</option></select></label>
+          <label>Simulated submission <select name="submission"><option value="accepted">Accept request</option><option value="rejected">Reject request</option><option value="timeout">Uncertain network outcome</option></select></label>
+        </div></details>
+      </form>
+<% else -%>
+      </fieldset>
+<% end -%>
+    </section>
+    <section class="ah-information">
+      <details><summary>Pricing and service area</summary><ul><li>Up to <%= at_home_rules["standardMiles"] %> one-way driving miles: <%= money(at_home_rules["fee"]) %>.</li><li>More than <%= at_home_rules["standardMiles"] %> and up to <%= at_home_rules["extendedMiles"] %> driving miles: custom quote.</li><li>Beyond <%= at_home_rules["extendedMiles"] %> driving miles: unavailable.</li></ul><p>The standard fee is credited toward an eligible purchase, or retained if you do not buy after a completed visit. Terms are provisional pending review.</p></details>
+      <details><summary>Frequently Asked Questions</summary>
+      <details><summary>How much does an at-home test drive cost?</summary><p><%= money(at_home_rules["fee"]) %> within <%= at_home_rules["standardMiles"] %> driving miles; extended requests require a custom quote.</p></details>
+      <details><summary>Is the fee credited toward my purchase?</summary><p>Yes, for an eligible purchase under the applicable terms.</p></details>
+      <details><summary>What if I decide not to buy?</summary><p>After a completed visit, the fee is retained if you do not purchase.</p></details>
+      <details><summary>Can you bring a vehicle to my office?</summary><p>You can request a home or office visit at an eligible location.</p></details>
+      <details><summary>How far do you travel?</summary><p>Up to <%= at_home_rules["extendedMiles"] %> one-way driving miles from our North Hollywood dealership.</p></details>
+      <details><summary>Can I request a visit beyond the standard area?</summary><p>Yes, within the extended limit, subject to a custom quote. Beyond that limit, request a dealership test drive instead.</p></details>
+      <details><summary>Is my appointment confirmed immediately?</summary><p>No. NGM confirms availability and scheduling manually. A request does not reserve a vehicle.</p></details>
+      <details><summary>Do I need a valid driver's license?</summary><p>Have a valid driver's license ready. NGM will confirm eligibility requirements before scheduling; do not upload documents here.</p></details>
+      <details><summary>Can I test drive at your dealership for free?</summary><p>Yes. <a href="/#contact">Request a complimentary dealership test drive</a>.</p></details>
+      </details>
+    </section>
+  </main>
+  <footer class="container">NGM · 6829 Lankershim Blvd, Suite 116, North Hollywood, CA 91605 · <a href="tel:+18184233683">(818) 423-3683</a></footer>
+<% if at_home_review? -%>
+  <script type="application/json" id="review-inventory"><%= safe_json(active_vehicles.map { |v| { id: v.fetch("id"), name: full_name(v), year: v.fetch("year"), make: v.fetch("make"), model: v.fetch("model"), trim: v["trim"], price: v.fetch("price"), mileage: v.fetch("mileage"), image: "/#{image_url(v, 0)}", alt: vehicle_image_alt(v, 0) } }) %></script>
+<% end -%>
+</body>
+</html>
