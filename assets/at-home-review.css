@@ -1,0 +1,17 @@
+.ah [hidden] { display: none !important; }
+.ah section { margin: 2.5rem 0; }
+.ah .review-note { padding: 1rem; background: #25252a; border-left: 3px solid #d6ff4f; }
+.ah-hero, .ah-grid { display: grid; gap: 1rem; grid-template-columns: repeat(auto-fit,minmax(min(100%, 245px),1fr)); }
+.ah-hero { align-items: center; }
+.ah img { max-width: 100%; height: auto; border-radius: .75rem; }
+.ah-card, .ah fieldset { min-width: 0; padding: 1rem; border: 1px solid #424249; border-radius: .75rem; background: #17171b; }
+.ah fieldset { margin: 1rem 0; }
+.ah label { display: grid; gap: .35rem; margin-bottom: .75rem; }
+.ah input:not([type=checkbox]), .ah select, .ah textarea { min-width: 0; width: 100%; min-height: 44px; border: 1px solid #727279; border-radius: .4rem; padding: .5rem; color: #fff; background: #242429; }
+.ah .ah-terms { display: flex; align-items: start; }
+.ah :focus-visible { outline: 2px solid #d6ff4f; outline-offset: 3px; }
+.ah [role=status] { min-height: 1.5em; }
+.ah #selected-vehicle img { display: block; width: min(100%, 240px); }
+.ah details { padding: .75rem 0; border-bottom: 1px solid #424249; }
+.ah summary { cursor: pointer; min-height: 32px; }
+.ah button:disabled { opacity: .65; cursor: wait; }

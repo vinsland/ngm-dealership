@@ -31,7 +31,13 @@ class SiteGenerator
     inventory.each { |vehicle| render_vehicle(vehicle) }
     render_categories
     render_sitemap
+    render("at-home.html.erb", "at-home-test-drive-los-angeles/index.html") if at_home_review?
   end
+
+  def at_home_review?; ENV["NGM_AT_HOME_REVIEW"] == "1"; end
+  def at_home_rules; JSON.parse(root.join("data/at-home.json").read); end
+  def at_home_path; "/at-home-test-drive-los-angeles/"; end
+  def at_home_link(vehicle); "#{at_home_path}?vehicle=#{CGI.escape(vehicle.fetch("id"))}#request"; end
 
   def h(value); CGI.escapeHTML(value.to_s); end
   def number(value); value.to_i.to_s.reverse.scan(/.{1,3}/).join(",").reverse; end
@@ -203,7 +209,7 @@ class SiteGenerator
     locals.each { |name, value| define_singleton_method(name) { value } }
     template = root.join("templates", template_name).read(encoding: "UTF-8")
     output = ERB.new(template, trim_mode: "-").result(binding)
-    output = TagManager.install(output) if File.extname(destination) == ".html"
+    output = TagManager.install(output) if File.extname(destination) == ".html" && template_name != "at-home.html.erb"
     destination_path = output_root.join(destination)
     FileUtils.mkdir_p(destination_path.dirname)
     destination_path.write(output, encoding: "UTF-8")
