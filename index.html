@@ -755,7 +755,6 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         const selectedVehicle = sourcing ? null : vehicles.find(vehicle => vehicle.id === vehicleSelect.value);
         const item = selectedVehicle?.viewEvent.ecommerce.items[0];
         const payload = { event: "generate_lead", lead_type: leadType };
-        if (leadType === "test_drive") payload.test_drive_type = "dealership";
         if (item) Object.assign(payload, {
           item_id: item.item_id, vehicle_year: selectedVehicle.year,
           vehicle_make: item.item_brand, vehicle_model: selectedVehicle.baseModel,
@@ -795,7 +794,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         }
         try {
           window.dataLayer = window.dataLayer || [];
-          window.dataLayer.push({ item_id: null, vehicle_year: null, vehicle_make: null, vehicle_model: null, vehicle_trim: null, test_drive_type: null, service_zone: null });
+          window.dataLayer.push({ item_id: null, vehicle_year: null, vehicle_make: null, vehicle_model: null, vehicle_trim: null });
           window.dataLayer.push(payload);
         } catch {}
       });

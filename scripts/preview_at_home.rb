@@ -13,6 +13,7 @@ Dir.mktmpdir("ngm-at-home-review") do |dir|
     FileUtils.cp_r(ROOT.join(path), output.join(path))
   end
   SiteGenerator.new(output_root: output).generate
+  FileUtils.cp(ROOT.join("scripts/at_home_review_client.js"), output.join("review-client.js"))
   service = AtHomeReview.new(ROOT)
   port = Integer(ENV.fetch("PORT", "4180"))
   origin = "http://127.0.0.1:#{port}"

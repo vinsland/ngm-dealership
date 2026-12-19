@@ -6,7 +6,8 @@ simulated route. `PORT` optionally overrides 4180. Run `ruby scripts/build.rb` a
 `ruby scripts/test_at_home.rb` for validation. The loopback preview writes into a temporary
 directory, sets noindex and no-store headers, and blocks third-party scripts, connections
 and native form submission via CSP. Do not expose it through a tunnel. The normal build
-does not render the route or link to it; the existing sitemap is unchanged.
+renders an unlinked, noindex visual preview with disabled controls and no form, mock
+client, or analytics scripts. The existing sitemap is unchanged.
 
 ## Implemented versus simulated
 

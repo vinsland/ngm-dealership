@@ -31,7 +31,7 @@ class SiteGenerator
     inventory.each { |vehicle| render_vehicle(vehicle) }
     render_categories
     render_sitemap
-    render("at-home.html.erb", "at-home-test-drive-los-angeles/index.html") if at_home_review?
+    render("at-home.html.erb", "at-home-test-drive-los-angeles/index.html")
   end
 
   def at_home_review?; ENV["NGM_AT_HOME_REVIEW"] == "1"; end

@@ -22,8 +22,17 @@
     const el = byId(id);
     el.hidden = el.disabled = !visible;
   }
+  function updatePricing(zone = "") {
+    const price = byId("service-price"), area = byId("service-area");
+    price.textContent = { standard: verified?.fee ? "$" + verified.fee : price.dataset.standard, extended: "Custom quote", outside: "Unavailable", manual: "Manual review" }[zone] || price.dataset.standard;
+    area.textContent = { extended: "Extended service · Pricing confirmed by NGM", outside: "Outside the current service area", manual: "Eligibility and pricing not confirmed" }[zone] || area.dataset.standard;
+    byId("purchase-credit").hidden = ["outside", "manual"].includes(zone);
+  }
+  function updateSubmit() {
+    send.disabled = sending || uncertain || !verified || !form.checkValidity();
+  }
   function summary() {
-    if (!verified || !selected()) return;
+    if (!verified || !selected()) { byId("summary").textContent = ""; return; }
     const location = [fields.street.value, fields.unit.value, fields.city.value, fields.state.value, fields.zip.value].filter(Boolean).join(", ");
     byId("summary").textContent = [selected().name, location, verified.zone === "manual" ? "Manual address review; no price confirmed" : label(verified.zone), fields.date.value, fields.window.value].filter(Boolean).join(" · ");
   }
@@ -35,7 +44,12 @@
       const img = document.createElement("img");
       img.src = v.image;
       img.alt = v.alt;
-      panel.append(img, v.name + " · " + v.mileage.toLocaleString("en-US") + " miles · $" + v.price.toLocaleString("en-US"));
+      const title = document.createElement("strong"), facts = document.createElement("p"), price = document.createElement("span");
+      title.textContent = v.name;
+      facts.className = "ah-vehicle-facts";
+      price.textContent = "$" + v.price.toLocaleString("en-US");
+      facts.append(v.mileage.toLocaleString("en-US") + " miles", price);
+      panel.append(img, title, facts);
     }
     byId("complimentary").href = v ? "/?lead_vehicle=" + encodeURIComponent(v.id) + "&lead_intent=test_drive#contact" : "/#contact";
     summary();
@@ -44,7 +58,12 @@
     revision++;
     verified = null;
     fields.terms.checked = false;
-    ["contact-step", "appointment-step", "review-step"].forEach(id => step(id, false));
+    step("appointment-step", true);
+    byId("terms-copy").textContent = "I understand this is a request, not a confirmed appointment.";
+    send.textContent = "Request Test Drive";
+    updatePricing();
+    summary();
+    updateSubmit();
     byId("alternatives").hidden = true;
     byId("availability").textContent = message;
   }
@@ -56,22 +75,26 @@
   }
 
   form.hidden = false;
-  choose(new URLSearchParams(location.search).get("vehicle"));
+  const requested = new URLSearchParams(location.search).get("vehicle");
+  choose(requested === null ? inventory[0]?.id : requested);
+  resetCheck();
   form.addEventListener("input", e => {
-    if (address.contains(e.target)) resetCheck("Address changed. Check availability again.");
+    if (address.contains(e.target) || e.target === fields.scenario) resetCheck("Location or simulated route changed. Check availability again.");
     if (e.target === fields.vehicle) choose(fields.vehicle.value);
     summary();
+    updateSubmit();
   });
   document.querySelectorAll("[data-select-vehicle]").forEach(link => link.addEventListener("click", e => {
     if (e.ctrlKey || e.metaKey || e.shiftKey || e.altKey) return;
     e.preventDefault();
     choose(link.dataset.selectVehicle);
     fields.vehicle.focus();
+    updateSubmit();
     byId("request").scrollIntoView();
   }));
   check.addEventListener("click", async () => {
     if (uncertain) return;
-    if (!fields.vehicle.reportValidity() || ![...address.querySelectorAll("input")].every(el => el.reportValidity())) return;
+    if (!fields.vehicle.reportValidity() || ![...address.querySelectorAll("input[required]")].every(el => el.reportValidity())) return;
     resetCheck("Checking simulated route...");
     const current = revision;
     check.disabled = true;
@@ -79,6 +102,7 @@
       const r = await post("check", data());
       if (current !== revision) return;
       if (r.zone === "outside") {
+        updatePricing("outside");
         byId("availability").textContent = "Simulated: Your address is outside our current service area. Request a complimentary test drive at our dealership.";
         byId("alternatives").hidden = false;
         return;
@@ -90,12 +114,14 @@
       verified = r;
       const manual = r.zone === "manual";
       byId("availability").textContent = manual ? "Simulated: We couldn't verify your address automatically. Our team can review your location manually." : "Simulated: " + label(r.zone) + ". " + (r.zone === "standard" ? "Fully credited toward an eligible vehicle purchase." : "NGM will confirm availability and pricing.");
-      step("contact-step", true); step("appointment-step", !manual); step("review-step", true);
-      send.textContent = manual ? "Request Manual Address Review" : r.zone === "extended" ? "Request a Custom Quote" : "Request At-Home Test Drive";
+      step("appointment-step", !manual);
+      updatePricing(r.zone);
+      send.textContent = manual ? "Request Manual Address Review" : r.zone === "extended" ? "Request a Custom Quote" : "Request Test Drive";
       byId("terms-copy").textContent = manual ? "I understand this is a manual address review and no service eligibility or price is confirmed." :
         r.zone === "extended" ? "I understand this is a quote inquiry, not a confirmed booking, and pricing requires manual confirmation." :
         "I understand this is a request, not a confirmed booking. The " + label(r.zone) + " is credited toward an eligible vehicle purchase and retained if I do not buy after a completed visit.";
       summary();
+      updateSubmit();
     } catch (error) {
       if (current === revision) byId("availability").textContent = error.message;
     } finally { check.disabled = false; }
@@ -106,7 +132,7 @@
     if (!verified || !selected() || sending || uncertain || !form.reportValidity()) return;
     const v = selected(), body = { ...data(), token: verified.token };
     sending = true; send.disabled = check.disabled = true;
-    const enabled = [...form.querySelectorAll("fieldset")].filter(el => !el.disabled);
+    const enabled = [...form.elements].filter(el => el.tagName !== "FIELDSET" && !el.disabled);
     enabled.forEach(el => { el.disabled = true; });
     status.textContent = "Processing simulated request...";
     let result;
@@ -121,8 +147,9 @@
       status.textContent = uncertain ? "We couldn't confirm the outcome. Do not retry this request automatically." : error.message;
       return;
     } finally {
-      sending = false; send.disabled = check.disabled = uncertain;
-      enabled.filter(el => !el.hidden).forEach(el => { el.disabled = false; });
+      sending = false; check.disabled = uncertain;
+      enabled.forEach(el => { el.disabled = false; });
+      updateSubmit();
     }
     if (["standard", "extended"].includes(result.zone)) {
       try {
