@@ -41,7 +41,9 @@ Dir.mktmpdir("ngm-lifecycle-source") do |source_dir|
     first_new.merge!("vin" => "5UXCW2C00L9A10001", "stockNumber" => "FIXTURE1", "id" => "fixture-x7-1", "slugPolicy" => "vin", "slug" => "inventory/2020-bmw-x7-xdrive40i-l9a10001/", "price" => 32001)
     second_new = Marshal.load(Marshal.dump(first_new))
     second_new.merge!("vin" => "5UXCW2C00L9A10002", "stockNumber" => "FIXTURE2", "id" => "fixture-x7-2", "slug" => "inventory/2020-bmw-x7-xdrive40i-l9a10002/", "price" => 32002)
+    non_bmw = second_new.merge("make" => "Audi", "vin" => "5UXCW2C00L9A10003", "stockNumber" => "FIXTURE3", "id" => "fixture-audi", "slug" => "inventory/fixture-audi/")
     inventory["vehicles"].concat([first_new, second_new])
+    inventory["vehicles"] << non_bmw
     write_inventory(inventory_path, inventory)
     generate(source, output)
     homepage = output.join("index.html").read
@@ -51,6 +53,8 @@ Dir.mktmpdir("ngm-lifecycle-source") do |source_dir|
       page = output.join(vehicle.fetch("slug"), "index.html").read
       events = page.scan(/window\.dataLayer\.push\((\{"event":"view_item",[^\n]+\})\);/).flatten
       assert(events.size == 1, "active VDP must emit exactly one view_item")
+      head, body = page.split("</head>", 2)
+      assert(!head.include?('class="actions"') && body.include?("Request a Test Drive"), "active VDP CTA outside body")
       assert(homepage_vehicles.fetch(vehicle.fetch("id")).fetch("viewEvent") == JSON.parse(events.first), "modal and VDP analytics differ")
       item = {
         "item_id" => vehicle.fetch("id"),
@@ -75,6 +79,10 @@ Dir.mktmpdir("ngm-lifecycle-source") do |source_dir|
       assert(sitemap.include?(vehicle["slug"]), "new active vehicle missing from sitemap")
     end
     assert(first_new["slug"] != second_new["slug"], "identical models collided on URL")
+    bmw_path = "used-bmw-los-angeles/index.html"
+    bmw = output.join(bmw_path).read
+    assert(bmw.include?(first_new["slug"]) && !bmw.include?(non_bmw["slug"]), "BMW filter does not match active make")
+    assert(sitemap.include?("/used-bmw-los-angeles/"), "BMW category missing from sitemap")
 
     # Update all content types and photograph ordering.
     updated = inventory.fetch("vehicles").find { |vehicle| vehicle["vin"] == original.fetch("vehicles").first["vin"] }
@@ -91,6 +99,7 @@ Dir.mktmpdir("ngm-lifecycle-source") do |source_dir|
     vdp = output.join(updated["slug"], "index.html").read
     category = output.join("used-suvs-los-angeles/index.html").read
     assert(homepage.include?("$30,123") && category.include?("$30,123") && vdp.include?("$30,123"), "price did not propagate")
+    assert(output.join(bmw_path).read.include?("$30,123") && output.join(bmw_path).read.include?("72,456"), "BMW inventory updates did not propagate")
     assert(homepage.include?("72,456") && category.include?("72,456") && vdp.include?("72,456"), "mileage did not propagate")
     assert(vdp.include?("Fixture equipment"), "equipment did not propagate")
     assert(vdp.include?("&lt;script&gt;") && !vdp.include?("<script>alert"), "VDP content was not escaped")
@@ -117,6 +126,28 @@ Dir.mktmpdir("ngm-lifecycle-source") do |source_dir|
     assert(!vdp.include?("Ask About This Vehicle"), "sold VDP retains vehicle purchase CTA")
     assert(!vdp.include?("mobile-call"), "sold VDP retains sticky vehicle call CTA")
     assert(vdp.include?("View Available Inventory"), "sold VDP does not link to active inventory")
+    assert(vdp.include?("</head>\n<body>") && vdp.include?("</body>") && !vdp.include?("Request a Test Drive"), "sold VDP has invalid document or active CTA")
+    assert(!output.join(bmw_path).read.include?(sold["slug"]), "sold BMW remains in category")
+    Dir.mktmpdir do |fixture_dir|
+      fixture_output = Pathname.new(fixture_dir)
+      begin
+        ENV["NGM_AT_HOME_REVIEW"] = "1"
+        generate(source, fixture_output)
+        review = fixture_output.join(first_new["slug"], "index.html").read
+        head, body = review.split("</head>", 2)
+        assert(!head.include?("Test Drive at Home") && body.include?("Test Drive at Home") && head.include?('"view_item"'), "review CTA displaced head or analytics")
+      ensure
+        ENV.delete("NGM_AT_HOME_REVIEW")
+      end
+      empty = Marshal.load(Marshal.dump(inventory))
+      empty["vehicles"].each { |v| v["availability"] = "sold" if v["make"].casecmp?("BMW") }
+      write_inventory(inventory_path, empty)
+      generate(source, fixture_output)
+      page = fixture_output.join(bmw_path).read
+      graph = JSON.parse(page[/<script type="application\/ld\+json">(.*?)<\/script>/m, 1]).fetch("@graph")
+      assert(page.include?("No BMWs are currently available") && !page.include?('class="card"'), "BMW empty state unavailable")
+      assert(graph.find { |node| node["@type"] == "ItemList" }.fetch("itemListElement").empty?, "empty BMW schema advertises stock")
+    end
 
     sold["availability"] = "active"
     sold["soldDate"] = nil

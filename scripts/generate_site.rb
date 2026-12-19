@@ -166,6 +166,7 @@ class SiteGenerator
 
   def category_card(vehicle, category)
     stock = category[:include_stock] ? " · Stock #{h(vehicle.fetch("stockNumber"))}" : ""
+    stock += " · #{h(vehicle.fetch("exteriorColor"))}" if category[:include_color] && !vehicle["exteriorColor"].to_s.empty?
     %(<a class="card" href="/#{h(vehicle.fetch("slug"))}"><img src="/#{h(image_url(vehicle, 0))}" alt="#{h(vehicle_image_alt(vehicle, 0))}"><div class="card-body"><h3>#{h(full_name(vehicle))}</h3><span class="price">#{money(vehicle.fetch("price"))}</span><p class="meta">#{number(vehicle.fetch("mileage"))} miles · #{h(vehicle.fetch("drivetrain"))}#{stock}</p></div></a>)
   end
 
@@ -218,6 +219,8 @@ class SiteGenerator
   def categories
     primary = active_vehicles.first
     image = primary ? absolute_image_url(primary, 0) : "#{base_url}/assets/bmw-330i.png"
+    bmw_filter = ->(vehicle) { vehicle.fetch("make").strip.casecmp?("BMW") }
+    featured_bmw = active_vehicles.find(&bmw_filter)
     {
       cars: {
         path: "used-cars-los-angeles/", title: "Used Cars for Sale in Los Angeles | NGM",
@@ -229,7 +232,7 @@ class SiteGenerator
         inventory_heading: "Current inventory", inventory_copy: "Compare asking prices and mileage, then open a listing for photos, equipment and vehicle-specific details.", include_stock: false,
         schema_description: "Current pre-owned vehicles offered by NGM in North Hollywood, Los Angeles.",
         supporting_html: <<~HTML,
-          <div><h2>Compare pre-owned European vehicles</h2><p>NGM focuses on pre-owned European vehicles in North Hollywood. Look beyond price: compare mileage, equipment and the history details shown in each listing. Shopping by body style? Browse our <a href="/used-suvs-los-angeles/">used SUVs in Los Angeles</a>.</p></div>
+          <div><h2>Compare pre-owned European vehicles</h2><p>NGM focuses on pre-owned European vehicles in North Hollywood. Look beyond price: compare mileage, equipment and the history details shown in each listing. Browse <a href="/used-bmw-los-angeles/">current BMW inventory</a> or compare <a href="/used-suvs-los-angeles/">used SUVs</a> by body style.</p></div>
           <div><h2>Plan a visit or ask us to find a car</h2><p><a href="/#contact">Contact NGM</a> to confirm availability and ask about arranging a test drive. If your preferred vehicle isn't listed, <a href="/#vehicle-search">tell us what you're looking for</a>.</p></div>
         HTML
         footer: "NGM · Used vehicles in North Hollywood and Los Angeles · (818) 423-3683", filter: ->(_vehicle) { true }
@@ -248,6 +251,28 @@ class SiteGenerator
           <div><h2>What to check on a used luxury SUV</h2><p>Compare drivetrain and equipment on the individual listing rather than assuming all examples of a trim have the same options. Ask NGM to confirm any must-have features before visiting, or <a href="/used-cars-los-angeles/">browse all pre-owned vehicles</a> if you're also considering other body styles.</p></div>
         HTML
         footer: "NGM · Used SUVs in North Hollywood and Los Angeles · (818) 423-3683", filter: ->(vehicle) { vehicle["bodyStyle"] == "SUV" }
+      },
+      bmw: {
+        path: "used-bmw-los-angeles/", title: "Used BMW for Sale in Los Angeles | New Generation Motors",
+        heading: "Used BMW for Sale in Los Angeles",
+        description: "Browse used BMWs at New Generation Motors in North Hollywood. Compare current prices, mileage and vehicle details, then call or request a test drive.",
+        canonical: "#{base_url}/used-bmw-los-angeles/", crumb: "Used BMWs",
+        og_description: "Compare pre-owned BMWs at New Generation Motors in North Hollywood.",
+        og_image: featured_bmw && absolute_image_url(featured_bmw, 0),
+        eyebrow: "Independent dealership in North Hollywood",
+        lead: "New Generation Motors is an independent used-car dealership specializing in pre-owned BMW and premium European vehicles. Browse our current BMW inventory in North Hollywood, serving the greater Los Angeles area.",
+        primary_href: "#current-bmw-inventory", primary_text: "Browse BMW Inventory",
+        secondary_href: "tel:+18184233683", secondary_text: "Call (818) 423-3683",
+        inventory_id: "current-bmw-inventory", inventory_heading: "Current BMW inventory",
+        inventory_copy: "Compare asking prices, mileage and drivetrain. Open a listing for its photos, equipment and vehicle-specific details.",
+        empty_copy: "No BMWs are currently available. Browse all inventory or contact us about upcoming stock.",
+        include_stock: false, include_color: true,
+        schema_description: "Current pre-owned BMW inventory at New Generation Motors in North Hollywood.",
+        supporting_html: <<~HTML,
+          <div><h2>BMW X3 or X7: which fits your routine?</h2><p>The smaller X3 is worth comparing if you mostly commute, park in tight spaces or carry a few passengers. The larger X7 gives you a third row to consider for family trips. Try the rear seats, check luggage space with the seats in use, and compare ride comfort on the vehicles you are considering.</p></div>
+          <div><h2>See a BMW in North Hollywood</h2><p>Confirm availability and <a href="/#contact">request a dealership test drive</a> at 6829 Lankershim Blvd, Suite 116, North Hollywood, CA 91605. You can also <a href="/financing.html">explore preliminary financing</a>, <a href="/used-cars-los-angeles/">browse all used cars</a>, or <a href="/used-suvs-los-angeles/">compare other SUVs</a>.</p></div>
+        HTML
+        footer: "NGM · North Hollywood, Los Angeles · (818) 423-3683", filter: bmw_filter
       }
     }
   end
