@@ -47,6 +47,7 @@ Dir.mktmpdir("ngm-lifecycle-source") do |source_dir|
     write_inventory(inventory_path, inventory)
     generate(source, output)
     homepage = output.join("index.html").read
+    assert(homepage.scan(/<title\b[^>]*>/i).size == 1, "homepage must have exactly one title")
     sitemap = output.join("sitemap.xml").read
     homepage_vehicles = JSON.parse(homepage[/const vehicles = (.+);$/, 1]).to_h { |entry| [entry.fetch("id"), entry] }
     inventory.fetch("vehicles").each do |vehicle|
