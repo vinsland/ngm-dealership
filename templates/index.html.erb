@@ -3,38 +3,20 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Explore carefully selected pre-owned European vehicles at New Generation Motors in North Hollywood. Browse current inventory or ask us to help find your next car.">
+  <meta name="description" content="Shop used BMWs and premium European vehicles at New Generation Motors in North Hollywood. Browse current prices and mileage, or request a test drive.">
   <meta name="robots" content="index,follow,max-image-preview:large">
   <link rel="canonical" href="https://ngm.fndmycar.com/">
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="NGM">
-  <meta property="og:title" content="Used Car Dealership in North Hollywood, CA | NGM">
-  <meta property="og:description" content="Explore pre-owned European vehicles at New Generation Motors in North Hollywood.">
+  <link rel="icon" href="/favicon.ico" sizes="64x64" type="image/vnd.microsoft.icon">
+  <meta property="og:site_name" content="<%= h(site.fetch("dealer").fetch("legalName")) %>">
+  <meta property="og:title" content="New Generation Motors | Used Cars in North Hollywood">
+  <meta property="og:description" content="Shop used BMWs and premium European vehicles at New Generation Motors in North Hollywood.">
   <meta property="og:url" content="https://ngm.fndmycar.com/">
   <meta property="og:image" content="https://ngm.fndmycar.com/assets/inventory/bmw-x7-avx7m/01-front-three-quarter.jpg?v=2">
   <meta name="twitter:card" content="summary_large_image">
   <title>Used Car Dealership in North Hollywood, CA | NGM</title>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "AutoDealer",
-    "@id": "https://ngm.fndmycar.com/#dealer",
-    "name": "NGM",
-    "alternateName": "New Generation Motors",
-    "url": "https://ngm.fndmycar.com/",
-    "telephone": "+1-818-423-3683",
-    "priceRange": "$$",
-    "address": {
-      "@type": "PostalAddress",
-      "streetAddress": "6829 Lankershim Blvd, STE 116",
-      "addressLocality": "North Hollywood",
-      "addressRegion": "CA",
-      "postalCode": "91605",
-      "addressCountry": "US"
-    },
-    "areaServed": ["Los Angeles", "North Hollywood", "San Fernando Valley"]
-  }
-  </script>
+  <title>New Generation Motors | Used Cars in North Hollywood</title>
+  <script type="application/ld+json"><%= brand_identity_json %></script>
   <script type="application/ld+json"><%= item_list_json %></script>
   <style>
     :root {

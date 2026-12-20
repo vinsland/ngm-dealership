@@ -3,10 +3,11 @@
   "dealer": {
     "name": "NGM",
     "legalName": "New Generation Motors",
+    "logo": "/assets/ngm-favicon.svg",
     "phone": "+1-818-423-3683",
     "displayPhone": "(818) 423-3683",
     "address": {
-      "street": "6829 Lankershim Blvd, STE 116",
+      "street": "6829 Lankershim Blvd, Suite 116",
       "city": "North Hollywood",
       "region": "CA",
       "postalCode": "91605",

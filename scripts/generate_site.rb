@@ -96,6 +96,23 @@ class SiteGenerator
     )
   end
 
+  def brand_identity_json
+    dealer = site.fetch("dealer")
+    address = dealer.fetch("address")
+    home = "#{base_url}/"
+    dealer_id = "#{home}#dealer"
+    identity = { "name" => dealer.fetch("legalName"), "alternateName" => dealer.fetch("name"), "url" => home }
+    safe_json("@context" => "https://schema.org", "@graph" => [
+      identity.merge("@type" => "WebSite", "@id" => "#{home}#website", "publisher" => { "@id" => dealer_id }),
+      identity.merge("@type" => "AutoDealer", "@id" => dealer_id, "telephone" => dealer.fetch("phone"),
+        "logo" => base_url + dealer.fetch("logo"), "priceRange" => "$$",
+        "address" => { "@type" => "PostalAddress", "streetAddress" => address.fetch("street"),
+          "addressLocality" => address.fetch("city"), "addressRegion" => address.fetch("region"),
+          "postalCode" => address.fetch("postalCode"), "addressCountry" => address.fetch("country") },
+        "areaServed" => ["Los Angeles", "North Hollywood", "San Fernando Valley"])
+    ])
+  end
+
   def homepage_cards
     active_vehicles.map do |vehicle|
       <<~HTML.chomp
@@ -223,7 +240,7 @@ class SiteGenerator
     featured_bmw = active_vehicles.find(&bmw_filter)
     {
       cars: {
-        path: "used-cars-los-angeles/", title: "Used Cars for Sale in Los Angeles | NGM",
+        path: "used-cars-los-angeles/", title: "Used Cars for Sale in Los Angeles | New Generation Motors",
         description: "Browse current pre-owned vehicles at NGM in North Hollywood. Compare prices, mileage and vehicle details, or ask us to help find your next car.",
         canonical: "#{base_url}/used-cars-los-angeles/", og_description: "Browse current pre-owned vehicles from NGM in North Hollywood.", og_image: image,
         crumb: "Used Cars in Los Angeles", eyebrow: "North Hollywood used car dealer", heading: "Used Cars for Sale in Los Angeles",
