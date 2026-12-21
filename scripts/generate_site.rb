@@ -8,6 +8,7 @@ require "json"
 require "optparse"
 require "pathname"
 require_relative "tag_manager"
+require_relative "vehicle_feed"
 
 Encoding.default_external = Encoding::UTF_8
 Encoding.default_internal = Encoding::UTF_8
@@ -27,11 +28,19 @@ class SiteGenerator
   end
 
   def generate
+    store_code = site.dig("vehicleAds", "storeCode")
+    feed = VehicleFeed.render(self, store_code) unless store_code.nil?
     render_homepage
     inventory.each { |vehicle| render_vehicle(vehicle) }
     render_categories
     render_sitemap
     render("at-home.html.erb", "at-home-test-drive-los-angeles/index.html")
+    path = output_root.join("vehicle-feed.xml")
+    if feed
+      path.write(feed)
+    elsif path.exist?
+      raise "Vehicle Ads is unconfigured but #{path} exists; remove the stale feed before building"
+    end
   end
 
   def at_home_review?; ENV["NGM_AT_HOME_REVIEW"] == "1"; end
