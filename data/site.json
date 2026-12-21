@@ -1,5 +1,8 @@
 {
   "baseUrl": "https://ngm.fndmycar.com",
+  "vehicleAds": {
+    "storeCode": "03907284659196488959"
+  },
   "dealer": {
     "name": "NGM",
     "legalName": "New Generation Motors",
