@@ -2,15 +2,12 @@
 
 ## Release gate
 
-Do not release until the owner provides the exact case-sensitive store code for
-New Generation Motors, 6829 Lankershim Blvd, Suite 116, North Hollywood, CA 91605,
-and confirms that this active location is linked to Merchant Center through its
-Google Business Profile or approved store data source. Do not use Santa Monica,
-a Business Profile ID, a stock number, or a made-up code.
-
-After review, set `vehicleAds.storeCode` in `data/site.json` to the verified code.
-Until then, ordinary builds work without generating a feed. A present but invalid
-code fails generation. Fixture codes are only used in a temporary test directory.
+The owner confirmed the sole linked location is New Generation Motors,
+6829 Lankershim Blvd, Suite 116, North Hollywood, CA 91605.
+The confirmed code is configured in `data/site.json` as a string to preserve
+its leading zero. Do not substitute an account ID, stock number, or old location.
+Fixture codes are only used in a temporary test directory.
+Deployment still requires explicit approval.
 
 ## Build and update
 
@@ -29,12 +26,13 @@ code fails generation. Fixture codes are only used in a temporary test directory
 
 - `id` and `vin`: existing VIN, stable and unique.
 - `brand`, `model`, `trim`, `year`, `color`: make, base model, trim, year, and
-  exterior color as recorded on the site. Confirm the recorded color strings
-  are appropriate OEM exterior color values before submission.
+  exterior color as recorded on the site. Google lists Black and White as
+  examples; both match the VDPs. The owner confirmed original OEM finishes;
+  exact paint names remain unverified and are not inferred.
 - `condition`: used. This generator intentionally rejects other conditions.
 - `price` and `mileage`: existing whole-dollar USD cash price and miles. Owner
-  must confirm advertised prices are available to any buyer and exclude only
-  required government charges and fees.
+  confirmed advertised cash prices require no financing or extra dealer
+  charges, excluding required government charges and fees.
 - `google_product_category`: 916 for the dealership's passenger vehicle inventory.
 - `link_template`: the canonical VDP with `?store={store_code}`; the literal
   placeholder is replaced by Google. The site currently serves one store's

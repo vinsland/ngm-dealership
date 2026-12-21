@@ -7,6 +7,16 @@ def check(value)
   raise "Feed assertion failed at #{caller.first}" unless value
 end
 
+configured = SiteGenerator.new
+store_code = configured.site.dig("vehicleAds", "storeCode")
+if store_code
+  feed = configured.root.join("vehicle-feed.xml").read
+  check(feed == VehicleFeed.render(configured, store_code))
+  offers = REXML::Document.new(feed).get_elements("rss/channel/item")
+  check(offers.size == configured.active_vehicles.size)
+  check(offers.all? { |offer| offer.elements["g:vehicle_fulfillment/g:store_code"].text == store_code })
+end
+
 Dir.mktmpdir("ngm-feed") do |dir|
   site = SiteGenerator.new(output_root: Pathname.new(dir))
   code = "FIXTURE-ONLY"
@@ -27,6 +37,8 @@ Dir.mktmpdir("ngm-feed") do |dir|
     check(get.call(item, "link_template") == site.canonical_url(car) + "?store={store_code}")
     check(html.include?(%(<link rel="canonical" href="#{site.canonical_url(car)}">)))
     check(get.call(item, "image_link") == site.absolute_image_url(car, 0))
+    check(get.call(item, "color") == car["exteriorColor"])
+    check(html.include?(%(<strong>#{site.h(car["exteriorColor"])}</strong>)))
     check(html.include?(">Available<"))
   end
   car = site.active_vehicles.first
