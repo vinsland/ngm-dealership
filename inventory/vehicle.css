@@ -14,6 +14,23 @@ header { border-bottom:1px solid var(--line); background:#0b0b0d; }
 .vehicle { display:grid; grid-template-columns:1.18fr .82fr; gap:34px; padding-bottom:64px; }
 .photo { align-self:start; overflow:hidden; border:1px solid var(--line); border-radius:18px; background:var(--panel); }
 .photo img { width:100%; aspect-ratio:4/3; object-fit:cover; }
+.photo { position:relative; }
+.photo a,.gallery-grid a { display:block; cursor:zoom-in; }
+.photo a,.viewer-stage img { touch-action:pan-y pinch-zoom; }
+.gallery-arrow { display:grid; place-items:center; width:44px; height:44px; padding:0; border:1px solid rgba(255,255,255,.35); border-radius:50%; background:#111113; color:var(--accent); font:inherit; font-size:24px; cursor:pointer; }
+.gallery-arrow[hidden] { display:none; }
+.gallery-arrow.previous,.gallery-arrow.next { position:absolute; top:50%; transform:translateY(-50%); }
+.gallery-arrow.previous { left:8px; }
+.gallery-arrow.next { right:8px; }
+.gallery-count { color:#fff; background:#111113; border-radius:999px; padding:4px 10px; font-size:13px; }
+.photo .gallery-count { position:absolute; bottom:8px; right:8px; pointer-events:none; }
+.photo a:focus-visible,.gallery-grid a:focus-visible,.gallery-arrow:focus-visible { outline:2px solid var(--accent); outline-offset:-3px; }
+.photo-viewer-open,.photo-viewer-open body { overflow:hidden; }
+.photo-viewer { position:fixed; inset:0; width:100%; height:100%; max-width:none; max-height:none; margin:0; padding:12px; padding-top:max(12px,env(safe-area-inset-top)); padding-bottom:max(12px,env(safe-area-inset-bottom)); border:0; background:var(--bg); color:var(--text); }
+.photo-viewer[open] { display:grid; grid-template-rows:auto minmax(0,1fr); gap:8px; }
+.viewer-toolbar { display:flex; justify-content:space-between; align-items:center; }
+.viewer-stage { position:relative; display:grid; place-items:center; min-width:0; overflow:hidden; }
+.viewer-stage img { position:absolute; inset:0; width:100%; height:100%; object-fit:contain; }
 .placeholder { display:grid; aspect-ratio:4/3; place-items:center; background:radial-gradient(circle at 72% 18%,rgba(214,255,79,.18),transparent 32%),linear-gradient(145deg,#29292e,#121215); color:rgba(255,255,255,.12); font-size:clamp(64px,12vw,130px); font-weight:950; }
 .content { align-self:center; }
 .kicker { margin:0 0 10px; color:var(--accent); font-size:12px; font-weight:900; letter-spacing:.14em; text-transform:uppercase; }

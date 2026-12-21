@@ -14,6 +14,7 @@
   <meta property="og:image" content="<%= absolute_image_url(vehicle, 0) %>">
   <meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="../vehicle.css">
+  <script defer src="/inventory/vehicle-gallery.js"></script>
   <script type="application/ld+json"><%= vehicle_json_ld(vehicle) %></script>
   <script type="application/ld+json"><%= breadcrumb_json_ld(vehicle) %></script>
 <% if vehicle["availability"] == "active" -%>
@@ -29,7 +30,12 @@
   <main class="container">
     <nav class="crumbs"><a href="/">Home</a> / <a href="/#inventory">Inventory</a> / <%= h(short_name(vehicle)) %></nav>
     <article class="vehicle">
-      <div class="photo"><img src="/<%= image_url(vehicle, 0) %>" alt="<%= h(vehicle_image_alt(vehicle, 0)) %>"></div>
+      <div class="photo" data-gallery-main>
+        <a data-gallery-open href="/<%= image_url(vehicle, 0) %>" aria-label="Enlarge vehicle photo"><img src="/<%= image_url(vehicle, 0) %>" alt="<%= h(vehicle_image_alt(vehicle, 0)) %>"></a>
+        <button class="gallery-arrow previous" type="button" data-gallery-step="-1" aria-label="Previous photo" hidden>&#8592;</button>
+        <button class="gallery-arrow next" type="button" data-gallery-step="1" aria-label="Next photo" hidden>&#8594;</button>
+        <output class="gallery-count" aria-label="Vehicle photo position" hidden></output>
+      </div>
       <div class="content">
         <p class="kicker"><%= vehicle["availability"] == "sold" ? "Sold" : h(vehicle["badge"]) %></p>
         <h1><%= h(full_name(vehicle)) %><% if vehicle["availability"] == "active" %> &mdash; <%= h(vehicle_label(vehicle)) %><% end %></h1>
@@ -56,8 +62,19 @@
       </div>
     </article>
     <section class="details"><h2>Vehicle highlights</h2><ul><% vehicle["features"].each do |feature| %><li><%= h(feature) %></li><% end %></ul></section>
-    <section class="gallery"><h2><%= vehicle["photographs"].length %> vehicle photos</h2><div class="gallery-grid"><% vehicle["photographs"].each_index do |index| %><img src="/<%= image_url(vehicle, index) %>" alt="<%= h(vehicle_image_alt(vehicle, index)) %>"<%= index.zero? ? "" : " loading=\"lazy\"" %>><% end %></div></section>
+    <section class="gallery"><h2><%= vehicle["photographs"].length %> vehicle photos</h2><div class="gallery-grid"><% vehicle["photographs"].each_index do |index| %><a href="/<%= image_url(vehicle, index) %>" aria-label="Enlarge photo <%= index + 1 %>: <%= h(vehicle_image_alt(vehicle, index)) %>"><img src="/<%= image_url(vehicle, index) %>" alt="<%= h(vehicle_image_alt(vehicle, index)) %>" loading="lazy"></a><% end %></div></section>
   </main>
+  <dialog class="photo-viewer" aria-label="Vehicle photo gallery">
+    <div class="viewer-toolbar">
+      <output class="gallery-count" aria-label="Enlarged photo position"></output>
+      <button type="button" class="gallery-arrow" data-gallery-close aria-label="Close gallery" autofocus>&times;</button>
+    </div>
+    <div class="viewer-stage">
+      <img alt="">
+      <button class="gallery-arrow previous" type="button" data-gallery-step="-1" aria-label="Previous photo">&#8592;</button>
+      <button class="gallery-arrow next" type="button" data-gallery-step="1" aria-label="Next photo">&#8594;</button>
+    </div>
+  </dialog>
   <% if vehicle["availability"] == "active" %><a class="mobile-call" href="tel:+18184233683">Call NGM &middot; (818) 423-3683</a><% end %>
   <footer><div class="container">NGM · 6829 Lankershim Blvd, STE 116, North Hollywood, CA 91605</div></footer>
 </body>
