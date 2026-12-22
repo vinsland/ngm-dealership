@@ -40,6 +40,7 @@ header { border-bottom:1px solid var(--line); background:#0b0b0d; }
 .listing-status::before { content:""; display:inline-block; width:7px; height:7px; margin-right:6px; border-radius:50%; background:currentColor; vertical-align:middle; }
 .dealer-location { margin:0 0 8px; color:var(--muted); font-size:14px; }
 .cash-label { margin:0; color:var(--muted); font-size:13px; }
+.fee-included { margin:4px 0 0; color:var(--muted); font-size:13px; }
 .listing-facts { display:flex; flex-wrap:wrap; gap:6px 16px; margin:0 0 8px; }
 .listing-facts div { display:flex; align-items:baseline; gap:5px; }
 .listing-facts dt { color:var(--muted); font-size:12px; }

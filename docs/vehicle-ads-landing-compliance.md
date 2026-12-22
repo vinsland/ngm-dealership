@@ -51,5 +51,19 @@ dialer or live analytics delivery.
 
 ## Rollback
 
+### PR #15 pricing follow-up
+
+The owner confirmed the existing cash prices include the $85 document
+processing fee. The modal and active VDPs disclose this immediately below the
+price and no longer list that fee as an extra charge. Only applicable government
+fees and taxes are extra on a cash purchase; financing is optional.
+
+Before release, confirm the dealer qualifies for the $85 cap under
+[California Vehicle Code 4456.5](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=VEH&sectionNum=4456.5.),
+and have the dealership review the revised wording against section 11713.1(c)
+and the actual charges on the sales contract. The statute caps the charge at
+$70 for dealers without the qualifying DMV agreement. Google requires the
+advertised cash price to include mandatory dealer charges; the feed is unchanged.
+
 Before release, close the PR. After an approved deployment, revert its merge
 commit through a new PR and verify the three VDPs and unchanged vehicle feed.
