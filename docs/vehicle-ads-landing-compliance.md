@@ -2,7 +2,15 @@
 
 The shared VDP template places dealer identity, model and trim, cash price,
 availability, mileage and full VIN together. At mobile widths the vehicle
-information appears before the gallery. The footer address and phone CTAs remain.
+identity, title, cash price and availability appear above the gallery, with
+mileage, full VIN and the test-drive CTA directly below the main photo.
+The footer address and header and inline phone links remain; the fixed phone
+bar was removed so it cannot cover the test-drive button.
+
+Google's [website policy review](https://support.google.com/merchants/answer/15312145)
+requires information on load without extra clicks, but gives no viewport size.
+These facts and the pricing disclosure are in the initial HTML. This is not
+a guarantee of Merchant Center approval.
 
 ## Pricing
 
@@ -30,8 +38,11 @@ only changes the shared vehicle detail page.
 | White BMW X7 | Pass | Pass | Pass |
 | Black BMW X3 | Pass | Pass | Pass |
 
-All nine local runs checked first-viewport facts and disclosure, no horizontal
-overflow, and successful load with the actual store query. Gallery navigation
+All nine local runs checked first-viewport facts, photo and primary CTA, no
+horizontal overflow, and successful load with the actual store query. The full
+disclosure follows the action links and may require normal scrolling on mobile.
+The 4:3 gallery is the proposed default. A 16:9 screenshot-only comparison
+brings the CTA up sooner but crops more of the original photograph. Gallery navigation
 kept one local view_item. Both vehicle-specific lead intents produced one
 generate_lead each per run after a mocked success, including repeated submit
 attempts; no synthetic PII entered the dataLayer. External browser network
