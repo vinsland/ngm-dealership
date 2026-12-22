@@ -275,18 +275,30 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
 
     .modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(0,0,0,.78); opacity: 0; visibility: hidden; transition: opacity .18s ease, visibility .18s ease; backdrop-filter: blur(10px); }
     .modal.open { opacity: 1; visibility: visible; }
-    .modal-card { position: relative; display: grid; grid-template-columns: 1.15fr .85fr; width: min(1060px,100%); max-height: calc(100vh - 40px); overflow: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); box-shadow: var(--shadow); }
-    .modal-gallery { position: sticky; top: 0; min-height: 610px; background: #08080a; }
-    .modal-image { width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; }
+    .modal-card { position: relative; display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,.85fr); grid-template-areas: "gallery intro" "gallery body"; grid-template-rows: auto 1fr; gap: 12px 24px; padding: 20px; width: min(1060px,100%); max-height: calc(100vh - 40px); overflow: auto; border: 1px solid var(--line); border-radius: 18px; background: var(--panel); box-shadow: var(--shadow); }
+    .modal-gallery { grid-area: gallery; position: relative; align-self: start; aspect-ratio: 4/3; overflow: hidden; border-radius: 12px; background: #08080a; }
+    .modal-image { display: block; width: 100%; height: auto; aspect-ratio: 4/3; object-fit: contain; cursor: zoom-in; }
+    .modal-gallery > [hidden] { display: none; }
     .modal-placeholder { display: grid; width: 100%; height: 100%; min-height: inherit; place-items: center; background: radial-gradient(circle at 72% 18%, rgba(214,255,79,.18), transparent 32%), linear-gradient(145deg, #29292e, #121215); text-align: center; }
     .gallery-nav { position: absolute; inset: 50% 16px auto; display: flex; justify-content: space-between; transform: translateY(-50%); pointer-events: none; }
     .gallery-button { display: grid; width: 46px; height: 46px; place-items: center; border: 1px solid rgba(255,255,255,.28); border-radius: 50%; background: rgba(11,11,13,.58); color: var(--text); font-size: 20px; box-shadow: 0 6px 22px rgba(0,0,0,.25); backdrop-filter: blur(8px); pointer-events: auto; transition: background .16s ease, transform .16s ease; }
     .gallery-button:hover { background: rgba(11,11,13,.82); transform: scale(1.05); }
     .gallery-meta { position: absolute; left: 50%; bottom: 23px; transform: translateX(-50%); border: 1px solid var(--line); border-radius: 999px; background: rgba(11,11,13,.78); padding: 6px 11px; color: var(--muted); font-size: 11px; backdrop-filter: blur(8px); }
-    .modal-content { padding: 38px; }
+    .modal-intro { grid-area: intro; }
+    .modal-intro .modal-dealer { padding-right: 46px; margin: 0 0 8px; color: var(--muted); font-size: 13px; }
+    .modal-content { grid-area: body; }
     .modal-close { position: absolute; z-index: 2; top: 14px; right: 14px; display: grid; width: 40px; height: 40px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: rgba(11,11,13,.8); color: var(--text); font-size: 22px; }
-    .modal-content h2 { margin-bottom: 6px; font-size: 36px; }
-    .modal-price { margin: 18px 0; color: var(--accent); font-size: 34px; font-weight: 950; }
+    .modal-intro h2 { margin: 0 0 8px; font-size: clamp(24px,3vw,38px); }
+    .modal-price-row { display: flex; justify-content: space-between; align-items: end; gap: 8px; }
+    .modal-cash-label { color: var(--muted); font-size: 13px; }
+    .modal-price { color: var(--accent); font-size: 34px; font-weight: 950; line-height: 1.12; }
+    .modal-availability { color: var(--accent); font-size: 14px; }
+    .modal-availability::before { content: ""; display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 6px; background: currentColor; vertical-align: middle; }
+    .modal-facts { display: flex; flex-wrap: wrap; gap: 4px 14px; margin: 0 0 10px; font-size: 13px; }
+    .modal-facts div { display: flex; gap: 5px; }
+    .modal-facts dt, .modal-disclosure { color: var(--muted); }
+    .modal-facts dd { margin: 0; font-weight: 750; }
+    .modal-disclosure { margin: 12px 0; font-size: 13px; }
     .modal-description { color: var(--muted); }
     .modal-specs { display: grid; grid-template-columns: 1fr 1fr; gap: 11px; margin: 24px 0; }
     .modal-spec { border-radius: 8px; background: rgba(255,255,255,.055); padding: 13px; }
@@ -294,7 +306,9 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .modal-spec strong { display: block; margin-top: 4px; font-size: 14px; }
     .feature-list { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 18px 0 28px; padding: 0; list-style: none; color: var(--muted); font-size: 13px; }
     .feature-list li::before { content: "\2713"; margin-right: 7px; color: var(--accent); font-weight: 900; }
-    .modal-actions { display: grid; gap: 9px; }
+    .modal-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+    .modal-actions .button { min-height: 44px; padding: 0 14px; font-size: 13px; }
+    #modalTestDrive { width: 100%; }
     .share-status { min-height: 18px; margin: 8px 0 0; color: var(--muted); font-size: 12px; text-align: center; }
     .mobile-call { display: none; }
 
@@ -323,8 +337,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .filters { grid-template-columns: 1fr 1fr; }
       .contact-grid { grid-template-columns: 1fr; }
       .auction-panel { grid-template-columns: 1fr; gap: 32px; padding: 34px; }
-      .modal-card { grid-template-columns: 1fr; }
-      .modal-gallery { position: relative; min-height: 430px; }
+      .modal-card { grid-template-columns: minmax(0,1fr); grid-template-areas: "intro" "gallery" "body"; grid-template-rows: max-content max-content auto; align-content: start; }
     }
     @media (max-width: 680px) {
       .container { width: min(100% - 24px,1180px); }
@@ -366,11 +379,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .field-full, .contact-form .button, .form-note, .form-success { grid-column: auto; }
       .footer-inner { flex-direction: column; }
       .modal { padding: 0; }
-      .modal-card { max-height: 100vh; min-height: 100vh; border: 0; border-radius: 0; }
-      .modal-gallery { min-height: 310px; }
-      .modal-content { padding: 28px 20px; }
-      .modal-content { padding-bottom: 100px; }
-      .mobile-call { position: fixed; z-index: 90; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); left: 12px; display: flex; min-height: 56px; align-items: center; justify-content: center; border-radius: 999px; background: var(--accent); color: var(--ink); font-size: 16px; font-weight: 950; box-shadow: 0 12px 34px rgba(0,0,0,.5); }
+      .modal-card { max-height: 100vh; max-height: 100dvh; min-height: 100dvh; padding: 16px 16px max(16px,env(safe-area-inset-bottom)); border: 0; border-radius: 0; }
       .gallery-nav { right: 10px; left: 10px; }
       .gallery-button { width: 42px; height: 42px; }
       .fullscreen-viewer { padding: 64px 12px; }
@@ -521,8 +530,21 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div id="vehicleModal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true">
     <div class="modal-card">
       <button id="modalClose" class="modal-close" type="button" aria-label="Close vehicle details">&times;</button>
+      <div class="modal-intro">
+        <p class="modal-dealer">New Generation Motors &middot; North Hollywood, CA</p>
+        <h2 id="modalTitle"></h2>
+        <div class="modal-price-row"><div><div class="modal-cash-label">Cash price</div><div id="modalPrice" class="modal-price"></div></div><span class="modal-availability">Available</span></div>
+      </div>
       <div class="modal-gallery"><img id="modalImage" class="modal-image" src="" alt="" title="View full size"><div id="modalPlaceholder" class="modal-placeholder" hidden><div class="vehicle-placeholder-inner"><span id="modalPlaceholderMark" class="vehicle-placeholder-mark"></span><span id="modalPlaceholderName" class="vehicle-placeholder-name"></span></div></div><div class="gallery-nav"><button id="galleryPrev" class="gallery-button" type="button" aria-label="Previous photo">&larr;</button><button id="galleryNext" class="gallery-button" type="button" aria-label="Next photo">&rarr;</button></div><span id="galleryMeta" class="gallery-meta" hidden></span></div>
-      <div class="modal-content"><p id="modalBadge" class="kicker"></p><h2 id="modalTitle"></h2><p id="modalTrim" class="vehicle-trim"></p><div id="modalPrice" class="modal-price"></div><p id="modalDescription" class="modal-description"></p><div id="modalSpecs" class="modal-specs"></div><h3>Highlights</h3><ul id="modalFeatures" class="feature-list"></ul><div class="modal-actions"><button id="modalTestDrive" class="button button-primary" type="button">Request a Test Drive</button><button id="modalInquiry" class="button button-ghost" type="button">Ask About This Vehicle</button><button id="shareListing" class="button button-ghost" type="button">Share Listing</button><a class="button button-ghost" href="tel:+18184233683">Call (818) 423-3683</a></div><p id="shareStatus" class="share-status" aria-live="polite"></p></div><a class="mobile-call" href="tel:+18184233683">Call NGM · (818) 423-3683</a>
+      <div class="modal-content">
+        <dl class="modal-facts"><div><dt>Mileage</dt><dd id="modalMileage"></dd></div><div><dt>VIN</dt><dd id="modalVin"></dd></div></dl>
+        <div class="modal-actions"><button id="modalTestDrive" class="button button-primary" type="button">Request a Test Drive</button><button id="modalInquiry" class="button button-ghost" type="button">Ask About This Vehicle</button><button id="shareListing" class="button button-ghost" type="button">Share Listing</button><a class="button button-ghost" href="tel:+18184233683">Call (818) 423-3683</a></div>
+        <p id="shareStatus" class="share-status" aria-live="polite"></p>
+        <p class="modal-disclosure">Plus government fees and taxes, any finance charges, any dealer document processing charge, any electronic filing charge, and any emission testing charge. No financing or additional dealer charges are required at this cash price.</p>
+        <p id="modalDescription" class="modal-description"></p>
+        <div id="modalSpecs" class="modal-specs"></div>
+        <h3>Highlights</h3><ul id="modalFeatures" class="feature-list"></ul>
+      </div>
     </div>
   </div>
 
@@ -664,9 +686,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       galleryIndex = 0;
       if (updateUrl) setListingUrl(id);
       document.title = `${activeVehicle.year} ${activeVehicle.make} ${activeVehicle.model} | NGM`;
-      document.querySelector("#modalBadge").textContent = activeVehicle.badge;
       document.querySelector("#modalTitle").textContent = `${activeVehicle.year} ${activeVehicle.make} ${activeVehicle.model}`;
-      document.querySelector("#modalTrim").textContent = activeVehicle.trim;
+      document.querySelector("#modalMileage").textContent = activeVehicle.miles == null ? "Contact us" : `${number(activeVehicle.miles)} miles`;
+      document.querySelector("#modalVin").textContent = activeVehicle.vin;
       document.querySelector("#modalPrice").textContent = money(activeVehicle.price);
       document.querySelector("#modalDescription").textContent = activeVehicle.description;
       const modalImage = document.querySelector("#modalImage");
@@ -684,9 +706,9 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       document.querySelector(".gallery-nav").hidden = activeVehicle.images.length < 2;
       document.querySelector("#galleryMeta").hidden = activeVehicle.images.length === 0;
       document.querySelector("#shareStatus").textContent = "";
-      document.querySelector("#modalSpecs").innerHTML = [["Mileage", activeVehicle.miles == null ? "Contact us" : `${number(activeVehicle.miles)} miles`],["Stock Number", activeVehicle.stock],["VIN", activeVehicle.vin],["Drivetrain", activeVehicle.drivetrain],["Exterior", activeVehicle.color],["Body Style", activeVehicle.body]].map(([label,value]) => `<div class="modal-spec"><span>${label}</span><strong>${value}</strong></div>`).join("");
+      document.querySelector("#modalSpecs").innerHTML = [["Stock Number", activeVehicle.stock],["Drivetrain", activeVehicle.drivetrain],["Exterior", activeVehicle.color],["Body Style", activeVehicle.trim || activeVehicle.body]].map(([label,value]) => `<div class="modal-spec"><span>${label}</span><strong>${value}</strong></div>`).join("");
       document.querySelector("#modalFeatures").innerHTML = activeVehicle.features.map(feature => `<li>${feature}</li>`).join("");
-      modal.classList.add("open"); modal.setAttribute("aria-hidden", "false"); document.body.classList.add("modal-open"); document.querySelector("#modalClose").focus();
+      modal.classList.add("open"); modal.setAttribute("aria-hidden", "false"); document.body.classList.add("modal-open"); modal.querySelector(".modal-card").scrollTop = 0; document.querySelector("#modalClose").focus({ preventScroll: true });
       window.dataLayer = window.dataLayer || [];
       window.dataLayer.push({ ecommerce: null });
       window.dataLayer.push(vehicle.viewEvent);
