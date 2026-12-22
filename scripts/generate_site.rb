@@ -16,6 +16,9 @@ Encoding.default_internal = Encoding::UTF_8
 ROOT = Pathname.new(__dir__).join("..").expand_path
 
 class SiteGenerator
+  DOCUMENT_FEE_NOTICE = "Includes $85 dealer document processing fee."
+  CASH_PRICE_DISCLOSURE = "Plus applicable government fees and taxes. Financing is optional; finance charges apply only if you choose financing. No dealer document processing fee or other mandatory dealer charge is added to the advertised cash price."
+
   attr_reader :root, :output_root, :site, :inventory, :active_vehicles
 
   def initialize(root: ROOT, output_root: ROOT)

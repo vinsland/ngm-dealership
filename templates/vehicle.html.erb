@@ -40,6 +40,9 @@
           </div>
           <% if vehicle["availability"] == "active" %><p class="listing-status">Available</p><% end %>
         </div>
+<% if vehicle["availability"] == "active" -%>
+        <p class="fee-included"><%= h(DOCUMENT_FEE_NOTICE) %></p>
+<% end -%>
       </div>
       <div class="photo" data-gallery-main>
         <a data-gallery-open href="/<%= image_url(vehicle, 0) %>" aria-label="Enlarge vehicle photo"><img src="/<%= image_url(vehicle, 0) %>" alt="<%= h(vehicle_image_alt(vehicle, 0)) %>"></a>
@@ -62,7 +65,7 @@
           <div class="actions"><a class="button" href="/#inventory">View Available Inventory</a></div>
 <% end -%>
 <% if vehicle["availability"] == "active" -%>
-        <p class="price-disclosure">Plus government fees and taxes, any finance charges, any dealer document processing charge, any electronic filing charge, and any emission testing charge. No financing or additional dealer charges are required at this cash price.</p>
+        <p class="price-disclosure"><%= h(CASH_PRICE_DISCLOSURE) %></p>
 <% end -%>
         <p class="description"><%= h(vehicle["configuration"]) %> &middot; <%= h(vehicle["description"]) %></p>
         <div class="specs">
