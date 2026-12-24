@@ -245,61 +245,83 @@ class SiteGenerator
     destination_path.write(output, encoding: "UTF-8")
   end
 
+  # Keep model links on real listings until dedicated model pages are approved.
+  def bmw_model_links(model)
+    matches = active_vehicles.select do |v|
+      v.fetch("make").strip.casecmp?("BMW") && v.fetch("model").strip.casecmp?(model)
+    end
+    return "" if matches.empty?
+
+    links = matches.map do |v|
+      label = "#{full_name(v)} · #{v.fetch("exteriorColor")} · #{number(v.fetch("mileage"))} miles"
+      %(<a href="/#{h(v.fetch("slug"))}">#{h(label)}</a>)
+    end
+    %(<p>#{links.join("<br>")}</p>)
+  end
+
   def categories
     primary = active_vehicles.first
     image = primary ? absolute_image_url(primary, 0) : "#{base_url}/assets/bmw-330i.png"
     bmw_filter = ->(vehicle) { vehicle.fetch("make").strip.casecmp?("BMW") }
     featured_bmw = active_vehicles.find(&bmw_filter)
+    suv_filter = ->(vehicle) { vehicle["bodyStyle"] == "SUV" }
+    featured_suv = active_vehicles.find(&suv_filter)
+    dealer = site.fetch("dealer")
     {
       cars: {
         path: "used-cars-los-angeles/", title: "Used Cars for Sale in Los Angeles | New Generation Motors",
-        description: "Browse current pre-owned vehicles at NGM in North Hollywood. Compare prices, mileage and vehicle details, or ask us to help find your next car.",
+        description: "Compare used cars for sale in Los Angeles by cash price and mileage. Check ownership history and condition, then request a test drive at NGM in North Hollywood.",
         canonical: "#{base_url}/used-cars-los-angeles/", og_description: "Browse current pre-owned vehicles from NGM in North Hollywood.", og_image: image,
         crumb: "Used Cars in Los Angeles", eyebrow: "North Hollywood used car dealer", heading: "Used Cars for Sale in Los Angeles",
-        lead: "Explore our current pre-owned inventory with visible mileage, vehicle history highlights and available pricing.",
+        lead: "Start with your cash budget. At New Generation Motors, an independent dealership in North Hollywood, you can compare mileage and price before deciding which car to drive.",
         secondary_href: "/financing.html", secondary_text: "Apply for Financing",
-        inventory_heading: "Current inventory", inventory_copy: "Compare asking prices and mileage, then open a listing for photos, equipment and vehicle-specific details.", include_stock: false,
-        schema_description: "Current pre-owned vehicles offered by NGM in North Hollywood, Los Angeles.",
+        primary_href: "#current-car-inventory", primary_text: "Compare Cars", inventory_id: "current-car-inventory",
+        inventory_heading: "Current inventory", inventory_copy: "Open a listing to check its cash price, photos and vehicle history highlights.", include_stock: false,
+        empty_copy: "No used cars are currently available.",
+        schema_description: "Compare used cars by cash price, mileage and ownership history at NGM in Los Angeles.",
         supporting_html: <<~HTML,
-          <div><h2>Compare pre-owned European vehicles</h2><p>NGM focuses on pre-owned European vehicles in North Hollywood. Look beyond price: compare mileage, equipment and the history details shown in each listing. Browse <a href="/used-bmw-los-angeles/">current BMW inventory</a> or compare <a href="/used-suvs-los-angeles/">used SUVs</a> by body style.</p></div>
-          <div><h2>Plan a visit or ask us to find a car</h2><p><a href="/#contact">Contact NGM</a> to confirm availability and ask about arranging a test drive. If your preferred vehicle isn't listed, <a href="/#vehicle-search">tell us what you're looking for</a>.</p></div>
+          <div><h2>Set a budget before you visit</h2><p>Use the <a href="/#inventory">maximum price filter</a> to narrow your choices. The advertised cash price includes the $85 dealer document processing fee. Allow for applicable government fees and taxes, and ask for a written total before you decide.</p></div>
+          <div><h2>Check condition and ownership</h2><p>Compare reported owners and accidents with the mileage and service records available for each car. A history report cannot show you how the brakes feel or whether the tires wear evenly. <a href="/#contact">Request a test drive</a> with the stock number, or narrow your search to <a href="/used-suvs-los-angeles/">SUVs</a> or <a href="/used-bmw-los-angeles/">BMWs</a>.</p></div>
         HTML
         footer: "NGM · Used vehicles in North Hollywood and Los Angeles · (818) 423-3683", filter: ->(_vehicle) { true }
       },
       suvs: {
         path: "used-suvs-los-angeles/", title: "Used SUVs for Sale in Los Angeles | NGM",
-        description: "Explore used SUVs at New Generation Motors in North Hollywood. Compare available vehicles by price, mileage, features and individual vehicle details.",
-        canonical: "#{base_url}/used-suvs-los-angeles/", og_description: "Explore current used SUVs at NGM in North Hollywood.", og_image: image,
+        description: "Shop used SUVs for sale in Los Angeles, including luxury SUVs. Compare seating, third-row access and cargo space, then request a test drive at NGM.",
+        canonical: "#{base_url}/used-suvs-los-angeles/", og_description: "Explore current used SUVs at NGM in North Hollywood.", og_image: featured_suv && absolute_image_url(featured_suv, 0),
         crumb: "Used SUVs in Los Angeles", eyebrow: "North Hollywood SUV inventory", heading: "Used SUVs for Sale in Los Angeles",
-        lead: "Shop current used SUVs at NGM. Open each listing to compare mileage, photos and the equipment listed for that vehicle.",
+        lead: "How many people ride with you, and what needs to fit behind them? Compare used luxury SUVs and other SUVs by the space you need with the seats up.",
         secondary_href: "tel:+18184233683", secondary_text: "Call (818) 423-3683",
-        inventory_heading: "Available used SUVs", inventory_copy: "Inventory is updated as vehicles arrive or sell. Contact us to confirm availability before visiting.", include_stock: true,
-        schema_description: "Current used SUVs offered by NGM in North Hollywood, Los Angeles.",
+        primary_href: "#current-suv-inventory", primary_text: "Browse SUVs", inventory_id: "current-suv-inventory",
+        inventory_heading: "Available used SUVs", inventory_copy: "Open a listing for photos, drivetrain and equipment. Use the stock number to confirm the seating layout before your visit.", include_stock: true,
+        empty_copy: "No SUVs are currently available.",
+        schema_description: "Compare used SUVs in Los Angeles by passenger needs, cargo space and equipment at NGM.",
         supporting_html: <<~HTML,
-          <div><h2>Compact or larger SUV?</h2><p>Start with the number of passengers you carry and the cargo you need to fit. A compact SUV may be easier to park; if you need more seating or room for luggage, compare larger options and check the layout with the seats in use.</p></div>
-          <div><h2>What to check on a used luxury SUV</h2><p>Compare drivetrain and equipment on the individual listing rather than assuming all examples of a trim have the same options. Ask NGM to confirm any must-have features before visiting, or <a href="/used-cars-los-angeles/">browse all pre-owned vehicles</a> if you're also considering other body styles.</p></div>
+          <div><h2>Compact or full-size?</h2><p>The five-seat 2020 BMW X3 sDrive30i has 28.7 cubic feet of cargo room with both rows up. The full-size 2020 BMW X7 xDrive40i has three rows and seats up to seven, or six with second-row captain’s chairs. Check the specific vehicle before counting on a seventh seat.</p></div>
+          <div><h2>Will your gear fit?</h2><p>Bring your stroller or measure your largest suitcase. Try loading it with every passenger seat you need upright, then check the liftgate clearance. For tight parking, measure your garage opening with room for mirrors and doors. <a href="/used-bmw-los-angeles/">Compare BMW models</a> or <a href="/#contact">request an SUV test drive</a>.</p><p><a href="/used-cars-los-angeles/">Browse all used cars</a></p></div>
         HTML
-        footer: "NGM · Used SUVs in North Hollywood and Los Angeles · (818) 423-3683", filter: ->(vehicle) { vehicle["bodyStyle"] == "SUV" }
+        footer: "NGM · Used SUVs in North Hollywood and Los Angeles · (818) 423-3683", filter: suv_filter
       },
       bmw: {
         path: "used-bmw-los-angeles/", title: "Used BMW for Sale in Los Angeles | New Generation Motors",
         heading: "Used BMW for Sale in Los Angeles",
-        description: "Browse used BMWs at New Generation Motors in North Hollywood. Compare current prices, mileage and vehicle details, then call or request a test drive.",
+        description: "Compare pre-owned BMW X7 and X3 models at New Generation Motors, an independent North Hollywood dealer. See current BMW prices and request a test drive.",
         canonical: "#{base_url}/used-bmw-los-angeles/", crumb: "Used BMWs",
         og_description: "Compare pre-owned BMWs at New Generation Motors in North Hollywood.",
         og_image: featured_bmw && absolute_image_url(featured_bmw, 0),
         eyebrow: "Independent dealership in North Hollywood",
-        lead: "New Generation Motors is an independent used-car dealership specializing in pre-owned BMW and premium European vehicles. Browse our current BMW inventory in North Hollywood, serving the greater Los Angeles area.",
+        lead: "New Generation Motors is an independent used car dealership in North Hollywood focused on pre-owned BMWs. Compare the X7 and X3 below, then open a listing to request a test drive.",
         primary_href: "#current-bmw-inventory", primary_text: "Browse BMW Inventory",
         secondary_href: "tel:+18184233683", secondary_text: "Call (818) 423-3683",
         inventory_id: "current-bmw-inventory", inventory_heading: "Current BMW inventory",
-        inventory_copy: "Compare asking prices, mileage and drivetrain. Open a listing for its photos, equipment and vehicle-specific details.",
+        inventory_copy: "Check the color, mileage and drivetrain to tell similar BMWs apart. Select a vehicle for its full photo gallery and cash price.",
         empty_copy: "No BMWs are currently available. Browse all inventory or contact us about upcoming stock.",
         include_stock: false, include_color: true,
-        schema_description: "Current pre-owned BMW inventory at New Generation Motors in North Hollywood.",
+        schema_description: "Pre-owned BMW inventory, model comparisons and ownership considerations at New Generation Motors in North Hollywood.",
         supporting_html: <<~HTML,
-          <div><h2>BMW X3 or X7: which fits your routine?</h2><p>The smaller X3 is worth comparing if you mostly commute, park in tight spaces or carry a few passengers. The larger X7 gives you a third row to consider for family trips. Try the rear seats, check luggage space with the seats in use, and compare ride comfort on the vehicles you are considering.</p></div>
-          <div><h2>See a BMW in North Hollywood</h2><p>Confirm availability and <a href="/#contact">request a dealership test drive</a> at 6829 Lankershim Blvd, Suite 116, North Hollywood, CA 91605. You can also <a href="/financing.html">explore preliminary financing</a>, <a href="/used-cars-los-angeles/">browse all used cars</a>, or <a href="/used-suvs-los-angeles/">compare other SUVs</a>.</p></div>
+          <div id="bmw-x7"><h2>BMW X7 xDrive40i</h2><p>Choose the X7 if you need a third row. The 2020 xDrive40i uses all-wheel drive. Compare the mileage and reported ownership of each example, and ask when the tires were last replaced.</p>#{bmw_model_links("X7")}</div>
+          <div id="bmw-x3"><h2>BMW X3 sDrive30i</h2><p>The smaller X3 suits a two-row commute. The 2020 sDrive30i is rear-wheel drive, unlike the X7 xDrive40i. Check the service records for oil changes and brake work, and try parking it on your test drive.</p>#{bmw_model_links("X3")}</div>
+          <div><h2>Test drive a BMW in North Hollywood</h2><p><a href="/#contact">Request a dealership test drive</a> and confirm availability before visiting #{h(dealer.fetch("address").fetch("street"))}, North Hollywood. You can also <a href="/financing.html">explore financing</a>, <a href="/used-cars-los-angeles/">compare cash prices</a> or <a href="/used-suvs-los-angeles/">check SUV seating and cargo space</a>.</p></div>
         HTML
         footer: "NGM · North Hollywood, Los Angeles · (818) 423-3683", filter: bmw_filter
       }
