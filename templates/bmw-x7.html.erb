@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title><%= h(category[:title]) %></title>
+  <meta name="description" content="<%= h(category[:description]) %>">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="<%= h(category[:canonical]) %>">
+  <link rel="stylesheet" href="/local.css">
+  <script type="application/ld+json"><%= category_json_ld(category) %></script>
+</head>
+<body>
+  <header><div class="container header-inner"><a class="brand" href="/"><span class="mark">NG</span>New Generation Motors</a><nav class="nav" aria-label="Main navigation"><a href="/used-bmw-los-angeles/">Used BMWs</a><a class="button" href="tel:<%= h(site.fetch("dealer").fetch("phone")) %>">Call Now</a></nav></div></header>
+  <main>
+    <section class="hero"><div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/used-bmw-los-angeles/">Used BMWs</a> / BMW X7</nav>
+      <p class="eyebrow">Independent dealership in North Hollywood</p>
+      <h1><%= h(category[:heading]) %></h1>
+      <p class="lead">Shop for a pre-owned BMW X7 at New Generation Motors, an independent dealership in North Hollywood. Check current Los Angeles-area inventory, compare cash prices and equipment, and request a test drive for the X7 you want to see.</p>
+    </div></section>
+    <section class="section" id="x7-inventory"><div class="container">
+      <h2>Explore Our BMW X7 Inventory</h2>
+<% if vehicles.empty? -%>
+      <p class="copy">No BMW X7 vehicles are currently available. <a href="/used-bmw-los-angeles/">Browse BMW inventory</a> or <a href="/#contact">contact NGM</a> about future availability.</p>
+<% else -%>
+      <p class="copy">Compare the model year, trim, mileage and cash price, then open a listing for photos and vehicle-specific details. <%= h(DOCUMENT_FEE_NOTICE) %> <%= h(CASH_PRICE_DISCLOSURE) %></p>
+      <div class="grid"><% vehicles.each do |vehicle| %><%= category_card(vehicle, category) %><% end %></div>
+<% end -%>
+    </div></section>
+<% unless vehicles.empty? -%>
+    <section class="section alt"><div class="container">
+      <h2><%= vehicles.length > 1 ? "Compare Our Pre-Owned BMW X7 Models" : "Details on the Available BMW X7" %></h2>
+      <div class="text-grid">
+<% vehicles.each do |v| -%>
+        <article>
+          <h3><a href="/<%= h(v.fetch("slug")) %>"><%= h(full_name(v)) %> · <%= h(v.fetch("exteriorColor")) %></a></h3>
+          <p><%= money(v.fetch("price")) %> cash · <%= number(v.fetch("mileage")) %> miles</p>
+<% unless v["interiorColor"].to_s.strip.empty? -%>
+          <p>Interior: <%= h(v["interiorColor"]) %></p>
+<% end -%>
+<% details = (Array(v["features"]) + Array(v["options"])).uniq -%>
+<% unless details.empty? -%>
+          <ul><% details.each do |detail| %><li><%= h(detail) %></li><% end %></ul>
+<% end -%>
+<% unless v["serviceHistory"].to_s.strip.empty? -%>
+          <p><%= h(v["serviceHistory"]) %></p>
+<% end -%>
+        </article>
+<% end -%>
+      </div>
+    </div></section>
+<% end -%>
+    <section class="section"><div class="container text-grid">
+      <div><h2>What to Look for When Buying a Used BMW X7</h2><p>The X7 xDrive40i pairs a turbocharged inline-six with all-wheel drive and three rows. On a test drive, check how the suspension settles after bumps, listen for brake noise and try the third row. Ask to see service records and confirm the equipment you care about on the specific vehicle.</p></div>
+      <div><h2>BMW X7 Pricing and Ownership</h2><p>Start with the listed cash price, then compare mileage, documented options and maintenance history. Check whether tires or brakes may need attention soon rather than choosing on price alone. See our <a href="/financing.html">preliminary financing information</a> for payment options.</p></div>
+    </div></section>
+<% dealer = site.fetch("dealer"); address = dealer.fetch("address") -%>
+<% location = "#{address.fetch("street")}, #{address.fetch("city")}, #{address.fetch("region")} #{address.fetch("postalCode")}" -%>
+    <section class="section alt"><div class="container">
+      <h2>Visit Our North Hollywood Dealership</h2>
+      <p class="copy">Visiting from Burbank, Glendale, Van Nuys, Sherman Oaks, Studio City or elsewhere in the San Fernando Valley? Call ahead to confirm availability and arrange a time to see the vehicle at our North Hollywood dealership.</p>
+      <p><%= h(location) %> · <a href="tel:<%= h(dealer.fetch("phone")) %>"><%= h(dealer.fetch("displayPhone")) %></a></p>
+      <div class="actions"><a class="button" href="/#contact">Contact NGM</a><a class="button secondary" href="https://maps.google.com/?q=<%= h(CGI.escape(location)) %>">Get directions</a></div>
+    </div></section>
+    <section class="section"><div class="container">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq">
+        <article><h3>Where can I buy a used BMW X7 in Los Angeles?</h3><p>New Generation Motors is in North Hollywood. <a href="#x7-inventory">Check current X7 availability</a> before visiting.</p></article>
+        <article><h3>What should I check before buying a pre-owned BMW X7?</h3><p>Review the available history, check tire and brake wear, and try the rear seats and cargo area with the seats set up as you normally use them.</p></article>
+        <article><h3>What affects the price of a used BMW X7?</h3><p>Compare model year, mileage, condition and documented options. Two X7s with the same trim can have different equipment and service histories.</p></article>
+        <article><h3>Can I compare available BMW X7 vehicles?</h3><p><%= vehicles.length > 1 ? "Yes. Compare the current listings and their documented highlights above." : vehicles.one? ? "There is one X7 available. Review its details above or browse other BMWs for alternatives." : "No X7s are available to compare right now. Browse other BMWs or ask about future availability." %></p></article>
+        <article><h3>How can I schedule a BMW X7 test drive?</h3><p><% if vehicles.empty? %><a href="/#contact">Contact NGM</a> to ask about future availability before planning a visit.<% else %>Open an <a href="#x7-inventory">available X7 listing</a> and select Request a Test Drive. Confirm the appointment with NGM before visiting.<% end %></p></article>
+      </div>
+    </div></section>
+  </main>
+  <footer><div class="container">New Generation Motors · <%= h(location) %></div></footer>
+</body>
+</html>

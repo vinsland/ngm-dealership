@@ -150,6 +150,26 @@ Dir.mktmpdir("ngm-lifecycle-source") do |source_dir|
       assert(graph.find { |node| node["@type"] == "ItemList" }.fetch("itemListElement").empty?, "empty BMW schema advertises stock")
     end
 
+    Dir.mktmpdir("ngm-x7-lifecycle") do |x7_output|
+      candidate = Marshal.load(Marshal.dump(original))
+      matches = candidate.fetch("vehicles").select { |v| v["make"] == "BMW" && v["model"] == "X7" }
+      [2, 1, 0].each do |count|
+        matches.each_with_index do |v, i|
+          v["availability"] = i < count ? "active" : "sold"
+          v["soldDate"] = i < count ? nil : "2026-12-24"
+        end
+        write_inventory(inventory_path, candidate)
+        generate(source, Pathname.new(x7_output))
+        x7 = Pathname.new(x7_output).join("used-bmw-x7-los-angeles/index.html").read
+        graph = JSON.parse(x7[/<script type="application\/ld\+json">(.*?)<\/script>/m, 1]).fetch("@graph")
+        list = graph.find { |entry| entry["@type"] == "ItemList" }
+        assert(list.fetch("numberOfItems") == count && x7.scan('class="card"').length == count, "X7 stock mismatch")
+        matches.drop(count).each { |v| assert(!x7.include?(v.fetch("slug")), "sold X7 remains on model page") }
+        assert(x7.include?("Compare Our Pre-Owned BMW X7 Models") == (count > 1), "X7 comparison state mismatch")
+        assert(x7.include?("No BMW X7 vehicles are currently available.") == count.zero?, "X7 empty state mismatch")
+      end
+    end
+
     sold["availability"] = "active"
     sold["soldDate"] = nil
     write_inventory(inventory_path, inventory)
