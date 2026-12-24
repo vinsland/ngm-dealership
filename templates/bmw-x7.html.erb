@@ -16,14 +16,14 @@
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/used-bmw-los-angeles/">Used BMWs</a> / BMW X7</nav>
       <p class="eyebrow">Independent dealership in North Hollywood</p>
       <h1><%= h(category[:heading]) %></h1>
-      <p class="lead">Looking for a pre-owned BMW X7 in Los Angeles? New Generation Motors is an independent dealership in North Hollywood specializing in used BMW vehicles. Compare our available X7s and choose a vehicle to request a test drive.</p>
+      <p class="lead">Shop for a pre-owned BMW X7 at New Generation Motors, an independent dealership in North Hollywood. Check current Los Angeles-area inventory, compare cash prices and equipment, and request a test drive for the X7 you want to see.</p>
     </div></section>
     <section class="section" id="x7-inventory"><div class="container">
       <h2>Explore Our BMW X7 Inventory</h2>
 <% if vehicles.empty? -%>
       <p class="copy">No BMW X7 vehicles are currently available. <a href="/used-bmw-los-angeles/">Browse BMW inventory</a> or <a href="/#contact">contact NGM</a> about future availability.</p>
 <% else -%>
-      <p class="copy">Available X7s are shown below. Open an individual listing to request a test drive or ask about that vehicle. <%= h(DOCUMENT_FEE_NOTICE) %> <%= h(CASH_PRICE_DISCLOSURE) %></p>
+      <p class="copy">Compare the model year, trim, mileage and cash price, then open a listing for photos and vehicle-specific details. <%= h(DOCUMENT_FEE_NOTICE) %> <%= h(CASH_PRICE_DISCLOSURE) %></p>
       <div class="grid"><% vehicles.each do |vehicle| %><%= category_card(vehicle, category) %><% end %></div>
 <% end -%>
     </div></section>
@@ -52,7 +52,7 @@
 <% end -%>
     <section class="section"><div class="container text-grid">
       <div><h2>What to Look for When Buying a Used BMW X7</h2><p>The X7 xDrive40i pairs a turbocharged inline-six with all-wheel drive and three rows. On a test drive, check how the suspension settles after bumps, listen for brake noise and try the third row. Ask to see service records and confirm the equipment you care about on the specific vehicle.</p></div>
-      <div><h2>BMW X7 Pricing and Ownership</h2><p>Model year, mileage, condition, equipment and maintenance history all matter. Compare the advertised cash price with the condition of wear items such as tires and brakes. For payment options, see our <a href="/financing.html">preliminary financing information</a>.</p></div>
+      <div><h2>BMW X7 Pricing and Ownership</h2><p>Start with the listed cash price, then compare mileage, documented options and maintenance history. Check whether tires or brakes may need attention soon rather than choosing on price alone. See our <a href="/financing.html">preliminary financing information</a> for payment options.</p></div>
     </div></section>
 <% dealer = site.fetch("dealer"); address = dealer.fetch("address") -%>
 <% location = "#{address.fetch("street")}, #{address.fetch("city")}, #{address.fetch("region")} #{address.fetch("postalCode")}" -%>

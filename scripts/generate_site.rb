@@ -322,7 +322,7 @@ class SiteGenerator
         include_stock: false, include_color: true,
         schema_description: "Pre-owned BMW inventory, model comparisons and ownership considerations at New Generation Motors in North Hollywood.",
         supporting_html: <<~HTML,
-          <div id="bmw-x7"><h2>BMW X7 xDrive40i</h2><p>Choose the X7 if you need a third row. The 2020 xDrive40i uses all-wheel drive. <a href="/used-bmw-x7-los-angeles/">Compare available BMW X7s</a> by mileage and equipment.</p>#{bmw_model_links("X7")}</div>
+          <div id="bmw-x7"><h2>BMW X7 xDrive40i</h2><p>Choose the X7 if you need a third row. The 2020 xDrive40i uses all-wheel drive. <a href="/used-bmw-x7-los-angeles/">Check current X7 inventory and cash prices</a>.</p>#{bmw_model_links("X7")}</div>
           <div id="bmw-x3"><h2>BMW X3 sDrive30i</h2><p>The smaller X3 suits a two-row commute. The 2020 sDrive30i is rear-wheel drive, unlike the X7 xDrive40i. Check the service records for oil changes and brake work, and try parking it on your test drive.</p>#{bmw_model_links("X3")}</div>
           <div><h2>Test drive a BMW in North Hollywood</h2><p><a href="/#contact">Request a dealership test drive</a> and confirm availability before visiting #{h(dealer.fetch("address").fetch("street"))}, North Hollywood. You can also <a href="/financing.html">explore financing</a>, <a href="/used-cars-los-angeles/">compare cash prices</a> or <a href="/used-suvs-los-angeles/">check SUV seating and cargo space</a>.</p></div>
         HTML
