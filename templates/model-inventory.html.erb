@@ -1,0 +1,32 @@
+    <section class="section" id="<%= model.downcase %>-inventory"><div class="container">
+      <h2>Explore Our BMW <%= h(model) %> Inventory</h2>
+<% if vehicles.empty? -%>
+      <p class="copy">No BMW <%= h(model) %> vehicles are currently available. <a href="/used-bmw-los-angeles/">Browse BMW inventory</a> or <a href="/#contact">contact NGM</a> about future availability.</p>
+<% else -%>
+      <p class="copy">Compare the model year, trim, mileage and cash price, then open a listing for photos and vehicle-specific details. <%= h(DOCUMENT_FEE_NOTICE) %> <%= h(CASH_PRICE_DISCLOSURE) %></p>
+      <div class="grid"><% vehicles.each do |vehicle| %><%= category_card(vehicle, category) %><% end %></div>
+<% end -%>
+    </div></section>
+<% unless vehicles.empty? -%>
+    <section class="section alt"><div class="container">
+      <h2><%= vehicles.length > 1 ? "Compare Our Pre-Owned BMW #{model} Models" : "Details on the Available BMW #{model}" %></h2>
+      <div class="text-grid">
+<% vehicles.each do |v| -%>
+        <article>
+          <h3><a href="/<%= h(v.fetch("slug")) %>"><%= h(full_name(v)) %> · <%= h(v.fetch("exteriorColor")) %></a></h3>
+          <p><%= money(v.fetch("price")) %> cash · <%= number(v.fetch("mileage")) %> miles</p>
+<% unless v["interiorColor"].to_s.strip.empty? -%>
+          <p>Interior: <%= h(v["interiorColor"]) %></p>
+<% end -%>
+<% details = (Array(v["features"]) + Array(v["options"])).uniq -%>
+<% unless details.empty? -%>
+          <ul><% details.each do |detail| %><li><%= h(detail) %></li><% end %></ul>
+<% end -%>
+<% unless v["serviceHistory"].to_s.strip.empty? -%>
+          <p><%= h(v["serviceHistory"]) %></p>
+<% end -%>
+        </article>
+<% end -%>
+      </div>
+    </div></section>
+<% end -%>

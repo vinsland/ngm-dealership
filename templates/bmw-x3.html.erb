@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <title><%= h(category[:title]) %></title>
+  <meta name="description" content="<%= h(category[:description]) %>">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="<%= h(category[:canonical]) %>">
+  <link rel="stylesheet" href="/local.css">
+  <script type="application/ld+json"><%= category_json_ld(category) %></script>
+</head>
+<body>
+  <header><div class="container header-inner"><a class="brand" href="/"><span class="mark">NG</span>New Generation Motors</a><nav class="nav" aria-label="Main navigation"><a href="/used-bmw-los-angeles/">Used BMWs</a><a class="button" href="tel:<%= h(site.fetch("dealer").fetch("phone")) %>">Call Now</a></nav></div></header>
+  <main>
+    <section class="hero"><div class="container">
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/used-bmw-los-angeles/">Used BMWs</a> / BMW X3</nav>
+      <p class="eyebrow">Independent dealership in North Hollywood</p>
+      <h1><%= h(category[:heading]) %></h1>
+      <p class="lead">Shop for a pre-owned BMW X7 at New Generation Motors, an independent dealership in North Hollywood. Check current Los Angeles-area inventory, compare cash prices and equipment, and request a test drive for the X7 you want to see.</p>
+    </div></section>
+<%= model_inventory("X3") -%>
+    <section class="section"><div class="container text-grid">
+      <div><h2>Why Consider a Used BMW X3?</h2><p>The X3 is a compact luxury SUV. On a Los Angeles test drive, try a parking space like the one you use at home, check rear-seat comfort, and see whether your everyday gear fits with the second row upright. For longer trips, try the driving position and check how much luggage fits with passengers aboard.</p></div>
+      <div><h2>What to Look for When Buying a Used BMW X3</h2><p>Compare mileage, ownership and available service records. Check tire wear and brake feel. Pair your phone and try the infotainment and any documented driver-assistance features; equipment varies by vehicle. Confirm the drivetrain on the listing: the 2020 sDrive30i is rear-wheel drive, while the xDrive30i is all-wheel drive.</p></div>
+      <div><h2>BMW X3 Pricing and Ownership</h2><p>Year, mileage, condition, drivetrain, documented equipment and maintenance history can all affect cash price. Compare the actual listings, check whether tires or brakes may need attention, and see our <a href="/financing.html">preliminary financing information</a> for payment options.</p></div>
+      <div><h2>BMW X3 vs. BMW X7</h2><p>Start with the X3 if two rows fit your routine and parking space matters. If you regularly need a third row, <a href="/used-bmw-x7-los-angeles/">compare the full-size BMW X7</a> and check cargo room with all the seats you need upright.</p></div>
+    </div></section>
+<% dealer = site.fetch("dealer"); address = dealer.fetch("address") -%>
+<% location = "#{address.fetch("street")}, #{address.fetch("city")}, #{address.fetch("region")} #{address.fetch("postalCode")}" -%>
+    <section class="section alt"><div class="container">
+      <h2>Visit Our North Hollywood Dealership</h2>
+      <p class="copy">Driving in from Encino or elsewhere in the San Fernando Valley? Confirm the vehicle and appointment before you leave. Our dealership is in North Hollywood.</p>
+      <p><%= h(location) %> · <a href="tel:<%= h(dealer.fetch("phone")) %>"><%= h(dealer.fetch("displayPhone")) %></a></p>
+      <div class="actions"><a class="button" href="/#contact">Contact NGM</a><a class="button secondary" href="https://maps.google.com/?q=<%= h(CGI.escape(location)) %>">Get directions</a></div>
+    </div></section>
+    <section class="section"><div class="container">
+      <h2>Frequently Asked Questions</h2>
+      <div class="faq">
+        <article><h3>Where can I buy a used BMW X3 in Los Angeles?</h3><p>New Generation Motors is in North Hollywood. <a href="#x3-inventory">Check current X3 availability</a> before visiting.</p></article>
+        <article><h3>Is the BMW X3 practical for everyday driving?</h3><p>Its two-row layout is worth trying if you need rear seats and cargo space but do not need a third row. Bring the items you carry most often and see how they fit.</p></article>
+        <article><h3>What is the difference between BMW X3 sDrive and xDrive?</h3><p>On the 2020 X3 30i, sDrive denotes rear-wheel drive and xDrive denotes all-wheel drive. Check the specific listing for its drivetrain.</p></article>
+        <article><h3>What should I check before buying a used BMW X3?</h3><p>Review ownership and maintenance records, inspect tire and brake condition, and try the controls and driver-assistance features documented for that vehicle.</p></article>
+        <article><h3>How can I schedule a BMW X3 test drive?</h3><p><% if vehicles.empty? %><a href="/#contact">Ask NGM</a> about future availability.<% else %>Open an <a href="#x3-inventory">available listing</a> and select Request a Test Drive. Confirm your appointment before visiting.<% end %></p></article>
+      </div>
+    </div></section>
+  </main>
+  <footer><div class="container">New Generation Motors · <%= h(location) %></div></footer>
+</body>
+</html>
