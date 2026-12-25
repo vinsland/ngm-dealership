@@ -172,6 +172,30 @@ Dir.mktmpdir("ngm-lifecycle-source") do |source_dir|
       end
     end
 
+    Dir.mktmpdir("ngm-x3-lifecycle") do |dir|
+      fixture = Marshal.load(Marshal.dump(original))
+      first = fixture.fetch("vehicles").find { |v| v["make"] == "BMW" && v["model"] == "X3" }
+      second = first.merge("vin" => "5UXTY3C07L9A10004", "id" => "fixture-x3", "stockNumber" => "FIXTUREX3", "slug" => "inventory/fixture-x3/")
+      fixture.fetch("vehicles") << second
+      [2, 1, 0].each do |count|
+        [first, second].each_with_index do |v, i|
+          v["availability"] = i < count ? "active" : "sold"
+          v["soldDate"] = i < count ? nil : "2026-12-24"
+        end
+        write_inventory(inventory_path, fixture)
+        generate(source, Pathname.new(dir))
+        x3 = Pathname.new(dir).join("used-bmw-x3-los-angeles/index.html").read
+        graph = JSON.parse(x3[/<script type="application\/ld\+json">(.*?)<\/script>/m, 1]).fetch("@graph")
+        list = graph.find { |entry| entry["@type"] == "ItemList" }
+        expected = [first, second].first(count).sort_by { |v| [-v["price"], v["vin"]] }.map { |v| "https://ngm.fndmycar.com/#{v.fetch("slug")}" }
+        assert(list.fetch("itemListElement").map { |item| item.fetch("url") } == expected, "X3 ItemList includes wrong inventory")
+        assert(x3.scan('class="card"').length == count, "X3 card count mismatch")
+        [first, second].drop(count).each { |v| assert(!x3.include?(v.fetch("slug")), "sold X3 remains on model page") }
+        assert(x3.include?("Compare Our Pre-Owned BMW X3 Models") == (count > 1), "X3 comparison state mismatch")
+        assert(x3.include?("No BMW X3 vehicles are currently available.") == count.zero?, "X3 empty state mismatch")
+      end
+    end
+
     sold["availability"] = "active"
     sold["soldDate"] = nil
     write_inventory(inventory_path, inventory)
