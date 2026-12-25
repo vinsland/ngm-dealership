@@ -15,7 +15,7 @@ header { border-bottom:1px solid var(--line); background:#0b0b0d; }
 .listing-intro { grid-area:intro; }
 .photo { grid-area:photo; }
 .photo { align-self:start; overflow:hidden; border:1px solid var(--line); border-radius:18px; background:var(--panel); }
-.photo img { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; }
+.photo img { width:100%; aspect-ratio:4/3; object-fit:cover; }
 .photo { position:relative; }
 .photo a,.gallery-grid a { display:block; cursor:zoom-in; }
 .photo a,.viewer-stage img { touch-action:pan-y pinch-zoom; }
@@ -61,7 +61,7 @@ h1 { margin:0 0 8px; font-size:clamp(30px,3vw,44px); line-height:1.08; letter-sp
 .gallery { border-top:1px solid var(--line); padding:58px 0; }
 .gallery h2 { font-size:32px; }
 .gallery-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:12px; }
-.gallery-grid img { width:100%; height:auto; aspect-ratio:4/3; object-fit:cover; border:1px solid var(--line); border-radius:10px; background:var(--panel); }
+.gallery-grid img { width:100%; aspect-ratio:4/3; object-fit:cover; border:1px solid var(--line); border-radius:10px; background:var(--panel); }
 footer { border-top:1px solid var(--line); padding:28px 0; color:var(--muted); font-size:13px; }
 @media (max-width:760px) {
   .header-inner { min-height:60px; }

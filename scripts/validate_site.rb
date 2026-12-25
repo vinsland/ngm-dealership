@@ -1,7 +1,6 @@
 #!/usr/bin/env ruby
 # frozen_string_literal: true
 
-require "cgi"
 require "digest"
 require "json"
 require "open3"
@@ -103,13 +102,9 @@ VEHICLES.each do |vehicle|
   rescue JSON::ParserError => exception
     error("#{vehicle["vin"]}: invalid JSON-LD: #{exception.message}")
   end
-  entities = parsed.select { |entry| (Array(entry["@type"]) & %w[Vehicle Car Product]).any? }
-  schema = entities.first
-  error("#{vehicle["vin"]}: expected one automotive entity") unless entities.length == 1
+  schema = parsed.find { |entry| entry["@type"] == "Vehicle" }
+  error("#{vehicle["vin"]}: missing Vehicle JSON-LD") unless schema
   if schema
-    types = Array(schema["@type"])
-    error("#{vehicle["vin"]}: Product type does not match active inventory") unless types.include?("Product") == (vehicle["availability"] == "active")
-    error("#{vehicle["vin"]}: structured brand mismatch") unless schema.dig("brand", "name") == vehicle["make"]
     expected_availability = vehicle["availability"] == "active" ? "https://schema.org/InStock" : "https://schema.org/SoldOut"
     error("#{vehicle["vin"]}: structured price mismatch") unless schema.dig("offers", "price") == vehicle["price"]
     error("#{vehicle["vin"]}: structured mileage mismatch") unless schema.dig("mileageFromOdometer", "value") == vehicle["mileage"]
@@ -127,29 +122,6 @@ actual_sitemap = sitemap.scan(%r{<loc>#{Regexp.escape(BASE_URL)}/(.*?)</loc>}).f
 error("sitemap entries mismatch: expected #{expected_sitemap.inspect}, got #{actual_sitemap.inspect}") unless actual_sitemap == expected_sitemap
 sold.each { |vehicle| error("sitemap includes sold vehicle #{vehicle["vin"]}") if sitemap.include?(vehicle["slug"]) }
 error("noindex hybrid page was added to sitemap") if sitemap.include?("used-hybrid-cars-los-angeles")
-expected_images = active.map do |vehicle|
-  version = vehicle["imageVersion"] ? "?v=#{vehicle["imageVersion"]}" : ""
-  "#{BASE_URL}/#{vehicle.fetch("imageDirectory")}/#{vehicle.fetch("photographs").first}#{version}"
-end
-actual_images = sitemap.scan(%r{<image:loc>(.*?)</image:loc>}).flatten.map { |url| CGI.unescapeHTML(url) }
-error("sitemap image entries do not match active lead photos") unless expected_images == actual_images
-
-image_manifest = JSON.parse(ROOT.join("data/vehicle-images.json").read)
-VEHICLES.each do |vehicle|
-  vehicle.fetch("photographs").each do |photo|
-    source = "#{vehicle.fetch("imageDirectory")}/#{photo}"
-    record = image_manifest[source]
-    unless record && ROOT.join(source).file? && Digest::SHA256.file(ROOT.join(source)).hexdigest == record["source"]
-      error("Missing or stale display images for #{source}")
-      next
-    end
-    expected_widths = [480, 800, 1280].map { |width| [width, record.fetch("width")].min }.uniq
-    error("Invalid display widths for #{source}") unless record.fetch("variants").keys.map(&:to_i).sort == expected_widths
-    record.fetch("variants").each_value do |path|
-      error("Missing display image #{path}") unless ROOT.join(path).file?
-    end
-  end
-end
 
 generated_html = [ROOT.join("index.html"), ROOT.join("used-cars-los-angeles/index.html"), ROOT.join("used-suvs-los-angeles/index.html")] + VEHICLES.map { |vehicle| ROOT.join(vehicle["slug"], "index.html") }
 generated_html.each do |file|

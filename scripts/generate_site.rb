@@ -90,28 +90,6 @@ class SiteGenerator
 
   def absolute_image_url(vehicle, index); "#{base_url}/#{image_url(vehicle, index)}"; end
 
-  def display_photo(vehicle, index)
-    @image_manifest ||= begin
-      path = root.join("data/vehicle-images.json")
-      path.file? ? JSON.parse(path.read) : {}
-    end
-    original = "/#{image_url(vehicle, index)}"
-    entry = @image_manifest[original.delete_prefix("/").split("?", 2).first]
-    photo = { src: original, alt: vehicle_image_alt(vehicle, index) }
-    return photo unless entry
-    variants = entry.fetch("variants").sort_by { |width, _| width.to_i }
-    photo.merge(src: "/#{variants.first.last}",
-                srcset: variants.map { |width, path| "/#{path} #{width}w" }.join(", "),
-                width: entry.fetch("width"), height: entry.fetch("height"))
-  end
-
-  def display_image(vehicle, index, sizes:, css_class: nil, priority: false)
-    photo = display_photo(vehicle, index)
-    attributes = photo.merge(class: css_class, sizes: photo[:srcset] && sizes,
-                             loading: priority ? nil : "lazy", fetchpriority: priority ? "high" : nil)
-    "<img #{attributes.compact.map { |key, value| %(#{key}=\"#{h(value)}\") }.join(" ")}>"
-  end
-
   def vehicle_image_alt(vehicle, index)
     descriptor = vehicle.fetch("photographs").fetch(index).sub(/\A\d+-/, "").sub(/\.jpg\z/i, "").tr("-", " ")
     "#{vehicle.fetch("exteriorColor")} #{full_name(vehicle)} #{descriptor}"
@@ -150,7 +128,7 @@ class SiteGenerator
   def homepage_cards
     active_vehicles.map do |vehicle|
       <<~HTML.chomp
-        <article class="vehicle-card"><a class="vehicle-image-wrap" href="/#{h(vehicle.fetch("slug"))}" data-details="#{h(vehicle.fetch("id"))}">#{display_image(vehicle, 0, sizes: "(max-width: 760px) 95vw, 420px", css_class: "vehicle-image")}<span class="vehicle-badge">#{h(vehicle.fetch("badge"))}</span><span class="photo-count">#{vehicle.fetch("photographs").length} photos</span><span class="vehicle-preview-info"><span class="vehicle-preview-name">#{h(full_name(vehicle))}</span><span class="vehicle-preview-meta">#{number(vehicle.fetch("mileage"))} miles</span><strong class="vehicle-preview-price">#{money(vehicle.fetch("price"))}</strong></span></a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">#{h(full_name(vehicle))}</h3><p class="vehicle-trim">#{h(vehicle.fetch("configuration"))}</p></div><strong class="vehicle-price">#{money(vehicle.fetch("price"))}</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>#{number(vehicle.fetch("mileage"))} mi</strong></div><div class="spec"><span>Stock</span><strong>#{h(vehicle.fetch("stockNumber"))}</strong></div><div class="spec"><span>Body</span><strong>#{h(vehicle.fetch("bodyStyle"))}</strong></div></div><div class="card-actions"><a class="button button-ghost" href="/#{h(vehicle.fetch("slug"))}" data-details="#{h(vehicle.fetch("id"))}">View Details</a><button class="button button-primary" type="button" data-inquire="#{h(vehicle.fetch("id"))}">I'm Interested</button></div></div></article>
+        <article class="vehicle-card"><a class="vehicle-image-wrap" href="/#{h(vehicle.fetch("slug"))}" data-details="#{h(vehicle.fetch("id"))}"><img class="vehicle-image" src="#{h(image_url(vehicle, 0))}" alt="#{h(full_name(vehicle))}"><span class="vehicle-badge">#{h(vehicle.fetch("badge"))}</span><span class="photo-count">#{vehicle.fetch("photographs").length} photos</span><span class="vehicle-preview-info"><span class="vehicle-preview-name">#{h(full_name(vehicle))}</span><span class="vehicle-preview-meta">#{number(vehicle.fetch("mileage"))} miles</span><strong class="vehicle-preview-price">#{money(vehicle.fetch("price"))}</strong></span></a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">#{h(full_name(vehicle))}</h3><p class="vehicle-trim">#{h(vehicle.fetch("configuration"))}</p></div><strong class="vehicle-price">#{money(vehicle.fetch("price"))}</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>#{number(vehicle.fetch("mileage"))} mi</strong></div><div class="spec"><span>Stock</span><strong>#{h(vehicle.fetch("stockNumber"))}</strong></div><div class="spec"><span>Body</span><strong>#{h(vehicle.fetch("bodyStyle"))}</strong></div></div><div class="card-actions"><a class="button button-ghost" href="/#{h(vehicle.fetch("slug"))}" data-details="#{h(vehicle.fetch("id"))}">View Details</a><button class="button button-primary" type="button" data-inquire="#{h(vehicle.fetch("id"))}">I'm Interested</button></div></div></article>
       HTML
     end.join("\n")
   end
@@ -163,7 +141,6 @@ class SiteGenerator
         baseModel: vehicle.fetch("model"), body: vehicle.fetch("bodyStyle"), price: vehicle.fetch("price"), miles: vehicle.fetch("mileage"),
         drivetrain: vehicle.fetch("drivetrain"), color: vehicle.fetch("exteriorColor"), badge: vehicle.fetch("badge"),
         images: vehicle.fetch("photographs").each_index.map { |index| image_url(vehicle, index) },
-        displayPhotos: vehicle.fetch("photographs").each_index.map { |index| display_photo(vehicle, index) },
         description: vehicle.fetch("description"), features: vehicle.fetch("features") + ["Stock #{vehicle.fetch("stockNumber")}"],
         viewEvent: vehicle_view_payload(vehicle)
       }
@@ -189,9 +166,7 @@ class SiteGenerator
       "url" => canonical_url(vehicle), "seller" => { "@id" => "#{base_url}/#dealer" }
     }
     safe_json(
-      "@context" => "https://schema.org", "@type" => vehicle_schema_type(vehicle),
-      "name" => full_name(vehicle), "url" => canonical_url(vehicle),
-      "brand" => { "@type" => "Brand", "name" => vehicle.fetch("make") },
+      "@context" => "https://schema.org", "@type" => "Vehicle", "name" => full_name(vehicle), "url" => canonical_url(vehicle),
       "image" => vehicle.fetch("photographs").each_index.map { |index| absolute_image_url(vehicle, index) },
       "description" => vehicle.fetch("description"), "sku" => vehicle.fetch("stockNumber"),
       "vehicleIdentificationNumber" => vehicle.fetch("vin"),
@@ -201,13 +176,6 @@ class SiteGenerator
       "driveWheelConfiguration" => drive_schema(vehicle.fetch("drivetrain")), "color" => vehicle.fetch("exteriorColor"),
       "itemCondition" => "https://schema.org/#{vehicle.fetch("condition")}", "offers" => offer
     )
-  end
-
-  def vehicle_schema_type(vehicle)
-    return "Vehicle" unless vehicle["availability"] == "active"
-
-    passenger_body = /\b(?:suv|sedan|coupe|hatchback|wagon|convertible|minivan|crossover)\b/i
-    ["Product", vehicle.fetch("bodyStyle").match?(passenger_body) ? "Car" : "Vehicle"]
   end
 
   def breadcrumb_json_ld(vehicle)
@@ -233,7 +201,7 @@ class SiteGenerator
   def category_card(vehicle, category)
     stock = category[:include_stock] ? " · Stock #{h(vehicle.fetch("stockNumber"))}" : ""
     stock += " · #{h(vehicle.fetch("exteriorColor"))}" if category[:include_color] && !vehicle["exteriorColor"].to_s.empty?
-    %(<a class="card" href="/#{h(vehicle.fetch("slug"))}">#{display_image(vehicle, 0, sizes: "(max-width: 760px) 95vw, 380px")}<div class="card-body"><h3>#{h(full_name(vehicle))}</h3><span class="price">#{money(vehicle.fetch("price"))}</span><p class="meta">#{number(vehicle.fetch("mileage"))} miles · #{h(vehicle.fetch("drivetrain"))}#{stock}</p></div></a>)
+    %(<a class="card" href="/#{h(vehicle.fetch("slug"))}"><img src="/#{h(image_url(vehicle, 0))}" alt="#{h(vehicle_image_alt(vehicle, 0))}"><div class="card-body"><h3>#{h(full_name(vehicle))}</h3><span class="price">#{money(vehicle.fetch("price"))}</span><p class="meta">#{number(vehicle.fetch("mileage"))} miles · #{h(vehicle.fetch("drivetrain"))}#{stock}</p></div></a>)
   end
 
   def category_json_ld(category)
@@ -271,8 +239,7 @@ class SiteGenerator
 
   def render_sitemap
     sitemap_paths = site.fetch("staticSitemapUrls") + active_vehicles.map { |vehicle| vehicle.fetch("slug") }
-    sitemap_images = active_vehicles.to_h { |vehicle| [vehicle.fetch("slug"), absolute_image_url(vehicle, 0)] }
-    render("sitemap.xml.erb", "sitemap.xml", sitemap_paths: sitemap_paths, sitemap_images: sitemap_images, base_url: base_url)
+    render("sitemap.xml.erb", "sitemap.xml", sitemap_paths: sitemap_paths, base_url: base_url)
   end
 
   def render(template_name, destination, locals = {})
