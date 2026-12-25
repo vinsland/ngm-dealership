@@ -3,8 +3,9 @@
 <% if vehicles.empty? -%>
       <p class="copy">No BMW <%= h(model) %> vehicles are currently available. <a href="/used-bmw-los-angeles/">Browse BMW inventory</a> or <a href="/#contact">contact NGM</a> about future availability.</p>
 <% else -%>
-      <p class="copy">Compare the model year, trim, mileage and cash price, then open a listing for photos and vehicle-specific details. <%= h(DOCUMENT_FEE_NOTICE) %> <%= h(CASH_PRICE_DISCLOSURE) %></p>
       <div class="grid"><% vehicles.each do |vehicle| %><%= category_card(vehicle, category) %><% end %></div>
+      <p class="copy"><%= h(CASH_PRICE_DISCLOSURE) %></p>
+      <p class="copy">Compare the model year, trim, mileage and cash price, then open a listing for photos and vehicle-specific details.</p>
 <% end -%>
     </div></section>
 <% unless vehicles.empty? -%>
