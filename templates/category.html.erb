@@ -8,12 +8,13 @@
   <link rel="canonical" href="<%= category[:canonical] %>">
   <meta property="og:type" content="website"><meta property="og:title" content="<%= h(category[:title]) %>"><meta property="og:description" content="<%= h(category[:og_description]) %>"><meta property="og:url" content="<%= category[:canonical] %>"><meta property="og:image" content="<%= category[:og_image] %>"><meta name="twitter:card" content="summary_large_image">
   <link rel="stylesheet" href="/local.css">
+  <link rel="stylesheet" href="/assets/inventory-landing.css">
   <script type="application/ld+json"><%= category_json_ld(category) %></script>
 </head>
 <body>
   <header><div class="container header-inner"><a class="brand" href="/"><span class="mark">NG</span>NGM</a><nav class="nav"><a href="/#inventory">Inventory</a><a href="/financing.html">Financing</a><a class="button" href="tel:+18184233683">Call Now</a></nav></div></header>
   <main>
-    <section class="hero listing-head"><div class="container"><nav class="crumbs"><a href="/">Home</a> / <%= h(category[:crumb]) %></nav><p class="eyebrow"><%= h(category[:eyebrow]) %></p><h1><%= h(category[:heading]) %></h1></div></section>
+    <section class="hero listing-head"><div class="container"><nav class="crumbs"><a href="/">Home</a> / <%= h(category[:crumb]) %></nav><p class="eyebrow"><%= h(category[:eyebrow]) %></p><h1><%= h(category[:heading]) %></h1><p class="inventory-intro">Explore available vehicles at our North Hollywood dealership.</p></div></section>
     <section class="section"<%= %( id="#{h(category[:inventory_id])}") if category[:inventory_id] %>><div class="container"><h2><%= h(category[:inventory_heading]) %></h2><% if vehicles.empty? && category[:empty_copy] %><p class="copy"><%= h(category[:empty_copy]) %> <a href="/used-cars-los-angeles/">View all used cars</a> or <a href="/#contact">contact NGM</a>.</p><% else %><div class="grid"><% vehicles.each do |vehicle| %><%= category_card(vehicle, category) %><% end %></div><% end %><p class="copy"><%= h(category[:inventory_copy]) %></p></div></section>
     <div class="container buyer-intro"><p class="lead"><%= h(category[:lead]) %></p><div class="actions"><a class="button" href="<%= h(category.fetch(:primary_href, "/#inventory")) %>"><%= h(category.fetch(:primary_text, "View All Inventory")) %></a><a class="button secondary" href="<%= h(category[:secondary_href]) %>"><%= h(category[:secondary_text]) %></a></div></div>
 <% unless category[:supporting_html].empty? -%>

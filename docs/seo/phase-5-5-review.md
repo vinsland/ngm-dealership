@@ -1,36 +1,17 @@
-# Phase 5.5 visual review
+# Phase 5.5 final owner review
 
-Baseline: `c641df6ec6dcf02f3fc4db3adc54fddbe7bebdf4`, the production rollback of Phase 5.4.1. This PR retains Phase 5.3 and does not restore the image pipeline.
+Scope: Used Cars, Used SUVs, Used BMW, BMW X3 and BMW X7 only. Baseline: c641df6ec6dcf02f3fc4db3adc54fddbe7bebdf4.
 
-## Changes
+The homepage, its template and shared CSS, financing, and individual vehicle pages and gallery assets are byte-identical to the baseline. The five listing pages alone load assets/inventory-landing.css. They keep one short introductory sentence above inventory, server-rendered buyer guides below it, original JPEGs, distinct listing links, disclosures and financing access. The X3 introduction names X3.
 
-- Homepage template: compact header and carousel, landscape photos, visible listing action, no inline sizing dependency for the inventory card image wrapper. Dealer benefits follow the grid. On short screens the first listing is in the carousel, not the separate grid.
-- Shared category styles and ERB templates: smaller headings and spacing, inventory immediately below the introduction heading, longer copy below inventory. The card link has a visible View details label and the included-fee notice. Existing model-page disclosure text remains near the grid.
-- X3 introduction: corrected both erroneous X7 references.
-- VDP CSS: smaller heading and breadcrumb footprint, tighter spacing around the existing JPEG and test-drive button. Financing changes are limited to typography and spacing.
+## Acceptance
 
-## Acceptance matrix
+Chromium and Playwright WebKit: eight requested viewport sizes, clean and UTM URLs, 160 page/viewport/URL checks in total. No horizontal overflow, card text clipping, or distorted image boxes. At 390x844, the first card begins at 250 CSS px on all five pages, with a 356x267 photo and the action ending at approximately 660 px. WebKit also passed at a 390x735 simulated visible viewport. This is engine testing, not a real iPhone Safari browser-chrome test.
 
-Local Chromium on the rollback and proposed builds, clean and UTM URLs, at 360×640, 390×844, 430×932, 768×1024, 1024×768, 1280×720, 1440×900 and 1920×1080. Twelve pages per build (ten canonicals plus hybrid and at-home preview). Initial viewport captures were made at scroll offset zero; separate full-page captures followed. External requests and submissions were blocked.
+Individual first-viewport screenshots at 390 and 1440 px and the full measurement CSV are supplied separately. External network requests and form submissions were blocked during visual tests.
 
-All **144 inventory viewport/URL combinations** in the candidate show the whole first photo, price, and primary action. Measured horizontal overflow, inventory image aspect-ratio violations, and card/CTA clipping were all zero. The controlled Chromium matrix does not establish cross-browser equivalence.
+## Safeguards
 
-First listing top, in CSS px from document top:
+Ruby build, lifecycle and tag validation passed. All ten sitemap URLs, inventory, original image assets, feed and tracking code were preserved. Feed SHA-256: 9e3a774dafa0650c9549e318e16b8e63e2359c78ef7f62168e0cf58315f490b2. No Phase 5.4.1 image pipeline.
 
-| Page | 360×640 before → after | 1440×900 before → after |
-|---|---:|---:|
-| Homepage carousel | 205 → 198 | 254 → 121 |
-| Used Cars | 922 → 225 | 809 → 259 |
-| Used SUVs | 948 → 225 | 834 → 259 |
-| Used BMW | 998 → 243 | 865 → 259 |
-| BMW X3 and X7 | 1124 → 243 | 868 → 259 |
-
-On 360×640 the homepage hero as a whole grows from 552 to 846 px because supporting copy and links remain visible after the carousel rather than being hidden. The separate grid begins at 1226 px (previously 1174 px); Browse Inventory links directly to it. On 1440×900 the hero shrinks from 681 to 569 px and the grid moves from 1129 to 808 px.
-
-## Regression and rollback
-
-Ruby build, site/tag validation, inventory lifecycle and feed tests passed. All three homepage modals were exercised at 390 and 1440 px: original fullscreen JPEG, both lead-intent actions, correct vehicle selection, and no duplicate `view_item`. No real lead or analytics upload. Sitemap, robots, inventory data, original assets, and the feed are byte-identical to baseline. Feed SHA-256: `9e3a774dafa0650c9549e318e16b8e63e2359c78ef7f62168e0cf58315f490b2`.
-
-For review, use the separately supplied screenshot archive and the four CSVs (before/after, two viewport groups each). They're not published with the website. CSV positions are first-card top on categories, first carousel card on home, and listing block top on VDPs; VDP hero height measures the listing intro. Photo dimensions and visibility are recorded separately.
-
-No deployment is authorized. Before deployment, rollback means closing the draft. After a separately approved release, revert only the Phase 5.5 merge via a rollback PR and verify Pages, ten sitemap URLs, and the original feed checksum.
+Preview: http://127.0.0.1:45555/used-cars-los-angeles/ and the other four listing paths. Do not use real customer values in preview. No merge or deploy without explicit visual approval. Before deployment, rollback means closing the draft; after an approved deployment, revert only the Phase 5.5 merge through a rollback PR.
