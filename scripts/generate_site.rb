@@ -201,7 +201,7 @@ class SiteGenerator
   def category_card(vehicle, category)
     stock = category[:include_stock] ? " · Stock #{h(vehicle.fetch("stockNumber"))}" : ""
     stock += " · #{h(vehicle.fetch("exteriorColor"))}" if category[:include_color] && !vehicle["exteriorColor"].to_s.empty?
-    %(<a class="card" href="/#{h(vehicle.fetch("slug"))}"><img src="/#{h(image_url(vehicle, 0))}" alt="#{h(vehicle_image_alt(vehicle, 0))}"><div class="card-body"><h3>#{h(full_name(vehicle))}</h3><span class="price">#{money(vehicle.fetch("price"))}</span><p class="meta">#{number(vehicle.fetch("mileage"))} miles · #{h(vehicle.fetch("drivetrain"))}#{stock}</p></div></a>)
+    %(<a class="card" href="/#{h(vehicle.fetch("slug"))}"><img src="/#{h(image_url(vehicle, 0))}" alt="#{h(vehicle_image_alt(vehicle, 0))}"><div class="card-body"><h3>#{h(full_name(vehicle))}</h3><span class="price">#{money(vehicle.fetch("price"))}</span><p class="meta">#{number(vehicle.fetch("mileage"))} miles · #{h(vehicle.fetch("drivetrain"))}#{stock}</p><small class="fee-note">#{h(DOCUMENT_FEE_NOTICE)}</small><span class="card-cta">View details <span aria-hidden="true">&rarr;</span></span></div></a>)
   end
 
   def category_json_ld(category)

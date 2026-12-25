@@ -112,6 +112,15 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .footer a:hover { color: var(--text); }
     @media (max-width: 860px) { .nav { display: none; } .application-layout { grid-template-columns: 1fr; } .application-aside { position: static; } .steps { grid-template-columns: repeat(2,1fr); } }
     @media (max-width: 620px) { .container { width: min(100% - 24px,1120px); } .header-inner { min-height: 68px; } .header-inner > .button { display: none; } .hero-inner { padding: 52px 0 44px; } .application-section { padding: 38px 0 64px; } .steps, .fields { grid-template-columns: 1fr; } .field-full { grid-column: auto; } .section-heading { align-items: stretch; flex-direction: column-reverse; } .footer-inner { flex-direction: column; } }
+    .hero-inner { padding: 32px 0; }
+    h1 { font-size: clamp(36px,3vw,44px); line-height: 1.1; margin-bottom: 12px; }
+    .hero-copy { font-size: 16px; }
+    .application-section { padding: 32px 0 52px; }
+    @media (max-width: 680px) {
+      .hero-inner { padding: 20px 0; }
+      h1 { font-size: 28px; }
+      .section-heading h2 { font-size: 22px; }
+    }
   </style>
 </head>
 <body>

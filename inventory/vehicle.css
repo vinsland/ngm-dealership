@@ -76,3 +76,21 @@ footer { border-top:1px solid var(--line); padding:28px 0; color:var(--muted); f
   .details ul{grid-template-columns:1fr}
   .gallery-grid{grid-template-columns:repeat(2,1fr)}
 }
+.header-inner { min-height:64px }
+.crumbs { padding:12px 0 }
+.vehicle { padding-bottom:26px }
+.details, .gallery { padding:28px 0 }
+.details h2, .gallery h2 { font-size:clamp(24px,2vw,28px); margin:0 0 14px }
+h1 { font-size:clamp(36px,3vw,44px) }
+@media (max-width:760px) {
+  .header-inner { min-height:56px }
+  .crumbs { padding:6px 0 }
+  .vehicle { gap:8px }
+  .dealer-location { margin-bottom:4px; font-size:13px }
+  h1 { font-size:clamp(26px,6.8vw,30px); margin-bottom:4px }
+  .price { font-size:30px }
+  .listing-facts { margin-bottom:8px }
+  .details h2, .gallery h2 { font-size:22px }
+  .actions { gap:8px }
+  .actions .button { min-height:44px }
+}

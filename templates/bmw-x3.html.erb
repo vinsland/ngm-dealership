@@ -11,27 +11,26 @@
 </head>
 <body>
   <header><div class="container header-inner"><a class="brand" href="/"><span class="mark">NG</span>New Generation Motors</a><nav class="nav" aria-label="Main navigation"><a href="/used-bmw-los-angeles/">Used BMWs</a><a class="button" href="tel:<%= h(site.fetch("dealer").fetch("phone")) %>">Call Now</a></nav></div></header>
+<% dealer = site.fetch("dealer"); address = dealer.fetch("address") -%>
+<% location = "#{address.fetch("street")}, #{address.fetch("city")}, #{address.fetch("region")} #{address.fetch("postalCode")}" -%>
   <main>
-    <section class="hero"><div class="container">
+    <section class="hero listing-head"><div class="container">
       <nav class="crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <a href="/used-bmw-los-angeles/">Used BMWs</a> / BMW X3</nav>
       <p class="eyebrow">Independent dealership in North Hollywood</p>
       <h1><%= h(category[:heading]) %></h1>
-      <p class="lead">Shop for a pre-owned BMW X7 at New Generation Motors, an independent dealership in North Hollywood. Check current Los Angeles-area inventory, compare cash prices and equipment, and request a test drive for the X7 you want to see.</p>
     </div></section>
 <%= model_inventory("X3") -%>
+    <div class="container buyer-intro"><p class="lead">Shop for a pre-owned BMW X3 at New Generation Motors, an independent dealership in North Hollywood. Check current Los Angeles-area inventory, compare cash prices and equipment, and request a test drive for the X3 you want to see.</p><div class="actions"><a class="button" href="/#contact">Contact NGM</a><a class="button secondary" href="https://maps.google.com/?q=<%= h(CGI.escape(location)) %>">Get directions</a></div></div>
     <section class="section"><div class="container text-grid">
       <div><h2>Why Consider a Used BMW X3?</h2><p>The X3 is a compact luxury SUV. On a Los Angeles test drive, try a parking space like the one you use at home, check rear-seat comfort, and see whether your everyday gear fits with the second row upright. For longer trips, try the driving position and check how much luggage fits with passengers aboard.</p></div>
       <div><h2>What to Look for When Buying a Used BMW X3</h2><p>Compare mileage, ownership and available service records. Check tire wear and brake feel. Pair your phone and try the infotainment and any documented driver-assistance features; equipment varies by vehicle. Confirm the drivetrain on the listing: the 2020 sDrive30i is rear-wheel drive, while the xDrive30i is all-wheel drive.</p></div>
       <div><h2>BMW X3 Pricing and Ownership</h2><p>Year, mileage, condition, drivetrain, documented equipment and maintenance history can all affect cash price. Compare the actual listings, check whether tires or brakes may need attention, and see our <a href="/financing.html">preliminary financing information</a> for payment options.</p></div>
       <div><h2>BMW X3 vs. BMW X7</h2><p>Start with the X3 if two rows fit your routine and parking space matters. If you regularly need a third row, <a href="/used-bmw-x7-los-angeles/">compare the full-size BMW X7</a> and check cargo room with all the seats you need upright.</p></div>
     </div></section>
-<% dealer = site.fetch("dealer"); address = dealer.fetch("address") -%>
-<% location = "#{address.fetch("street")}, #{address.fetch("city")}, #{address.fetch("region")} #{address.fetch("postalCode")}" -%>
     <section class="section alt"><div class="container">
       <h2>Visit Our North Hollywood Dealership</h2>
       <p class="copy">Driving in from Encino or elsewhere in the San Fernando Valley? Confirm the vehicle and appointment before you leave. Our dealership is in North Hollywood.</p>
       <p><%= h(location) %> · <a href="tel:<%= h(dealer.fetch("phone")) %>"><%= h(dealer.fetch("displayPhone")) %></a></p>
-      <div class="actions"><a class="button" href="/#contact">Contact NGM</a><a class="button secondary" href="https://maps.google.com/?q=<%= h(CGI.escape(location)) %>">Get directions</a></div>
     </div></section>
     <section class="section"><div class="container">
       <h2>Frequently Asked Questions</h2>
