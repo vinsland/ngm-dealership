@@ -121,6 +121,8 @@ Dir.mktmpdir("ngm-lifecycle-source") do |source_dir|
 
     assert(!homepage.include?(sold.fetch("vin")), "sold VIN remains in homepage inventory")
     assert(!sitemap.include?(sold.fetch("slug")), "sold URL remains in sitemap")
+    assert(!sitemap.scan(%r{<url>.*?</url>}m).any? { |entry| entry.include?(sold.fetch("slug")) }, "sold vehicle has a sitemap image entry")
+    assert(!vdp.include?('"@type":["Product","Car"]'), "sold VDP is marked up as an active Product")
     assert(vdp.include?("Sold"), "sold status is not visible on retained VDP")
     assert(vdp.include?("https://schema.org/SoldOut"), "sold structured availability is missing")
     assert(!vdp.include?('"view_item"'), "sold VDP emits view_item")

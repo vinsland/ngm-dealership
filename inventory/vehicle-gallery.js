@@ -14,9 +14,10 @@
 
   function render() {
     const photo = photos[index];
-    const alt = photo.querySelector('img').alt;
+    const thumbnail = photo.querySelector('img');
+    const alt = thumbnail.alt;
     opener.href = photo.href;
-    mainImage.src = photo.href;
+    if (!viewer.open) updateMain(thumbnail);
     mainImage.alt = alt;
     if (viewer.open) {
       largeImage.src = photo.href;
@@ -24,6 +25,14 @@
     }
     for (const region of [main, viewer]) {
       region.querySelector('output').textContent = `${index + 1} / ${photos.length}`;
+    }
+  }
+
+  function updateMain(thumbnail) {
+    for (const attribute of ['srcset', 'src', 'width', 'height']) {
+      const value = thumbnail.getAttribute(attribute);
+      if (value === null) mainImage.removeAttribute(attribute);
+      else if (mainImage.getAttribute(attribute) !== value) mainImage.setAttribute(attribute, value);
     }
   }
 
@@ -48,6 +57,7 @@
   viewer.querySelector('[data-gallery-close]').addEventListener('click', () => viewer.close());
   viewer.addEventListener('close', () => {
     if (viewer.open) return;
+    render();
     document.documentElement.classList.remove('photo-viewer-open');
     returnFocus.focus({ preventScroll: true });
     window.scrollTo(...scroll);
