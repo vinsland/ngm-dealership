@@ -1,0 +1,662 @@
+{
+  "assets/inventory/bmw-x3-avda1126x3/01-front-three-quarter.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "28edc80896ddf6ebd6069d59d5bc151194cec47e5442a98794637d675bda44d6",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x3-avda1126x3/01-front-three-quarter.jpg-1280-bb064ff90f6d.webp",
+      "480": "assets/vehicle-display/bmw-x3-avda1126x3/01-front-three-quarter.jpg-480-bb064ff90f6d.webp",
+      "800": "assets/vehicle-display/bmw-x3-avda1126x3/01-front-three-quarter.jpg-800-bb064ff90f6d.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x3-avda1126x3/02-front-driver-three-quarter.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "a681a768a59c7e77d9a5815c5aa6bbc646595aba0af460888ace922ec79bc921",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x3-avda1126x3/02-front-driver-three-quarter.jpg-1280-313ad947a806.webp",
+      "480": "assets/vehicle-display/bmw-x3-avda1126x3/02-front-driver-three-quarter.jpg-480-313ad947a806.webp",
+      "800": "assets/vehicle-display/bmw-x3-avda1126x3/02-front-driver-three-quarter.jpg-800-313ad947a806.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x3-avda1126x3/03-front.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "918dd94b47e5ecd1d85c421aadacc114f2bf349426f753ef2e7d4dc591dad2a5",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x3-avda1126x3/03-front.jpg-1280-3a0286acf081.webp",
+      "480": "assets/vehicle-display/bmw-x3-avda1126x3/03-front.jpg-480-3a0286acf081.webp",
+      "800": "assets/vehicle-display/bmw-x3-avda1126x3/03-front.jpg-800-3a0286acf081.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x3-avda1126x3/04-driver-profile.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "af9e09646fdd4cd6364df05168f6bd5fa2c801894c66ed569a4f373f2a4ec7bc",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x3-avda1126x3/04-driver-profile.jpg-1280-90437a0476d2.webp",
+      "480": "assets/vehicle-display/bmw-x3-avda1126x3/04-driver-profile.jpg-480-90437a0476d2.webp",
+      "800": "assets/vehicle-display/bmw-x3-avda1126x3/04-driver-profile.jpg-800-90437a0476d2.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x3-avda1126x3/05-rear-driver-three-quarter.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "4cd6fbd8c4188a7604fc757245c1e43a36d7e39da62a48414f5b616eb6941d02",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x3-avda1126x3/05-rear-driver-three-quarter.jpg-1280-ec1a88d1919f.webp",
+      "480": "assets/vehicle-display/bmw-x3-avda1126x3/05-rear-driver-three-quarter.jpg-480-ec1a88d1919f.webp",
+      "800": "assets/vehicle-display/bmw-x3-avda1126x3/05-rear-driver-three-quarter.jpg-800-ec1a88d1919f.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x3-avda1126x3/06-rear-driver-three-quarter-close.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "41a119acb7fcf05723bd8841c2d00f120b33f7cdf000c04a2d3f377df95dd323",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x3-avda1126x3/06-rear-driver-three-quarter-close.jpg-1280-7a697eb49e52.webp",
+      "480": "assets/vehicle-display/bmw-x3-avda1126x3/06-rear-driver-three-quarter-close.jpg-480-7a697eb49e52.webp",
+      "800": "assets/vehicle-display/bmw-x3-avda1126x3/06-rear-driver-three-quarter-close.jpg-800-7a697eb49e52.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x3-avda1126x3/07-rear-driver-profile.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "9bef2d8f51a662b9f13f93e34c4459bc14bae47257330210943e2f8ab928a1db",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x3-avda1126x3/07-rear-driver-profile.jpg-1280-e8f4a15c7680.webp",
+      "480": "assets/vehicle-display/bmw-x3-avda1126x3/07-rear-driver-profile.jpg-480-e8f4a15c7680.webp",
+      "800": "assets/vehicle-display/bmw-x3-avda1126x3/07-rear-driver-profile.jpg-800-e8f4a15c7680.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x3-avda1126x3/08-rear-passenger-three-quarter.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "ae6906f52a2dbe69ca6e516fc08924c93d7851ac74c524d57da75236b56f00bd",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x3-avda1126x3/08-rear-passenger-three-quarter.jpg-1280-7d83a431af94.webp",
+      "480": "assets/vehicle-display/bmw-x3-avda1126x3/08-rear-passenger-three-quarter.jpg-480-7d83a431af94.webp",
+      "800": "assets/vehicle-display/bmw-x3-avda1126x3/08-rear-passenger-three-quarter.jpg-800-7d83a431af94.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x3-avda1126x3/09-rear-passenger-profile.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "4085186bb7101de7b7864a2dd297cddfac86f13dc3f801863a6ee98d5bb75b8e",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x3-avda1126x3/09-rear-passenger-profile.jpg-1280-33f75286eb2f.webp",
+      "480": "assets/vehicle-display/bmw-x3-avda1126x3/09-rear-passenger-profile.jpg-480-33f75286eb2f.webp",
+      "800": "assets/vehicle-display/bmw-x3-avda1126x3/09-rear-passenger-profile.jpg-800-33f75286eb2f.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x3-avda1126x3/10-passenger-profile.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "7c6592994de0824fc410d4ec060765ec3a432f70010e4edb62485624f388020d",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x3-avda1126x3/10-passenger-profile.jpg-1280-35c94d470853.webp",
+      "480": "assets/vehicle-display/bmw-x3-avda1126x3/10-passenger-profile.jpg-480-35c94d470853.webp",
+      "800": "assets/vehicle-display/bmw-x3-avda1126x3/10-passenger-profile.jpg-800-35c94d470853.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x3-avda1126x3/11-front-passenger-three-quarter.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "7572e03388599d6b7b56c27dbb7359719fc66eaa8fe2b034d0cbf32962cfa3f0",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x3-avda1126x3/11-front-passenger-three-quarter.jpg-1280-c67d2e730baa.webp",
+      "480": "assets/vehicle-display/bmw-x3-avda1126x3/11-front-passenger-three-quarter.jpg-480-c67d2e730baa.webp",
+      "800": "assets/vehicle-display/bmw-x3-avda1126x3/11-front-passenger-three-quarter.jpg-800-c67d2e730baa.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x3-avda1126x3/12-driver-cockpit.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "d4b6a1fc384f22f2aa124231522622f0c8a259fac200401ef89ff7814aa18e0d",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x3-avda1126x3/12-driver-cockpit.jpg-1280-a572fda1fdc9.webp",
+      "480": "assets/vehicle-display/bmw-x3-avda1126x3/12-driver-cockpit.jpg-480-a572fda1fdc9.webp",
+      "800": "assets/vehicle-display/bmw-x3-avda1126x3/12-driver-cockpit.jpg-800-a572fda1fdc9.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x3-avda1126x3/13-rear-seats.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "b409ae678eac9fe20dab53773fba42893ac99cdd8c0315d7318c0f01bd9c2964",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x3-avda1126x3/13-rear-seats.jpg-1280-ced0441bdf8c.webp",
+      "480": "assets/vehicle-display/bmw-x3-avda1126x3/13-rear-seats.jpg-480-ced0441bdf8c.webp",
+      "800": "assets/vehicle-display/bmw-x3-avda1126x3/13-rear-seats.jpg-800-ced0441bdf8c.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x3-avda1126x3/14-rear-cabin.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "3fdb302e357c578c31aa7bb881b778482ce9d7ad8eb8c8fb96460a2fac4b3c27",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x3-avda1126x3/14-rear-cabin.jpg-1280-cbd7d8c8b83e.webp",
+      "480": "assets/vehicle-display/bmw-x3-avda1126x3/14-rear-cabin.jpg-480-cbd7d8c8b83e.webp",
+      "800": "assets/vehicle-display/bmw-x3-avda1126x3/14-rear-cabin.jpg-800-cbd7d8c8b83e.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x3-avda1126x3/15-front-seats.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "bf177d00240ce6afa71ac6b655784623076c4091f7357f5c6c3ea080e5e9e760",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x3-avda1126x3/15-front-seats.jpg-1280-d7863095ba41.webp",
+      "480": "assets/vehicle-display/bmw-x3-avda1126x3/15-front-seats.jpg-480-d7863095ba41.webp",
+      "800": "assets/vehicle-display/bmw-x3-avda1126x3/15-front-seats.jpg-800-d7863095ba41.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x3-avda1126x3/16-rear-three-quarter-detail.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "92868c796a558697d649ecb13cea13c344ddd572bf8fbaee20ba86d7432a2c11",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x3-avda1126x3/16-rear-three-quarter-detail.jpg-1280-afa8efe04a48.webp",
+      "480": "assets/vehicle-display/bmw-x3-avda1126x3/16-rear-three-quarter-detail.jpg-480-afa8efe04a48.webp",
+      "800": "assets/vehicle-display/bmw-x3-avda1126x3/16-rear-three-quarter-detail.jpg-800-afa8efe04a48.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x3-avda1126x3/17-rear.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "bc18acb24b9239b350caad86a71aae7fb0e47e654c4a10d3b39e8822018b16d2",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x3-avda1126x3/17-rear.jpg-1280-24a220feb4e5.webp",
+      "480": "assets/vehicle-display/bmw-x3-avda1126x3/17-rear.jpg-480-24a220feb4e5.webp",
+      "800": "assets/vehicle-display/bmw-x3-avda1126x3/17-rear.jpg-800-24a220feb4e5.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x3-avda1126x3/18-surround-view-camera.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "07355a9661a9a8d1d8703e2d9d06ff1ccf5dc2ae1657373857720c3024cb8ed5",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x3-avda1126x3/18-surround-view-camera.jpg-1280-02c6a3b49694.webp",
+      "480": "assets/vehicle-display/bmw-x3-avda1126x3/18-surround-view-camera.jpg-480-02c6a3b49694.webp",
+      "800": "assets/vehicle-display/bmw-x3-avda1126x3/18-surround-view-camera.jpg-800-02c6a3b49694.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x3-avda1126x3/19-wheel.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "7311647afed298c5c052fdb11001dac7ab1308ac70dccf335f764734138c4c9e",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x3-avda1126x3/19-wheel.jpg-1280-987fd6e17c97.webp",
+      "480": "assets/vehicle-display/bmw-x3-avda1126x3/19-wheel.jpg-480-987fd6e17c97.webp",
+      "800": "assets/vehicle-display/bmw-x3-avda1126x3/19-wheel.jpg-800-987fd6e17c97.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x3-avda1126x3/20-cargo-area.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "704ea3b1a9812e2e7b006ba017941fb33952883b1710bc34a183184ec7ee8ccb",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x3-avda1126x3/20-cargo-area.jpg-1280-f47851b8c200.webp",
+      "480": "assets/vehicle-display/bmw-x3-avda1126x3/20-cargo-area.jpg-480-f47851b8c200.webp",
+      "800": "assets/vehicle-display/bmw-x3-avda1126x3/20-cargo-area.jpg-800-f47851b8c200.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-avx7m/01-front-three-quarter.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "a39ee058a039af6601b4d7d301c2a894d2aec6c5c8c588051827fae7ba6aae3a",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-avx7m/01-front-three-quarter.jpg-1280-8ab6bbf21c3e.webp",
+      "480": "assets/vehicle-display/bmw-x7-avx7m/01-front-three-quarter.jpg-480-8ab6bbf21c3e.webp",
+      "800": "assets/vehicle-display/bmw-x7-avx7m/01-front-three-quarter.jpg-800-8ab6bbf21c3e.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-avx7m/02-driver-profile.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "914c86dbb281528675a1705f359d073f79a58dfa1a43975c54aa0e1d0f1a23bd",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-avx7m/02-driver-profile.jpg-1280-6fff7a111476.webp",
+      "480": "assets/vehicle-display/bmw-x7-avx7m/02-driver-profile.jpg-480-6fff7a111476.webp",
+      "800": "assets/vehicle-display/bmw-x7-avx7m/02-driver-profile.jpg-800-6fff7a111476.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-avx7m/03-headlight-detail.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "973a43e7de830000d8f749c98f9c8718f042d0792435a94ea96aaaf0066f6bf3",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-avx7m/03-headlight-detail.jpg-1280-e1a745e63a5b.webp",
+      "480": "assets/vehicle-display/bmw-x7-avx7m/03-headlight-detail.jpg-480-e1a745e63a5b.webp",
+      "800": "assets/vehicle-display/bmw-x7-avx7m/03-headlight-detail.jpg-800-e1a745e63a5b.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-avx7m/04-front-three-quarter-alt.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "cba4934357ba8825e7890004b28b272d92928411105415cbe694d741be1daf58",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-avx7m/04-front-three-quarter-alt.jpg-1280-c84338994ca4.webp",
+      "480": "assets/vehicle-display/bmw-x7-avx7m/04-front-three-quarter-alt.jpg-480-c84338994ca4.webp",
+      "800": "assets/vehicle-display/bmw-x7-avx7m/04-front-three-quarter-alt.jpg-800-c84338994ca4.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-avx7m/05-driver-side-profile.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "d6bda2376a1f6775d9d64b575f89d1b2d4f13fe9de0d9f7bf9ca8a7b00d58a60",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-avx7m/05-driver-side-profile.jpg-1280-f113edb10810.webp",
+      "480": "assets/vehicle-display/bmw-x7-avx7m/05-driver-side-profile.jpg-480-f113edb10810.webp",
+      "800": "assets/vehicle-display/bmw-x7-avx7m/05-driver-side-profile.jpg-800-f113edb10810.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-avx7m/06-rear-driver-three-quarter.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "fcf18995404459ea60d944c794753531ee8dae8d1ba95fefd44089a9c14619f3",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-avx7m/06-rear-driver-three-quarter.jpg-1280-4bf01381200f.webp",
+      "480": "assets/vehicle-display/bmw-x7-avx7m/06-rear-driver-three-quarter.jpg-480-4bf01381200f.webp",
+      "800": "assets/vehicle-display/bmw-x7-avx7m/06-rear-driver-three-quarter.jpg-800-4bf01381200f.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-avx7m/07-rear-passenger-three-quarter.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "96e340cb69f59e27780798a2642b27dba7b490cb2a033d4c236758e87f7d018d",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-avx7m/07-rear-passenger-three-quarter.jpg-1280-35c6b6e52720.webp",
+      "480": "assets/vehicle-display/bmw-x7-avx7m/07-rear-passenger-three-quarter.jpg-480-35c6b6e52720.webp",
+      "800": "assets/vehicle-display/bmw-x7-avx7m/07-rear-passenger-three-quarter.jpg-800-35c6b6e52720.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-avx7m/08-rear.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "cfb6bdff7e99dcc9086f7412742a2cc826ee6bec51f3fbe57c49f02d4bdc6307",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-avx7m/08-rear.jpg-1280-280a0e763272.webp",
+      "480": "assets/vehicle-display/bmw-x7-avx7m/08-rear.jpg-480-280a0e763272.webp",
+      "800": "assets/vehicle-display/bmw-x7-avx7m/08-rear.jpg-800-280a0e763272.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-avx7m/09-passenger-side-profile.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "54f550108de717b0d8f3575a9ac3b33db75763e212d86ba37162f89e3c22dcfc",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-avx7m/09-passenger-side-profile.jpg-1280-492286c42b53.webp",
+      "480": "assets/vehicle-display/bmw-x7-avx7m/09-passenger-side-profile.jpg-480-492286c42b53.webp",
+      "800": "assets/vehicle-display/bmw-x7-avx7m/09-passenger-side-profile.jpg-800-492286c42b53.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-avx7m/10-front.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "41938866e611b27b249adbe0ca7ef48cfbf6c2bcfaeb6724a9d62492aedae1b1",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-avx7m/10-front.jpg-1280-3dffe9d8327e.webp",
+      "480": "assets/vehicle-display/bmw-x7-avx7m/10-front.jpg-480-3dffe9d8327e.webp",
+      "800": "assets/vehicle-display/bmw-x7-avx7m/10-front.jpg-800-3dffe9d8327e.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-avx7m/11-driver-interior.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "0717827b17af7407e732c7c7646305412da7fb48894eac810ec5fce718db327c",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-avx7m/11-driver-interior.jpg-1280-4996358b8753.webp",
+      "480": "assets/vehicle-display/bmw-x7-avx7m/11-driver-interior.jpg-480-4996358b8753.webp",
+      "800": "assets/vehicle-display/bmw-x7-avx7m/11-driver-interior.jpg-800-4996358b8753.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-avx7m/12-cockpit.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "f3cdb68badfc8bd819890e6eaa1f35e5bede1180c8c4a1dbb38ad839a751e45f",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-avx7m/12-cockpit.jpg-1280-0cac2d148479.webp",
+      "480": "assets/vehicle-display/bmw-x7-avx7m/12-cockpit.jpg-480-0cac2d148479.webp",
+      "800": "assets/vehicle-display/bmw-x7-avx7m/12-cockpit.jpg-800-0cac2d148479.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-avx7m/13-instrument-cluster.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "2919e05a48400d9ffabe2db5d844d9d0ca09bbe6f7d1931bc24025eefe521914",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-avx7m/13-instrument-cluster.jpg-1280-1bdf7f8ad7d5.webp",
+      "480": "assets/vehicle-display/bmw-x7-avx7m/13-instrument-cluster.jpg-480-1bdf7f8ad7d5.webp",
+      "800": "assets/vehicle-display/bmw-x7-avx7m/13-instrument-cluster.jpg-800-1bdf7f8ad7d5.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-avx7m/14-rear-cabin.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "f4e79b1f04a3e112d38d1ceda383c87f913ad6ebd0ea05cf400911b7b177484d",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-avx7m/14-rear-cabin.jpg-1280-521fb24459c9.webp",
+      "480": "assets/vehicle-display/bmw-x7-avx7m/14-rear-cabin.jpg-480-521fb24459c9.webp",
+      "800": "assets/vehicle-display/bmw-x7-avx7m/14-rear-cabin.jpg-800-521fb24459c9.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-avx7m/15-front-seats-panoramic-roof.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "fa66aa5ee6ad5449429984482fd4593ccece443a63f748469857b7842c33c7ba",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-avx7m/15-front-seats-panoramic-roof.jpg-1280-9bc35aa9b6f4.webp",
+      "480": "assets/vehicle-display/bmw-x7-avx7m/15-front-seats-panoramic-roof.jpg-480-9bc35aa9b6f4.webp",
+      "800": "assets/vehicle-display/bmw-x7-avx7m/15-front-seats-panoramic-roof.jpg-800-9bc35aa9b6f4.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-avx7m/16-dashboard-steering.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "00e576a358f1e00314f8aa35150340ceeb48c94518bf3d141af8d7ae0f2d64c4",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-avx7m/16-dashboard-steering.jpg-1280-947933b0f0ca.webp",
+      "480": "assets/vehicle-display/bmw-x7-avx7m/16-dashboard-steering.jpg-480-947933b0f0ca.webp",
+      "800": "assets/vehicle-display/bmw-x7-avx7m/16-dashboard-steering.jpg-800-947933b0f0ca.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-avx7m/17-door-controls.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "b8d4a5c2b9fc76925fd20a18f393e97e7cf3d1ce7bfe420afc362439544e2820",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-avx7m/17-door-controls.jpg-1280-6640b230a6c5.webp",
+      "480": "assets/vehicle-display/bmw-x7-avx7m/17-door-controls.jpg-480-6640b230a6c5.webp",
+      "800": "assets/vehicle-display/bmw-x7-avx7m/17-door-controls.jpg-800-6640b230a6c5.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-avx7m/18-rear-climate-controls.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "687605bd44ab462d921c72319db9f8b9f1e6ec7b20f68e3d1f80c0277419bae7",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-avx7m/18-rear-climate-controls.jpg-1280-feab927a78fa.webp",
+      "480": "assets/vehicle-display/bmw-x7-avx7m/18-rear-climate-controls.jpg-480-feab927a78fa.webp",
+      "800": "assets/vehicle-display/bmw-x7-avx7m/18-rear-climate-controls.jpg-800-feab927a78fa.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-avx7m/19-second-row.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "1790e825ec291cf180df8946b22bb9b2c53acffa538e1f41c8f769762788ebe3",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-avx7m/19-second-row.jpg-1280-d40d3e5b15ae.webp",
+      "480": "assets/vehicle-display/bmw-x7-avx7m/19-second-row.jpg-480-d40d3e5b15ae.webp",
+      "800": "assets/vehicle-display/bmw-x7-avx7m/19-second-row.jpg-800-d40d3e5b15ae.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-avx7m/20-center-console.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "b04f7502962032fa79ce4571182b1befedeb1e5927972bbb9c0700e8e0379451",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-avx7m/20-center-console.jpg-1280-e08bd0974076.webp",
+      "480": "assets/vehicle-display/bmw-x7-avx7m/20-center-console.jpg-480-e08bd0974076.webp",
+      "800": "assets/vehicle-display/bmw-x7-avx7m/20-center-console.jpg-800-e08bd0974076.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-mhrvr1126/01-front-three-quarter.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "dcbb1f7d8c6400e1f436635a8e6aa23e4f5b444abfc5989f969743d2f5f1eb53",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-mhrvr1126/01-front-three-quarter.jpg-1280-d55ae3571cc3.webp",
+      "480": "assets/vehicle-display/bmw-x7-mhrvr1126/01-front-three-quarter.jpg-480-d55ae3571cc3.webp",
+      "800": "assets/vehicle-display/bmw-x7-mhrvr1126/01-front-three-quarter.jpg-800-d55ae3571cc3.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-mhrvr1126/02-driver-side-three-quarter.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "a7dd304be738c8e9fb3bf533ce4501272fb69aa6857f4a709bfeb4a317ffd18a",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-mhrvr1126/02-driver-side-three-quarter.jpg-1280-e343cc348b4a.webp",
+      "480": "assets/vehicle-display/bmw-x7-mhrvr1126/02-driver-side-three-quarter.jpg-480-e343cc348b4a.webp",
+      "800": "assets/vehicle-display/bmw-x7-mhrvr1126/02-driver-side-three-quarter.jpg-800-e343cc348b4a.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-mhrvr1126/03-front-passenger-three-quarter.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "2dce20b5bcd2d26160b0f5cb0f486401a6b3150fb479f6ca264b5410ab650683",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-mhrvr1126/03-front-passenger-three-quarter.jpg-1280-b74e3b82bd6e.webp",
+      "480": "assets/vehicle-display/bmw-x7-mhrvr1126/03-front-passenger-three-quarter.jpg-480-b74e3b82bd6e.webp",
+      "800": "assets/vehicle-display/bmw-x7-mhrvr1126/03-front-passenger-three-quarter.jpg-800-b74e3b82bd6e.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-mhrvr1126/04-driver-profile.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "c27aaedacdd21adf489226ed526d976df40c8963f59ac46273c8e934b8d6f3f2",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-mhrvr1126/04-driver-profile.jpg-1280-86782b8e05e3.webp",
+      "480": "assets/vehicle-display/bmw-x7-mhrvr1126/04-driver-profile.jpg-480-86782b8e05e3.webp",
+      "800": "assets/vehicle-display/bmw-x7-mhrvr1126/04-driver-profile.jpg-800-86782b8e05e3.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-mhrvr1126/05-rear-driver-profile.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "10dcb05789cab04ffcc742e4e2cbbd1c0e4fad95661e89e9dd35bec43770d0d7",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-mhrvr1126/05-rear-driver-profile.jpg-1280-f296e6eaeada.webp",
+      "480": "assets/vehicle-display/bmw-x7-mhrvr1126/05-rear-driver-profile.jpg-480-f296e6eaeada.webp",
+      "800": "assets/vehicle-display/bmw-x7-mhrvr1126/05-rear-driver-profile.jpg-800-f296e6eaeada.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-mhrvr1126/06-rear-passenger-profile.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "50d3b853872518f56f9fa093951778b2b404ade9a25e20ae67c4cb71321efd49",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-mhrvr1126/06-rear-passenger-profile.jpg-1280-a7388a327678.webp",
+      "480": "assets/vehicle-display/bmw-x7-mhrvr1126/06-rear-passenger-profile.jpg-480-a7388a327678.webp",
+      "800": "assets/vehicle-display/bmw-x7-mhrvr1126/06-rear-passenger-profile.jpg-800-a7388a327678.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-mhrvr1126/07-front.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "e77c8d4a3d0e28773efa87622938236045be9e29a4a2707540e3a161dba8f195",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-mhrvr1126/07-front.jpg-1280-dad82a91976e.webp",
+      "480": "assets/vehicle-display/bmw-x7-mhrvr1126/07-front.jpg-480-dad82a91976e.webp",
+      "800": "assets/vehicle-display/bmw-x7-mhrvr1126/07-front.jpg-800-dad82a91976e.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-mhrvr1126/08-passenger-profile.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "558c67946abe0c5bc8b5d8bbf950d1b2177d7d966c99a28a2683d6b18599ce82",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-mhrvr1126/08-passenger-profile.jpg-1280-b7b4f5116b8b.webp",
+      "480": "assets/vehicle-display/bmw-x7-mhrvr1126/08-passenger-profile.jpg-480-b7b4f5116b8b.webp",
+      "800": "assets/vehicle-display/bmw-x7-mhrvr1126/08-passenger-profile.jpg-800-b7b4f5116b8b.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-mhrvr1126/09-rear-passenger-three-quarter.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "31f00c43458daa105da0f3f6f794c9e5116592e5a53c9535a3a467ee2cfbe137",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-mhrvr1126/09-rear-passenger-three-quarter.jpg-1280-b7158dabc9de.webp",
+      "480": "assets/vehicle-display/bmw-x7-mhrvr1126/09-rear-passenger-three-quarter.jpg-480-b7158dabc9de.webp",
+      "800": "assets/vehicle-display/bmw-x7-mhrvr1126/09-rear-passenger-three-quarter.jpg-800-b7158dabc9de.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-mhrvr1126/10-rear.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "00a05e151995b29d499d5a749c1666a7fa6174e7d8d1bf3cc683c68a5a9ef50b",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-mhrvr1126/10-rear.jpg-1280-f4ddeedc320e.webp",
+      "480": "assets/vehicle-display/bmw-x7-mhrvr1126/10-rear.jpg-480-f4ddeedc320e.webp",
+      "800": "assets/vehicle-display/bmw-x7-mhrvr1126/10-rear.jpg-800-f4ddeedc320e.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-mhrvr1126/11-driver-profile-close.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "ba04d4cfccec05ecd502d7736cb62ac49d576167e9db341764f3a4a53a885cda",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-mhrvr1126/11-driver-profile-close.jpg-1280-1c4cf9237be2.webp",
+      "480": "assets/vehicle-display/bmw-x7-mhrvr1126/11-driver-profile-close.jpg-480-1c4cf9237be2.webp",
+      "800": "assets/vehicle-display/bmw-x7-mhrvr1126/11-driver-profile-close.jpg-800-1c4cf9237be2.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-mhrvr1126/12-front-close.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "d6499138d1cb80fcb7b2e47bd61e8a54eb85c2172118a9a029501c8123ca3476",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-mhrvr1126/12-front-close.jpg-1280-8a98e0c735a9.webp",
+      "480": "assets/vehicle-display/bmw-x7-mhrvr1126/12-front-close.jpg-480-8a98e0c735a9.webp",
+      "800": "assets/vehicle-display/bmw-x7-mhrvr1126/12-front-close.jpg-800-8a98e0c735a9.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-mhrvr1126/13-driver-interior.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "7c677fd77920a977335b62e6d8137e16756d85dcf6f684a8e3c29958fa918e28",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-mhrvr1126/13-driver-interior.jpg-1280-f970d8ebdfc2.webp",
+      "480": "assets/vehicle-display/bmw-x7-mhrvr1126/13-driver-interior.jpg-480-f970d8ebdfc2.webp",
+      "800": "assets/vehicle-display/bmw-x7-mhrvr1126/13-driver-interior.jpg-800-f970d8ebdfc2.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-mhrvr1126/14-surround-view-camera.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "16f19de79fea7ee4ecabd5f0f0e92d9ed912c13bd8a10c8f6e10b24287ec7344",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-mhrvr1126/14-surround-view-camera.jpg-1280-d98e59382312.webp",
+      "480": "assets/vehicle-display/bmw-x7-mhrvr1126/14-surround-view-camera.jpg-480-d98e59382312.webp",
+      "800": "assets/vehicle-display/bmw-x7-mhrvr1126/14-surround-view-camera.jpg-800-d98e59382312.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-mhrvr1126/15-panoramic-roof.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "6f1338c816264ebdfd9603277863ed34619427ddcf2ddf979eb15a49972d0e00",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-mhrvr1126/15-panoramic-roof.jpg-1280-2409cc2bd6f8.webp",
+      "480": "assets/vehicle-display/bmw-x7-mhrvr1126/15-panoramic-roof.jpg-480-2409cc2bd6f8.webp",
+      "800": "assets/vehicle-display/bmw-x7-mhrvr1126/15-panoramic-roof.jpg-800-2409cc2bd6f8.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-mhrvr1126/16-wheel.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "2bd32e56ffd9a0894bce5b839a852ed03b695e4fb02fd98247d88f3eff367237",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-mhrvr1126/16-wheel.jpg-1280-e3d918357f61.webp",
+      "480": "assets/vehicle-display/bmw-x7-mhrvr1126/16-wheel.jpg-480-e3d918357f61.webp",
+      "800": "assets/vehicle-display/bmw-x7-mhrvr1126/16-wheel.jpg-800-e3d918357f61.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-mhrvr1126/17-second-row.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "76cdab092c1020c830c3d2d054df698c4a20bf3ebd78050e591d37b4008dd926",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-mhrvr1126/17-second-row.jpg-1280-e43670b35345.webp",
+      "480": "assets/vehicle-display/bmw-x7-mhrvr1126/17-second-row.jpg-480-e43670b35345.webp",
+      "800": "assets/vehicle-display/bmw-x7-mhrvr1126/17-second-row.jpg-800-e43670b35345.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-mhrvr1126/18-third-row.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "66ccaf8841eee27a5fca2245903f1f07db49673fed35ab3b8136ea8faf4e4054",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-mhrvr1126/18-third-row.jpg-1280-9f500bbcd70f.webp",
+      "480": "assets/vehicle-display/bmw-x7-mhrvr1126/18-third-row.jpg-480-9f500bbcd70f.webp",
+      "800": "assets/vehicle-display/bmw-x7-mhrvr1126/18-third-row.jpg-800-9f500bbcd70f.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-mhrvr1126/19-cargo-seats-up.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "838c553f55646e369b3b6bb10b9f25f096dd450c8835fe10d1d057af4e2d0a06",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-mhrvr1126/19-cargo-seats-up.jpg-1280-dbce00f5f7d0.webp",
+      "480": "assets/vehicle-display/bmw-x7-mhrvr1126/19-cargo-seats-up.jpg-480-dbce00f5f7d0.webp",
+      "800": "assets/vehicle-display/bmw-x7-mhrvr1126/19-cargo-seats-up.jpg-800-dbce00f5f7d0.webp"
+    },
+    "width": 1800
+  },
+  "assets/inventory/bmw-x7-mhrvr1126/20-cargo-seats-folded.jpg": {
+    "height": 1350,
+    "recipe": "webp-v2:(480, 800, 1280):82:Pillow-11.3.0:libwebp-1.5.0",
+    "source": "ef238c7e30dcce49370c4b7b94227ba12286bbe7038b4f0aac4a108e0426b199",
+    "variants": {
+      "1280": "assets/vehicle-display/bmw-x7-mhrvr1126/20-cargo-seats-folded.jpg-1280-9208854b0a2b.webp",
+      "480": "assets/vehicle-display/bmw-x7-mhrvr1126/20-cargo-seats-folded.jpg-480-9208854b0a2b.webp",
+      "800": "assets/vehicle-display/bmw-x7-mhrvr1126/20-cargo-seats-folded.jpg-800-9208854b0a2b.webp"
+    },
+    "width": 1800
+  }
+}

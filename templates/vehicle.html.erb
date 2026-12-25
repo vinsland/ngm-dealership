@@ -45,7 +45,7 @@
 <% end -%>
       </div>
       <div class="photo" data-gallery-main>
-        <a data-gallery-open href="/<%= image_url(vehicle, 0) %>" aria-label="Enlarge vehicle photo"><img src="/<%= image_url(vehicle, 0) %>" alt="<%= h(vehicle_image_alt(vehicle, 0)) %>"></a>
+        <a data-gallery-open href="/<%= image_url(vehicle, 0) %>" aria-label="Enlarge vehicle photo"><%= display_image(vehicle, 0, sizes: "(max-width: 760px) 95vw, 640px", priority: true) %></a>
         <button class="gallery-arrow previous" type="button" data-gallery-step="-1" aria-label="Previous photo" hidden>&#8592;</button>
         <button class="gallery-arrow next" type="button" data-gallery-step="1" aria-label="Next photo" hidden>&#8594;</button>
         <output class="gallery-count" aria-label="Vehicle photo position" hidden></output>
@@ -79,7 +79,7 @@
 <% if vehicle["availability"] == "active" && vehicle["make"].strip.casecmp?("BMW") && vehicle["model"].strip.casecmp?("X7") -%>
     <p><a href="/used-bmw-x7-los-angeles/">Browse BMW X7 inventory in Los Angeles</a></p>
 <% end -%>
-    <section class="gallery"><h2><%= vehicle["photographs"].length %> vehicle photos</h2><div class="gallery-grid"><% vehicle["photographs"].each_index do |index| %><a href="/<%= image_url(vehicle, index) %>" aria-label="Enlarge photo <%= index + 1 %>: <%= h(vehicle_image_alt(vehicle, index)) %>"><img src="/<%= image_url(vehicle, index) %>" alt="<%= h(vehicle_image_alt(vehicle, index)) %>" loading="lazy"></a><% end %></div></section>
+    <section class="gallery"><h2><%= vehicle["photographs"].length %> vehicle photos</h2><div class="gallery-grid"><% vehicle["photographs"].each_index do |index| %><a href="/<%= image_url(vehicle, index) %>" aria-label="Enlarge photo <%= index + 1 %>: <%= h(vehicle_image_alt(vehicle, index)) %>"><%= display_image(vehicle, index, sizes: index.zero? ? "(max-width: 760px) 95vw, 640px" : "(max-width: 760px) 47vw, 280px") %></a><% end %></div></section>
   </main>
   <dialog class="photo-viewer" aria-label="Vehicle photo gallery">
     <div class="viewer-toolbar">
