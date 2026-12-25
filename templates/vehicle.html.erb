@@ -78,6 +78,8 @@
     <section class="details"><h2>Vehicle highlights</h2><ul><% vehicle["features"].each do |feature| %><li><%= h(feature) %></li><% end %></ul></section>
 <% if vehicle["availability"] == "active" && vehicle["make"].strip.casecmp?("BMW") && vehicle["model"].strip.casecmp?("X7") -%>
     <p><a href="/used-bmw-x7-los-angeles/">Browse BMW X7 inventory in Los Angeles</a></p>
+<% elsif vehicle["availability"] == "active" && vehicle["make"].strip.casecmp?("BMW") && vehicle["model"].strip.casecmp?("X3") -%>
+    <p><a href="/used-bmw-x3-los-angeles/">Browse BMW X3 inventory in Los Angeles</a></p>
 <% end -%>
     <section class="gallery"><h2><%= vehicle["photographs"].length %> vehicle photos</h2><div class="gallery-grid"><% vehicle["photographs"].each_index do |index| %><a href="/<%= image_url(vehicle, index) %>" aria-label="Enlarge photo <%= index + 1 %>: <%= h(vehicle_image_alt(vehicle, index)) %>"><img src="/<%= image_url(vehicle, index) %>" alt="<%= h(vehicle_image_alt(vehicle, index)) %>" loading="lazy"></a><% end %></div></section>
   </main>

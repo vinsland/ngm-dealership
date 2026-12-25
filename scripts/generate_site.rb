@@ -193,6 +193,11 @@ class SiteGenerator
     { "AWD" => "https://schema.org/AllWheelDriveConfiguration", "RWD" => "https://schema.org/RearWheelDriveConfiguration", "FWD" => "https://schema.org/FrontWheelDriveConfiguration" }.fetch(drivetrain, drivetrain)
   end
 
+  def model_inventory(model)
+    template = root.join("templates/model-inventory.html.erb").read(encoding: "UTF-8")
+    ERB.new(template, trim_mode: "-").result(binding)
+  end
+
   def category_card(vehicle, category)
     stock = category[:include_stock] ? " · Stock #{h(vehicle.fetch("stockNumber"))}" : ""
     stock += " · #{h(vehicle.fetch("exteriorColor"))}" if category[:include_color] && !vehicle["exteriorColor"].to_s.empty?
@@ -269,7 +274,7 @@ class SiteGenerator
     suv_filter = ->(vehicle) { vehicle["bodyStyle"] == "SUV" }
     featured_suv = active_vehicles.find(&suv_filter)
     dealer = site.fetch("dealer")
-    x7_filter = ->(vehicle) { bmw_filter.call(vehicle) && vehicle.fetch("model").strip.casecmp?("X7") }
+    model_filter = ->(model) { ->(vehicle) { bmw_filter.call(vehicle) && vehicle.fetch("model").strip.casecmp?(model) } }
     {
       cars: {
         path: "used-cars-los-angeles/", title: "Used Cars for Sale in Los Angeles | New Generation Motors",
@@ -301,7 +306,7 @@ class SiteGenerator
         schema_description: "Compare used SUVs in Los Angeles by passenger needs, cargo space and equipment at NGM.",
         supporting_html: <<~HTML,
           <div><h2>Compact or full-size?</h2><p>The five-seat 2020 BMW X3 sDrive30i has 28.7 cubic feet of cargo room with both rows up. The full-size 2020 BMW X7 xDrive40i has three rows and seats up to seven, or six with second-row captain’s chairs. Check the specific vehicle before counting on a seventh seat.</p></div>
-          <div><h2>Will your gear fit?</h2><p>Bring your stroller or measure your largest suitcase. Try loading it with every passenger seat you need upright, then check the liftgate clearance. For tight parking, measure your garage opening with room for mirrors and doors. <a href="/used-bmw-los-angeles/">Compare BMW models</a> or <a href="/#contact">request an SUV test drive</a>.</p><p><a href="/used-bmw-x7-los-angeles/">Explore the three-row BMW X7</a> or <a href="/used-cars-los-angeles/">browse all used cars</a>.</p></div>
+          <div><h2>Will your gear fit?</h2><p>Bring your stroller or measure your largest suitcase. Try loading it with every passenger seat you need upright, then check the liftgate clearance. For tight parking, measure your garage opening with room for mirrors and doors. <a href="/used-bmw-los-angeles/">Compare BMW models</a> or <a href="/#contact">request an SUV test drive</a>.</p><p><a href="/used-bmw-x7-los-angeles/">Explore the three-row BMW X7</a> or <a href="/used-bmw-x3-los-angeles/">browse the compact BMW X3</a>.</p><p><a href="/used-cars-los-angeles/">Browse all used cars</a>.</p></div>
         HTML
         footer: "NGM · Used SUVs in North Hollywood and Los Angeles · (818) 423-3683", filter: suv_filter
       },
@@ -323,7 +328,7 @@ class SiteGenerator
         schema_description: "Pre-owned BMW inventory, model comparisons and ownership considerations at New Generation Motors in North Hollywood.",
         supporting_html: <<~HTML,
           <div id="bmw-x7"><h2>BMW X7 xDrive40i</h2><p>Choose the X7 if you need a third row. The 2020 xDrive40i uses all-wheel drive. <a href="/used-bmw-x7-los-angeles/">Check current X7 inventory and cash prices</a>.</p>#{bmw_model_links("X7")}</div>
-          <div id="bmw-x3"><h2>BMW X3 sDrive30i</h2><p>The smaller X3 suits a two-row commute. The 2020 sDrive30i is rear-wheel drive, unlike the X7 xDrive40i. Check the service records for oil changes and brake work, and try parking it on your test drive.</p>#{bmw_model_links("X3")}</div>
+          <div id="bmw-x3"><h2>BMW X3 sDrive30i</h2><p>The smaller X3 suits a two-row commute. The 2020 sDrive30i is rear-wheel drive, unlike the X7 xDrive40i. <a href="/used-bmw-x3-los-angeles/">Explore used BMW X3 inventory and buying tips</a>.</p>#{bmw_model_links("X3")}</div>
           <div><h2>Test drive a BMW in North Hollywood</h2><p><a href="/#contact">Request a dealership test drive</a> and confirm availability before visiting #{h(dealer.fetch("address").fetch("street"))}, North Hollywood. You can also <a href="/financing.html">explore financing</a>, <a href="/used-cars-los-angeles/">compare cash prices</a> or <a href="/used-suvs-los-angeles/">check SUV seating and cargo space</a>.</p></div>
         HTML
         footer: "NGM · North Hollywood, Los Angeles · (818) 423-3683", filter: bmw_filter
@@ -336,7 +341,17 @@ class SiteGenerator
         schema_description: "Current BMW X7 inventory and used X7 buying guidance from New Generation Motors.",
         canonical: "#{base_url}/used-bmw-x7-los-angeles/",
         parent: ["Used BMWs", "#{base_url}/used-bmw-los-angeles/"], crumb: "BMW X7",
-        include_color: true, filter: x7_filter
+        include_color: true, filter: model_filter.call("X7")
+      },
+      x3: {
+        path: "used-bmw-x3-los-angeles/", template: "bmw-x3.html.erb",
+        title: "Used BMW X3 for Sale in Los Angeles | NGM",
+        heading: "Used BMW X3 for Sale in Los Angeles",
+        description: "Explore pre-owned BMW X3 SUVs at New Generation Motors in North Hollywood, Los Angeles. View available vehicles and schedule a test drive.",
+        schema_description: "Current BMW X3 inventory and used X3 buying guidance from New Generation Motors.",
+        canonical: "#{base_url}/used-bmw-x3-los-angeles/",
+        parent: ["Used BMWs", "#{base_url}/used-bmw-los-angeles/"], crumb: "BMW X3",
+        include_color: true, filter: model_filter.call("X3")
       }
     }
   end
