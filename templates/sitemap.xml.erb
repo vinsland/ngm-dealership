@@ -1,4 +1,4 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
-<% sitemap_paths.each do |path| %>  <url><loc><%= h(base_url) %>/<%= h(path) %></loc><% if sitemap_images.key?(path) %><image:image><image:loc><%= h(sitemap_images.fetch(path)) %></image:loc></image:image><% end %></url>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<% sitemap_paths.each do |path| %>  <url><loc><%= base_url %>/<%= path %></loc></url>
 <% end %></urlset>
