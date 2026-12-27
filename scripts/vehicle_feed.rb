@@ -41,7 +41,11 @@ module VehicleFeed
         "description" => vehicle["description"],
         "body_style" => vehicle["bodyStyle"].to_s.downcase == "suv" ? "suv" : nil
       }.each { |name, value| item.add_element("g:#{name}").text = value.to_s unless value.to_s.strip.empty? }
-      vehicle["photographs"].first(11).each_index do |index|
+      photos = vehicle.fetch("photographs")
+      jpeg = /\.jpe?g\z/i
+      raise ArgumentError, "Vehicle Ads #{vin}: lead image must be JPEG" unless photos.first.match?(jpeg)
+
+      photos.each_index.select { |index| photos[index].match?(jpeg) }.first(11).each do |index|
         item.add_element(index.zero? ? "g:image_link" : "g:additional_image_link").text = generator.absolute_image_url(vehicle, index)
       end
       fulfillment = item.add_element("g:vehicle_fulfillment")

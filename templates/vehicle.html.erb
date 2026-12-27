@@ -76,6 +76,9 @@
       </div>
     </article>
     <section class="details"><h2>Vehicle highlights</h2><ul><% vehicle["features"].each do |feature| %><li><%= h(feature) %></li><% end %></ul></section>
+<% unless vehicle["serviceHistory"].to_s.strip.empty? -%>
+    <section class="details"><h2>Vehicle history</h2><p><%= h(vehicle["serviceHistory"]) %></p></section>
+<% end -%>
 <% if vehicle["availability"] == "active" && vehicle["make"].strip.casecmp?("BMW") && vehicle["model"].strip.casecmp?("X7") -%>
     <p><a href="/used-bmw-x7-los-angeles/">Browse BMW X7 inventory in Los Angeles</a></p>
 <% elsif vehicle["availability"] == "active" && vehicle["make"].strip.casecmp?("BMW") && vehicle["model"].strip.casecmp?("X3") -%>

@@ -15,6 +15,11 @@ if store_code
   offers = REXML::Document.new(feed).get_elements("rss/channel/item")
   check(offers.size == configured.active_vehicles.size)
   check(offers.all? { |offer| offer.elements["g:vehicle_fulfillment/g:store_code"].text == store_code })
+  offers.zip(configured.active_vehicles).each do |offer, car|
+    jpeg_urls = car.fetch("photographs").each_index.select { |index| car["photographs"][index].match?(/\.jpe?g\z/i) }.first(11).map { |index| configured.absolute_image_url(car, index) }
+    images = [offer.elements["g:image_link"]] + offer.get_elements("g:additional_image_link")
+    check(images.map(&:text) == jpeg_urls)
+  end
 end
 
 Dir.mktmpdir("ngm-feed") do |dir|

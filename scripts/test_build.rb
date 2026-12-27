@@ -153,7 +153,7 @@ Dir.mktmpdir("ngm-lifecycle-source") do |source_dir|
     Dir.mktmpdir("ngm-x7-lifecycle") do |x7_output|
       candidate = Marshal.load(Marshal.dump(original))
       matches = candidate.fetch("vehicles").select { |v| v["make"] == "BMW" && v["model"] == "X7" }
-      [2, 1, 0].each do |count|
+      [matches.size, 1, 0].uniq.each do |count|
         matches.each_with_index do |v, i|
           v["availability"] = i < count ? "active" : "sold"
           v["soldDate"] = i < count ? nil : "2026-12-24"
@@ -174,6 +174,8 @@ Dir.mktmpdir("ngm-lifecycle-source") do |source_dir|
       fixture = Marshal.load(Marshal.dump(original))
       first = fixture.fetch("vehicles").find { |v| v["make"] == "BMW" && v["model"] == "X3" }
       second = first.merge("vin" => "5UXTY3C07L9A10004", "id" => "fixture-x3", "stockNumber" => "FIXTUREX3", "slug" => "inventory/fixture-x3/")
+      matches = fixture.fetch("vehicles").select { |v| v["make"] == "BMW" && v["model"] == "X3" }
+      matches.drop(1).each { |v| v.merge!("availability" => "sold", "soldDate" => "2026-12-24") }
       fixture.fetch("vehicles") << second
       [2, 1, 0].each do |count|
         [first, second].each_with_index do |v, i|
