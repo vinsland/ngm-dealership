@@ -190,6 +190,8 @@ class SiteGenerator
   end
 
   def drive_schema(drivetrain)
+    return nil if drivetrain == "Not specified"
+
     { "AWD" => "https://schema.org/AllWheelDriveConfiguration", "RWD" => "https://schema.org/RearWheelDriveConfiguration", "FWD" => "https://schema.org/FrontWheelDriveConfiguration" }.fetch(drivetrain, drivetrain)
   end
 
