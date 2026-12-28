@@ -1,0 +1,92 @@
+{
+  "audi-q5-tr005": {
+    "candidates": {
+      "480": "/assets/homepage/audi-q5-tr005-3bd553b460b8faf5-q78-480.webp",
+      "800": "/assets/homepage/audi-q5-tr005-3bd553b460b8faf5-q78-800.webp",
+      "1200": "/assets/homepage/audi-q5-tr005-3bd553b460b8faf5-q78-1200.webp"
+    },
+    "height": 1536,
+    "source": "assets/inventory/audi-q5-tr005/01.jpg",
+    "width": 2048
+  },
+  "audi-q5-tr006": {
+    "candidates": {
+      "480": "/assets/homepage/audi-q5-tr006-912d6b1b00ec67bc-q78-480.webp",
+      "800": "/assets/homepage/audi-q5-tr006-912d6b1b00ec67bc-q78-800.webp",
+      "1200": "/assets/homepage/audi-q5-tr006-912d6b1b00ec67bc-q78-1200.webp"
+    },
+    "height": 1536,
+    "source": "assets/inventory/audi-q5-tr006/01.jpg",
+    "width": 2048
+  },
+  "bmw-4-series-tr002": {
+    "candidates": {
+      "480": "/assets/homepage/bmw-4-series-tr002-3bc3654b4321f612-q78-480.webp",
+      "800": "/assets/homepage/bmw-4-series-tr002-3bc3654b4321f612-q78-800.webp",
+      "1200": "/assets/homepage/bmw-4-series-tr002-3bc3654b4321f612-q78-1200.webp"
+    },
+    "height": 1536,
+    "source": "assets/inventory/bmw-4-series-tr002/01.jpg",
+    "width": 2048
+  },
+  "bmw-x3-avda1126x3": {
+    "candidates": {
+      "480": "/assets/homepage/bmw-x3-avda1126x3-28edc80896ddf6eb-q78-480.webp",
+      "800": "/assets/homepage/bmw-x3-avda1126x3-28edc80896ddf6eb-q78-800.webp",
+      "1200": "/assets/homepage/bmw-x3-avda1126x3-28edc80896ddf6eb-q78-1200.webp"
+    },
+    "height": 1350,
+    "source": "assets/inventory/bmw-x3-avda1126x3/01-front-three-quarter.jpg",
+    "width": 1800
+  },
+  "bmw-x3-tr004": {
+    "candidates": {
+      "480": "/assets/homepage/bmw-x3-tr004-35680dd4c3bba3f8-q78-480.webp",
+      "800": "/assets/homepage/bmw-x3-tr004-35680dd4c3bba3f8-q78-800.webp",
+      "1200": "/assets/homepage/bmw-x3-tr004-35680dd4c3bba3f8-q78-1200.webp"
+    },
+    "height": 1536,
+    "source": "assets/inventory/bmw-x3-tr004/01.jpg",
+    "width": 2048
+  },
+  "bmw-x5-tr003": {
+    "candidates": {
+      "480": "/assets/homepage/bmw-x5-tr003-448e1a79706dcbb9-q78-480.webp",
+      "800": "/assets/homepage/bmw-x5-tr003-448e1a79706dcbb9-q78-800.webp",
+      "1200": "/assets/homepage/bmw-x5-tr003-448e1a79706dcbb9-q78-1200.webp"
+    },
+    "height": 1536,
+    "source": "assets/inventory/bmw-x5-tr003/01.jpg",
+    "width": 2048
+  },
+  "bmw-x7-avx7m": {
+    "candidates": {
+      "480": "/assets/homepage/bmw-x7-avx7m-a39ee058a039af66-q78-480.webp",
+      "800": "/assets/homepage/bmw-x7-avx7m-a39ee058a039af66-q78-800.webp",
+      "1200": "/assets/homepage/bmw-x7-avx7m-a39ee058a039af66-q78-1200.webp"
+    },
+    "height": 1350,
+    "source": "assets/inventory/bmw-x7-avx7m/01-front-three-quarter.jpg",
+    "width": 1800
+  },
+  "bmw-x7-mhrvr1126": {
+    "candidates": {
+      "480": "/assets/homepage/bmw-x7-mhrvr1126-dcbb1f7d8c6400e1-q78-480.webp",
+      "800": "/assets/homepage/bmw-x7-mhrvr1126-dcbb1f7d8c6400e1-q78-800.webp",
+      "1200": "/assets/homepage/bmw-x7-mhrvr1126-dcbb1f7d8c6400e1-q78-1200.webp"
+    },
+    "height": 1350,
+    "source": "assets/inventory/bmw-x7-mhrvr1126/01-front-three-quarter.jpg",
+    "width": 1800
+  },
+  "bmw-x7-tr001": {
+    "candidates": {
+      "480": "/assets/homepage/bmw-x7-tr001-68048262e46d504f-q78-480.webp",
+      "800": "/assets/homepage/bmw-x7-tr001-68048262e46d504f-q78-800.webp",
+      "1200": "/assets/homepage/bmw-x7-tr001-68048262e46d504f-q78-1200.webp"
+    },
+    "height": 3024,
+    "source": "assets/inventory/bmw-x7-tr001/01.jpg",
+    "width": 4032
+  }
+}

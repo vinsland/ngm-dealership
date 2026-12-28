@@ -169,9 +169,10 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .hero-inventory-copy strong { grid-column: 2; grid-row: 1 / 3; align-self: end; color: var(--accent); font-size: 29px; white-space: nowrap; text-shadow: 0 2px 16px rgba(0,0,0,.7); }
     .hero-carousel-controls { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
     .hero-carousel-button { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: rgba(255,255,255,.055); color: var(--text); font-size: 18px; }
-    .hero-carousel-dots { display: flex; justify-content: center; gap: 7px; }
-    .hero-carousel-dot { width: 7px; height: 7px; border: 0; border-radius: 50%; background: rgba(255,255,255,.25); padding: 0; }
-    .hero-carousel-dot.active { background: var(--accent); }
+    .hero-carousel-dots { display: flex; flex-wrap: wrap; justify-content: center; }
+    .hero-carousel-dot { display: grid; width: 24px; height: 24px; place-items: center; border: 0; background: transparent; padding: 0; }
+    .hero-carousel-dot::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.45); }
+    .hero-carousel-dot.active::after { background: var(--accent); }
     .hero-card { position: absolute; right: -18px; bottom: 24px; width: min(310px, 78%); border: 1px solid var(--line); border-radius: var(--radius); background: rgba(15,15,17,.88); padding: 22px; backdrop-filter: blur(18px); box-shadow: var(--shadow); }
     .hero-card-label { margin-bottom: 7px; color: var(--accent); font-size: 11px; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
     .hero-card strong { display: block; margin-bottom: 3px; font-size: 22px; }
@@ -188,7 +189,13 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .kicker { margin-bottom: 10px; color: var(--accent); font-size: 12px; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; }
     h2 { margin-bottom: 0; font-size: clamp(36px, 5vw, 58px); line-height: 1; letter-spacing: -.04em; }
     .section-note { max-width: 430px; margin: 0; color: var(--muted); }
-    .filters { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 8px; margin-bottom: 20px; border: 1px solid var(--line); border-radius: 11px; background: var(--panel); padding: 9px; }
+    .inventory-filter-head { align-items: center; margin-bottom: 16px; }
+    .inventory-filter-head h2 { margin-bottom: 4px; }
+    .inventory-count { margin: 0; color: var(--muted); font-size: 14px; }
+    .filter-toggle { display: none; }
+    .filters { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 20px; border: 1px solid var(--line); border-radius: 11px; background: var(--panel); padding: 9px; }
+    .filters[hidden], .empty[hidden] { display: none; }
+    .filters .control { min-width: 0; }
     .filters .button { min-height: 42px; padding: 0 17px; font-size: 13px; }
     .control { width: 100%; min-height: 42px; border: 1px solid var(--line); border-radius: 8px; outline: 0; background: rgba(255,255,255,.055); color: var(--text); padding: 0 12px; font-size: 13px; }
     .control:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(214,255,79,.1); }
@@ -215,7 +222,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .vehicle-specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 0; }
     .spec { border-right: 1px solid var(--line); }
     .spec:last-child { border-right: 0; }
-    .spec span { display: block; color: var(--faint); font-size: 10px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+    .spec span { display: block; color: var(--muted); font-size: 10px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
     .spec strong { display: block; margin-top: 3px; font-size: 13px; }
     .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .card-actions .button { min-height: 43px; padding: 0 14px; font-size: 13px; }
@@ -267,6 +274,7 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--faint); font-size: 13px; }
     .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
     .footer-links { display: flex; gap: 18px; }
+    .footer-links a { color: var(--muted); }
     .footer a:hover { color: var(--text); }
 
     .modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(0,0,0,.78); opacity: 0; visibility: hidden; transition: opacity .18s ease, visibility .18s ease; backdrop-filter: blur(10px); }
@@ -378,6 +386,11 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
       .auction-panel { gap: 26px; border-radius: 14px; padding: 24px 18px; }
       .auction-copy > p:not(.kicker) { font-size: 15px; }
       .section-head { align-items: stretch; flex-direction: column; }
+      .inventory-filter-head { align-items: center; flex-direction: row; gap: 12px; }
+      .inventory-filter-head h2 { font-size: clamp(22px, 6vw, 28px); }
+      .filter-toggle:not([hidden]) { display: inline-flex; flex-shrink: 0; min-height: 44px; padding-inline: 14px; }
+      .filter-toggle[aria-expanded="true"] .filter-chevron { transform: rotate(180deg); }
+      .filters:not(.is-open) { display: none; }
       .inventory-grid, .process-grid, .seo-link-grid { grid-template-columns: 1fr; }
       .filters { grid-template-columns: 1fr 1fr; gap: 7px; padding: 8px; }
       .filters #search, .filters .button { grid-column: 1 / -1; }
@@ -430,11 +443,31 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
         <div class="hero-visual">
           <div class="hero-inventory">
-            <span id="heroInventoryLabel" class="hero-inventory-label"></span>
-            <div id="heroCarousel" class="hero-carousel"><div id="heroCarouselTrack" class="hero-carousel-track"></div></div>
+            <span id="heroInventoryLabel" class="hero-inventory-label">9 vehicles available</span>
+            <div id="heroCarousel" class="hero-carousel"><div id="heroCarouselTrack" class="hero-carousel-track">
+              <a class="hero-inventory-item" href="/inventory/2021-bmw-x5-sdrive40i-m9e40370/" data-details="bmw-x5-tr003"><img class="hero-inventory-image" alt="2021 BMW X5 sDrive40i" fetchpriority="high" width="2048" height="1536" sizes="(max-width: 680px) 454px, (max-width: 980px) calc(100vw - 98px), 470px" srcset="/assets/homepage/bmw-x5-tr003-448e1a79706dcbb9-q78-480.webp 480w, /assets/homepage/bmw-x5-tr003-448e1a79706dcbb9-q78-800.webp 800w, /assets/homepage/bmw-x5-tr003-448e1a79706dcbb9-q78-1200.webp 1200w" src="/assets/homepage/bmw-x5-tr003-448e1a79706dcbb9-q78-480.webp"><span class="hero-inventory-copy"><span class="hero-inventory-name">2021 BMW X5 sDrive40i</span><span class="hero-inventory-meta">58,400 miles</span><strong>$36,450</strong></span></a>
+              <a class="hero-inventory-item" href="/inventory/2020-bmw-x7-xdrive40i/" data-details="bmw-x7-avx7m"><template><img class="hero-inventory-image" alt="2020 BMW X7 xDrive40i" width="1800" height="1350" data-sizes="(max-width: 680px) 454px, (max-width: 980px) calc(100vw - 98px), 470px" data-srcset="/assets/homepage/bmw-x7-avx7m-a39ee058a039af66-q78-480.webp 480w, /assets/homepage/bmw-x7-avx7m-a39ee058a039af66-q78-800.webp 800w, /assets/homepage/bmw-x7-avx7m-a39ee058a039af66-q78-1200.webp 1200w" data-src="/assets/homepage/bmw-x7-avx7m-a39ee058a039af66-q78-480.webp"></template><span class="hero-inventory-copy"><span class="hero-inventory-name">2020 BMW X7 xDrive40i</span><span class="hero-inventory-meta">72,300 miles</span><strong>$30,950</strong></span></a>
+              <a class="hero-inventory-item" href="/inventory/2020-bmw-x7-xdrive40i-mhrvr1126/" data-details="bmw-x7-mhrvr1126"><template><img class="hero-inventory-image" alt="2020 BMW X7 xDrive40i" width="1800" height="1350" data-sizes="(max-width: 680px) 454px, (max-width: 980px) calc(100vw - 98px), 470px" data-srcset="/assets/homepage/bmw-x7-mhrvr1126-dcbb1f7d8c6400e1-q78-480.webp 480w, /assets/homepage/bmw-x7-mhrvr1126-dcbb1f7d8c6400e1-q78-800.webp 800w, /assets/homepage/bmw-x7-mhrvr1126-dcbb1f7d8c6400e1-q78-1200.webp 1200w" data-src="/assets/homepage/bmw-x7-mhrvr1126-dcbb1f7d8c6400e1-q78-480.webp"></template><span class="hero-inventory-copy"><span class="hero-inventory-name">2020 BMW X7 xDrive40i</span><span class="hero-inventory-meta">94,720 miles</span><strong>$28,945</strong></span></a>
+              <a class="hero-inventory-item" href="/inventory/2021-bmw-x7-xdrive40i-m9g86779/" data-details="bmw-x7-tr001"><template><img class="hero-inventory-image" alt="2021 BMW X7 xDrive40i" width="4032" height="3024" data-sizes="(max-width: 680px) 454px, (max-width: 980px) calc(100vw - 98px), 470px" data-srcset="/assets/homepage/bmw-x7-tr001-68048262e46d504f-q78-480.webp 480w, /assets/homepage/bmw-x7-tr001-68048262e46d504f-q78-800.webp 800w, /assets/homepage/bmw-x7-tr001-68048262e46d504f-q78-1200.webp 1200w" data-src="/assets/homepage/bmw-x7-tr001-68048262e46d504f-q78-480.webp"></template><span class="hero-inventory-copy"><span class="hero-inventory-name">2021 BMW X7 xDrive40i</span><span class="hero-inventory-meta">106,000 miles</span><strong>$27,500</strong></span></a>
+              <a class="hero-inventory-item" href="/inventory/2020-bmw-x3-sdrive30i/" data-details="bmw-x3-avda1126x3"><template><img class="hero-inventory-image" alt="2020 BMW X3 sDrive30i" width="1800" height="1350" data-sizes="(max-width: 680px) 454px, (max-width: 980px) calc(100vw - 98px), 470px" data-srcset="/assets/homepage/bmw-x3-avda1126x3-28edc80896ddf6eb-q78-480.webp 480w, /assets/homepage/bmw-x3-avda1126x3-28edc80896ddf6eb-q78-800.webp 800w, /assets/homepage/bmw-x3-avda1126x3-28edc80896ddf6eb-q78-1200.webp 1200w" data-src="/assets/homepage/bmw-x3-avda1126x3-28edc80896ddf6eb-q78-480.webp"></template><span class="hero-inventory-copy"><span class="hero-inventory-name">2020 BMW X3 sDrive30i</span><span class="hero-inventory-meta">32,300 miles</span><strong>$23,550</strong></span></a>
+              <a class="hero-inventory-item" href="/inventory/2020-bmw-x3-sdrive30i-l9c88043/" data-details="bmw-x3-tr004"><template><img class="hero-inventory-image" alt="2020 BMW X3 sDrive30i" width="2048" height="1536" data-sizes="(max-width: 680px) 454px, (max-width: 980px) calc(100vw - 98px), 470px" data-srcset="/assets/homepage/bmw-x3-tr004-35680dd4c3bba3f8-q78-480.webp 480w, /assets/homepage/bmw-x3-tr004-35680dd4c3bba3f8-q78-800.webp 800w, /assets/homepage/bmw-x3-tr004-35680dd4c3bba3f8-q78-1200.webp 1200w" data-src="/assets/homepage/bmw-x3-tr004-35680dd4c3bba3f8-q78-480.webp"></template><span class="hero-inventory-copy"><span class="hero-inventory-name">2020 BMW X3 sDrive30i</span><span class="hero-inventory-meta">60,320 miles</span><strong>$20,700</strong></span></a>
+              <a class="hero-inventory-item" href="/inventory/2018-audi-q5-premium-plus-j2084603/" data-details="audi-q5-tr005"><template><img class="hero-inventory-image" alt="2018 Audi Q5 Premium Plus" width="2048" height="1536" data-sizes="(max-width: 680px) 454px, (max-width: 980px) calc(100vw - 98px), 470px" data-srcset="/assets/homepage/audi-q5-tr005-3bd553b460b8faf5-q78-480.webp 480w, /assets/homepage/audi-q5-tr005-3bd553b460b8faf5-q78-800.webp 800w, /assets/homepage/audi-q5-tr005-3bd553b460b8faf5-q78-1200.webp 1200w" data-src="/assets/homepage/audi-q5-tr005-3bd553b460b8faf5-q78-480.webp"></template><span class="hero-inventory-copy"><span class="hero-inventory-name">2018 Audi Q5 Premium Plus</span><span class="hero-inventory-meta">54,000 miles</span><strong>$19,500</strong></span></a>
+              <a class="hero-inventory-item" href="/inventory/2018-audi-q5-premium-plus-j2013783/" data-details="audi-q5-tr006"><template><img class="hero-inventory-image" alt="2018 Audi Q5 Premium Plus" width="2048" height="1536" data-sizes="(max-width: 680px) 454px, (max-width: 980px) calc(100vw - 98px), 470px" data-srcset="/assets/homepage/audi-q5-tr006-912d6b1b00ec67bc-q78-480.webp 480w, /assets/homepage/audi-q5-tr006-912d6b1b00ec67bc-q78-800.webp 800w, /assets/homepage/audi-q5-tr006-912d6b1b00ec67bc-q78-1200.webp 1200w" data-src="/assets/homepage/audi-q5-tr006-912d6b1b00ec67bc-q78-480.webp"></template><span class="hero-inventory-copy"><span class="hero-inventory-name">2018 Audi Q5 Premium Plus</span><span class="hero-inventory-meta">80,053 miles</span><strong>$16,850</strong></span></a>
+              <a class="hero-inventory-item" href="/inventory/2019-bmw-4-series-430i-gran-coupe-kbm17429/" data-details="bmw-4-series-tr002"><template><img class="hero-inventory-image" alt="2019 BMW 4 Series 430i Gran Coupe" width="2048" height="1536" data-sizes="(max-width: 680px) 454px, (max-width: 980px) calc(100vw - 98px), 470px" data-srcset="/assets/homepage/bmw-4-series-tr002-3bc3654b4321f612-q78-480.webp 480w, /assets/homepage/bmw-4-series-tr002-3bc3654b4321f612-q78-800.webp 800w, /assets/homepage/bmw-4-series-tr002-3bc3654b4321f612-q78-1200.webp 1200w" data-src="/assets/homepage/bmw-4-series-tr002-3bc3654b4321f612-q78-480.webp"></template><span class="hero-inventory-copy"><span class="hero-inventory-name">2019 BMW 4 Series 430i Gran Coupe</span><span class="hero-inventory-meta">73,078 miles</span><strong>$15,750</strong></span></a>
+            </div></div>
             <div class="hero-carousel-controls">
               <button id="heroCarouselPrev" class="hero-carousel-button" type="button" aria-label="Previous vehicle">&larr;</button>
-              <div id="heroCarouselDots" class="hero-carousel-dots" aria-label="Select a vehicle"></div>
+              <div id="heroCarouselDots" class="hero-carousel-dots" aria-label="Select a vehicle">
+                <button class="hero-carousel-dot active" type="button" data-carousel-index="0" aria-label="Show 2021 BMW X5 sDrive40i"></button>
+                <button class="hero-carousel-dot" type="button" data-carousel-index="1" aria-label="Show 2020 BMW X7 xDrive40i"></button>
+                <button class="hero-carousel-dot" type="button" data-carousel-index="2" aria-label="Show 2020 BMW X7 xDrive40i"></button>
+                <button class="hero-carousel-dot" type="button" data-carousel-index="3" aria-label="Show 2021 BMW X7 xDrive40i"></button>
+                <button class="hero-carousel-dot" type="button" data-carousel-index="4" aria-label="Show 2020 BMW X3 sDrive30i"></button>
+                <button class="hero-carousel-dot" type="button" data-carousel-index="5" aria-label="Show 2020 BMW X3 sDrive30i"></button>
+                <button class="hero-carousel-dot" type="button" data-carousel-index="6" aria-label="Show 2018 Audi Q5 Premium Plus"></button>
+                <button class="hero-carousel-dot" type="button" data-carousel-index="7" aria-label="Show 2018 Audi Q5 Premium Plus"></button>
+                <button class="hero-carousel-dot" type="button" data-carousel-index="8" aria-label="Show 2019 BMW 4 Series 430i Gran Coupe"></button>
+              </div>
               <button id="heroCarouselNext" class="hero-carousel-button" type="button" aria-label="Next vehicle">&rarr;</button>
             </div>
           </div>
@@ -453,25 +486,30 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     <section id="inventory" class="section">
       <div class="container">
-        <div class="section-head">
-          <div><p class="kicker">Available now</p><h2>Current Inventory</h2></div>
-          <p class="section-note">Every vehicle is shown with key specs, pricing, and a direct way to reach our team.</p>
+        <div class="section-head inventory-filter-head">
+          <div><h2>Current Inventory</h2><p class="inventory-count" id="inventoryCount" role="status">9 vehicles available</p></div>
+          <button id="filterToggle" class="button button-primary filter-toggle" type="button" aria-expanded="false" aria-controls="inventoryFilters" hidden>Filters <span class="filter-chevron" aria-hidden="true">&#8964;</span></button>
         </div>
-        <div class="filters">
+        <div id="inventoryFilters" class="filters" hidden>
           <input id="search" class="control" type="search" placeholder="Search make, model or year" aria-label="Search inventory">
+          <select id="makeFilter" class="control" aria-label="Filter by make"><option value="">All Makes</option></select>
+          <select id="modelFilter" class="control" aria-label="Filter by model"><option value="">All Models</option></select>
+          <select id="yearFilter" class="control" aria-label="Filter by year"><option value="">All Years</option></select>
           <select id="bodyFilter" class="control" aria-label="Filter by body style"><option value="">All Body Styles</option><option>SUV</option><option>Sedan</option></select>
           <select id="priceFilter" class="control" aria-label="Filter by price"><option value="">Any Price</option><option value="20000">Under $20,000</option><option value="25000">Under $25,000</option><option value="30000">Under $30,000</option></select>
-          <button id="clearFilters" class="button button-ghost" type="button">Clear</button>
+          <select id="mileageFilter" class="control" aria-label="Filter by mileage"><option value="">Any Mileage</option><option value="50000">Up to 50,000 miles</option><option value="75000">Up to 75,000 miles</option><option value="100000">Up to 100,000 miles</option></select>
+          <button id="clearFilters" class="button button-ghost" type="button">Clear Filters</button>
         </div>
-        <div id="inventoryGrid" class="inventory-grid"><article class="vehicle-card"><a class="vehicle-image-wrap" href="/inventory/2021-bmw-x5-sdrive40i-m9e40370/" data-details="bmw-x5-tr003"><img class="vehicle-image" src="assets/inventory/bmw-x5-tr003/01.jpg" alt="2021 BMW X5 sDrive40i"></a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">2021 BMW X5 sDrive40i</h3><p class="vehicle-trim">Sport Utility 4D</p></div><strong class="vehicle-price">$36,450</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>58,400 mi</strong></div><div class="spec"><span>Stock</span><strong>TR003</strong></div><div class="spec"><span>Body</span><strong>SUV</strong></div></div><div class="card-actions"><a class="button button-ghost" href="/inventory/2021-bmw-x5-sdrive40i-m9e40370/" data-details="bmw-x5-tr003">View Details</a><button class="button button-primary" type="button" data-inquire="bmw-x5-tr003">I'm Interested</button></div></div></article>
-<article class="vehicle-card"><a class="vehicle-image-wrap" href="/inventory/2020-bmw-x7-xdrive40i/" data-details="bmw-x7-avx7m"><img class="vehicle-image" src="assets/inventory/bmw-x7-avx7m/01-front-three-quarter.jpg?v=2" alt="2020 BMW X7 xDrive40i"></a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">2020 BMW X7 xDrive40i</h3><p class="vehicle-trim">Sport Utility 4D</p></div><strong class="vehicle-price">$30,950</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>72,300 mi</strong></div><div class="spec"><span>Stock</span><strong>AVX7M</strong></div><div class="spec"><span>Body</span><strong>SUV</strong></div></div><div class="card-actions"><a class="button button-ghost" href="/inventory/2020-bmw-x7-xdrive40i/" data-details="bmw-x7-avx7m">View Details</a><button class="button button-primary" type="button" data-inquire="bmw-x7-avx7m">I'm Interested</button></div></div></article>
-<article class="vehicle-card"><a class="vehicle-image-wrap" href="/inventory/2020-bmw-x7-xdrive40i-mhrvr1126/" data-details="bmw-x7-mhrvr1126"><img class="vehicle-image" src="assets/inventory/bmw-x7-mhrvr1126/01-front-three-quarter.jpg?v=1" alt="2020 BMW X7 xDrive40i"></a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">2020 BMW X7 xDrive40i</h3><p class="vehicle-trim">Sport Utility 4D</p></div><strong class="vehicle-price">$28,945</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>94,720 mi</strong></div><div class="spec"><span>Stock</span><strong>MHRVR1126</strong></div><div class="spec"><span>Body</span><strong>SUV</strong></div></div><div class="card-actions"><a class="button button-ghost" href="/inventory/2020-bmw-x7-xdrive40i-mhrvr1126/" data-details="bmw-x7-mhrvr1126">View Details</a><button class="button button-primary" type="button" data-inquire="bmw-x7-mhrvr1126">I'm Interested</button></div></div></article>
-<article class="vehicle-card"><a class="vehicle-image-wrap" href="/inventory/2021-bmw-x7-xdrive40i-m9g86779/" data-details="bmw-x7-tr001"><img class="vehicle-image" src="assets/inventory/bmw-x7-tr001/01.jpg" alt="2021 BMW X7 xDrive40i"></a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">2021 BMW X7 xDrive40i</h3><p class="vehicle-trim">Sport Utility 4D</p></div><strong class="vehicle-price">$27,500</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>106,000 mi</strong></div><div class="spec"><span>Stock</span><strong>TR001</strong></div><div class="spec"><span>Body</span><strong>SUV</strong></div></div><div class="card-actions"><a class="button button-ghost" href="/inventory/2021-bmw-x7-xdrive40i-m9g86779/" data-details="bmw-x7-tr001">View Details</a><button class="button button-primary" type="button" data-inquire="bmw-x7-tr001">I'm Interested</button></div></div></article>
-<article class="vehicle-card"><a class="vehicle-image-wrap" href="/inventory/2020-bmw-x3-sdrive30i/" data-details="bmw-x3-avda1126x3"><img class="vehicle-image" src="assets/inventory/bmw-x3-avda1126x3/01-front-three-quarter.jpg?v=1" alt="2020 BMW X3 sDrive30i"></a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">2020 BMW X3 sDrive30i</h3><p class="vehicle-trim">Sport Utility 4D</p></div><strong class="vehicle-price">$23,550</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>32,300 mi</strong></div><div class="spec"><span>Stock</span><strong>AVDA1126X3</strong></div><div class="spec"><span>Body</span><strong>SUV</strong></div></div><div class="card-actions"><a class="button button-ghost" href="/inventory/2020-bmw-x3-sdrive30i/" data-details="bmw-x3-avda1126x3">View Details</a><button class="button button-primary" type="button" data-inquire="bmw-x3-avda1126x3">I'm Interested</button></div></div></article>
-<article class="vehicle-card"><a class="vehicle-image-wrap" href="/inventory/2020-bmw-x3-sdrive30i-l9c88043/" data-details="bmw-x3-tr004"><img class="vehicle-image" src="assets/inventory/bmw-x3-tr004/01.jpg" alt="2020 BMW X3 sDrive30i"></a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">2020 BMW X3 sDrive30i</h3><p class="vehicle-trim">Sport Utility 4D</p></div><strong class="vehicle-price">$20,700</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>60,320 mi</strong></div><div class="spec"><span>Stock</span><strong>TR004</strong></div><div class="spec"><span>Body</span><strong>SUV</strong></div></div><div class="card-actions"><a class="button button-ghost" href="/inventory/2020-bmw-x3-sdrive30i-l9c88043/" data-details="bmw-x3-tr004">View Details</a><button class="button button-primary" type="button" data-inquire="bmw-x3-tr004">I'm Interested</button></div></div></article>
-<article class="vehicle-card"><a class="vehicle-image-wrap" href="/inventory/2018-audi-q5-premium-plus-j2084603/" data-details="audi-q5-tr005"><img class="vehicle-image" src="assets/inventory/audi-q5-tr005/01.jpg" alt="2018 Audi Q5 Premium Plus"></a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">2018 Audi Q5 Premium Plus</h3><p class="vehicle-trim">Sport Utility 4D</p></div><strong class="vehicle-price">$19,500</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>54,000 mi</strong></div><div class="spec"><span>Stock</span><strong>TR005</strong></div><div class="spec"><span>Body</span><strong>SUV</strong></div></div><div class="card-actions"><a class="button button-ghost" href="/inventory/2018-audi-q5-premium-plus-j2084603/" data-details="audi-q5-tr005">View Details</a><button class="button button-primary" type="button" data-inquire="audi-q5-tr005">I'm Interested</button></div></div></article>
-<article class="vehicle-card"><a class="vehicle-image-wrap" href="/inventory/2018-audi-q5-premium-plus-j2013783/" data-details="audi-q5-tr006"><img class="vehicle-image" src="assets/inventory/audi-q5-tr006/01.jpg" alt="2018 Audi Q5 Premium Plus"></a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">2018 Audi Q5 Premium Plus</h3><p class="vehicle-trim">Sport Utility 4D</p></div><strong class="vehicle-price">$16,850</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>80,053 mi</strong></div><div class="spec"><span>Stock</span><strong>TR006</strong></div><div class="spec"><span>Body</span><strong>SUV</strong></div></div><div class="card-actions"><a class="button button-ghost" href="/inventory/2018-audi-q5-premium-plus-j2013783/" data-details="audi-q5-tr006">View Details</a><button class="button button-primary" type="button" data-inquire="audi-q5-tr006">I'm Interested</button></div></div></article>
-<article class="vehicle-card"><a class="vehicle-image-wrap" href="/inventory/2019-bmw-4-series-430i-gran-coupe-kbm17429/" data-details="bmw-4-series-tr002"><img class="vehicle-image" src="assets/inventory/bmw-4-series-tr002/01.jpg" alt="2019 BMW 4 Series 430i Gran Coupe"></a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">2019 BMW 4 Series 430i Gran Coupe</h3><p class="vehicle-trim">Gran Coupe</p></div><strong class="vehicle-price">$15,750</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>73,078 mi</strong></div><div class="spec"><span>Stock</span><strong>TR002</strong></div><div class="spec"><span>Body</span><strong>Sedan</strong></div></div><div class="card-actions"><a class="button button-ghost" href="/inventory/2019-bmw-4-series-430i-gran-coupe-kbm17429/" data-details="bmw-4-series-tr002">View Details</a><button class="button button-primary" type="button" data-inquire="bmw-4-series-tr002">I'm Interested</button></div></div></article></div>
+        <div id="inventoryEmpty" class="empty" hidden><p>No vehicles match these filters. Try a higher price or mileage limit, or reset your filters.</p><button id="resetEmpty" class="button button-ghost" type="button">Clear Filters</button></div>
+        <div id="inventoryGrid" class="inventory-grid"><article class="vehicle-card"><a class="vehicle-image-wrap" href="/inventory/2021-bmw-x5-sdrive40i-m9e40370/" data-details="bmw-x5-tr003"><img class="vehicle-image" alt="2021 BMW X5 sDrive40i" loading="lazy" decoding="async" width="2048" height="1536" sizes="(max-width: 680px) calc(100vw - 26px), (max-width: 980px) calc((100vw - 54px) / 2), (max-width: 1212px) calc((100vw - 74px) / 3), 380px" srcset="/assets/homepage/bmw-x5-tr003-448e1a79706dcbb9-q78-480.webp 480w, /assets/homepage/bmw-x5-tr003-448e1a79706dcbb9-q78-800.webp 800w, /assets/homepage/bmw-x5-tr003-448e1a79706dcbb9-q78-1200.webp 1200w" src="/assets/homepage/bmw-x5-tr003-448e1a79706dcbb9-q78-480.webp"></a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">2021 BMW X5 sDrive40i</h3><p class="vehicle-trim">Sport Utility 4D</p></div><strong class="vehicle-price">$36,450</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>58,400 mi</strong></div><div class="spec"><span>Stock</span><strong>TR003</strong></div><div class="spec"><span>Body</span><strong>SUV</strong></div></div><div class="card-actions"><a class="button button-ghost" href="/inventory/2021-bmw-x5-sdrive40i-m9e40370/" data-details="bmw-x5-tr003">View Details</a><button class="button button-primary" type="button" data-inquire="bmw-x5-tr003">I'm Interested</button></div></div></article>
+<article class="vehicle-card"><a class="vehicle-image-wrap" href="/inventory/2020-bmw-x7-xdrive40i/" data-details="bmw-x7-avx7m"><img class="vehicle-image" alt="2020 BMW X7 xDrive40i" loading="lazy" decoding="async" width="1800" height="1350" sizes="(max-width: 680px) calc(100vw - 26px), (max-width: 980px) calc((100vw - 54px) / 2), (max-width: 1212px) calc((100vw - 74px) / 3), 380px" srcset="/assets/homepage/bmw-x7-avx7m-a39ee058a039af66-q78-480.webp 480w, /assets/homepage/bmw-x7-avx7m-a39ee058a039af66-q78-800.webp 800w, /assets/homepage/bmw-x7-avx7m-a39ee058a039af66-q78-1200.webp 1200w" src="/assets/homepage/bmw-x7-avx7m-a39ee058a039af66-q78-480.webp"></a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">2020 BMW X7 xDrive40i</h3><p class="vehicle-trim">Sport Utility 4D</p></div><strong class="vehicle-price">$30,950</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>72,300 mi</strong></div><div class="spec"><span>Stock</span><strong>AVX7M</strong></div><div class="spec"><span>Body</span><strong>SUV</strong></div></div><div class="card-actions"><a class="button button-ghost" href="/inventory/2020-bmw-x7-xdrive40i/" data-details="bmw-x7-avx7m">View Details</a><button class="button button-primary" type="button" data-inquire="bmw-x7-avx7m">I'm Interested</button></div></div></article>
+<article class="vehicle-card"><a class="vehicle-image-wrap" href="/inventory/2020-bmw-x7-xdrive40i-mhrvr1126/" data-details="bmw-x7-mhrvr1126"><img class="vehicle-image" alt="2020 BMW X7 xDrive40i" loading="lazy" decoding="async" width="1800" height="1350" sizes="(max-width: 680px) calc(100vw - 26px), (max-width: 980px) calc((100vw - 54px) / 2), (max-width: 1212px) calc((100vw - 74px) / 3), 380px" srcset="/assets/homepage/bmw-x7-mhrvr1126-dcbb1f7d8c6400e1-q78-480.webp 480w, /assets/homepage/bmw-x7-mhrvr1126-dcbb1f7d8c6400e1-q78-800.webp 800w, /assets/homepage/bmw-x7-mhrvr1126-dcbb1f7d8c6400e1-q78-1200.webp 1200w" src="/assets/homepage/bmw-x7-mhrvr1126-dcbb1f7d8c6400e1-q78-480.webp"></a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">2020 BMW X7 xDrive40i</h3><p class="vehicle-trim">Sport Utility 4D</p></div><strong class="vehicle-price">$28,945</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>94,720 mi</strong></div><div class="spec"><span>Stock</span><strong>MHRVR1126</strong></div><div class="spec"><span>Body</span><strong>SUV</strong></div></div><div class="card-actions"><a class="button button-ghost" href="/inventory/2020-bmw-x7-xdrive40i-mhrvr1126/" data-details="bmw-x7-mhrvr1126">View Details</a><button class="button button-primary" type="button" data-inquire="bmw-x7-mhrvr1126">I'm Interested</button></div></div></article>
+<article class="vehicle-card"><a class="vehicle-image-wrap" href="/inventory/2021-bmw-x7-xdrive40i-m9g86779/" data-details="bmw-x7-tr001"><img class="vehicle-image" alt="2021 BMW X7 xDrive40i" loading="lazy" decoding="async" width="4032" height="3024" sizes="(max-width: 680px) calc(100vw - 26px), (max-width: 980px) calc((100vw - 54px) / 2), (max-width: 1212px) calc((100vw - 74px) / 3), 380px" srcset="/assets/homepage/bmw-x7-tr001-68048262e46d504f-q78-480.webp 480w, /assets/homepage/bmw-x7-tr001-68048262e46d504f-q78-800.webp 800w, /assets/homepage/bmw-x7-tr001-68048262e46d504f-q78-1200.webp 1200w" src="/assets/homepage/bmw-x7-tr001-68048262e46d504f-q78-480.webp"></a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">2021 BMW X7 xDrive40i</h3><p class="vehicle-trim">Sport Utility 4D</p></div><strong class="vehicle-price">$27,500</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>106,000 mi</strong></div><div class="spec"><span>Stock</span><strong>TR001</strong></div><div class="spec"><span>Body</span><strong>SUV</strong></div></div><div class="card-actions"><a class="button button-ghost" href="/inventory/2021-bmw-x7-xdrive40i-m9g86779/" data-details="bmw-x7-tr001">View Details</a><button class="button button-primary" type="button" data-inquire="bmw-x7-tr001">I'm Interested</button></div></div></article>
+<article class="vehicle-card"><a class="vehicle-image-wrap" href="/inventory/2020-bmw-x3-sdrive30i/" data-details="bmw-x3-avda1126x3"><img class="vehicle-image" alt="2020 BMW X3 sDrive30i" loading="lazy" decoding="async" width="1800" height="1350" sizes="(max-width: 680px) calc(100vw - 26px), (max-width: 980px) calc((100vw - 54px) / 2), (max-width: 1212px) calc((100vw - 74px) / 3), 380px" srcset="/assets/homepage/bmw-x3-avda1126x3-28edc80896ddf6eb-q78-480.webp 480w, /assets/homepage/bmw-x3-avda1126x3-28edc80896ddf6eb-q78-800.webp 800w, /assets/homepage/bmw-x3-avda1126x3-28edc80896ddf6eb-q78-1200.webp 1200w" src="/assets/homepage/bmw-x3-avda1126x3-28edc80896ddf6eb-q78-480.webp"></a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">2020 BMW X3 sDrive30i</h3><p class="vehicle-trim">Sport Utility 4D</p></div><strong class="vehicle-price">$23,550</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>32,300 mi</strong></div><div class="spec"><span>Stock</span><strong>AVDA1126X3</strong></div><div class="spec"><span>Body</span><strong>SUV</strong></div></div><div class="card-actions"><a class="button button-ghost" href="/inventory/2020-bmw-x3-sdrive30i/" data-details="bmw-x3-avda1126x3">View Details</a><button class="button button-primary" type="button" data-inquire="bmw-x3-avda1126x3">I'm Interested</button></div></div></article>
+<article class="vehicle-card"><a class="vehicle-image-wrap" href="/inventory/2020-bmw-x3-sdrive30i-l9c88043/" data-details="bmw-x3-tr004"><img class="vehicle-image" alt="2020 BMW X3 sDrive30i" loading="lazy" decoding="async" width="2048" height="1536" sizes="(max-width: 680px) calc(100vw - 26px), (max-width: 980px) calc((100vw - 54px) / 2), (max-width: 1212px) calc((100vw - 74px) / 3), 380px" srcset="/assets/homepage/bmw-x3-tr004-35680dd4c3bba3f8-q78-480.webp 480w, /assets/homepage/bmw-x3-tr004-35680dd4c3bba3f8-q78-800.webp 800w, /assets/homepage/bmw-x3-tr004-35680dd4c3bba3f8-q78-1200.webp 1200w" src="/assets/homepage/bmw-x3-tr004-35680dd4c3bba3f8-q78-480.webp"></a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">2020 BMW X3 sDrive30i</h3><p class="vehicle-trim">Sport Utility 4D</p></div><strong class="vehicle-price">$20,700</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>60,320 mi</strong></div><div class="spec"><span>Stock</span><strong>TR004</strong></div><div class="spec"><span>Body</span><strong>SUV</strong></div></div><div class="card-actions"><a class="button button-ghost" href="/inventory/2020-bmw-x3-sdrive30i-l9c88043/" data-details="bmw-x3-tr004">View Details</a><button class="button button-primary" type="button" data-inquire="bmw-x3-tr004">I'm Interested</button></div></div></article>
+<article class="vehicle-card"><a class="vehicle-image-wrap" href="/inventory/2018-audi-q5-premium-plus-j2084603/" data-details="audi-q5-tr005"><img class="vehicle-image" alt="2018 Audi Q5 Premium Plus" loading="lazy" decoding="async" width="2048" height="1536" sizes="(max-width: 680px) calc(100vw - 26px), (max-width: 980px) calc((100vw - 54px) / 2), (max-width: 1212px) calc((100vw - 74px) / 3), 380px" srcset="/assets/homepage/audi-q5-tr005-3bd553b460b8faf5-q78-480.webp 480w, /assets/homepage/audi-q5-tr005-3bd553b460b8faf5-q78-800.webp 800w, /assets/homepage/audi-q5-tr005-3bd553b460b8faf5-q78-1200.webp 1200w" src="/assets/homepage/audi-q5-tr005-3bd553b460b8faf5-q78-480.webp"></a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">2018 Audi Q5 Premium Plus</h3><p class="vehicle-trim">Sport Utility 4D</p></div><strong class="vehicle-price">$19,500</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>54,000 mi</strong></div><div class="spec"><span>Stock</span><strong>TR005</strong></div><div class="spec"><span>Body</span><strong>SUV</strong></div></div><div class="card-actions"><a class="button button-ghost" href="/inventory/2018-audi-q5-premium-plus-j2084603/" data-details="audi-q5-tr005">View Details</a><button class="button button-primary" type="button" data-inquire="audi-q5-tr005">I'm Interested</button></div></div></article>
+<article class="vehicle-card"><a class="vehicle-image-wrap" href="/inventory/2018-audi-q5-premium-plus-j2013783/" data-details="audi-q5-tr006"><img class="vehicle-image" alt="2018 Audi Q5 Premium Plus" loading="lazy" decoding="async" width="2048" height="1536" sizes="(max-width: 680px) calc(100vw - 26px), (max-width: 980px) calc((100vw - 54px) / 2), (max-width: 1212px) calc((100vw - 74px) / 3), 380px" srcset="/assets/homepage/audi-q5-tr006-912d6b1b00ec67bc-q78-480.webp 480w, /assets/homepage/audi-q5-tr006-912d6b1b00ec67bc-q78-800.webp 800w, /assets/homepage/audi-q5-tr006-912d6b1b00ec67bc-q78-1200.webp 1200w" src="/assets/homepage/audi-q5-tr006-912d6b1b00ec67bc-q78-480.webp"></a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">2018 Audi Q5 Premium Plus</h3><p class="vehicle-trim">Sport Utility 4D</p></div><strong class="vehicle-price">$16,850</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>80,053 mi</strong></div><div class="spec"><span>Stock</span><strong>TR006</strong></div><div class="spec"><span>Body</span><strong>SUV</strong></div></div><div class="card-actions"><a class="button button-ghost" href="/inventory/2018-audi-q5-premium-plus-j2013783/" data-details="audi-q5-tr006">View Details</a><button class="button button-primary" type="button" data-inquire="audi-q5-tr006">I'm Interested</button></div></div></article>
+<article class="vehicle-card"><a class="vehicle-image-wrap" href="/inventory/2019-bmw-4-series-430i-gran-coupe-kbm17429/" data-details="bmw-4-series-tr002"><img class="vehicle-image" alt="2019 BMW 4 Series 430i Gran Coupe" loading="lazy" decoding="async" width="2048" height="1536" sizes="(max-width: 680px) calc(100vw - 26px), (max-width: 980px) calc((100vw - 54px) / 2), (max-width: 1212px) calc((100vw - 74px) / 3), 380px" srcset="/assets/homepage/bmw-4-series-tr002-3bc3654b4321f612-q78-480.webp 480w, /assets/homepage/bmw-4-series-tr002-3bc3654b4321f612-q78-800.webp 800w, /assets/homepage/bmw-4-series-tr002-3bc3654b4321f612-q78-1200.webp 1200w" src="/assets/homepage/bmw-4-series-tr002-3bc3654b4321f612-q78-480.webp"></a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">2019 BMW 4 Series 430i Gran Coupe</h3><p class="vehicle-trim">Gran Coupe</p></div><strong class="vehicle-price">$15,750</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>73,078 mi</strong></div><div class="spec"><span>Stock</span><strong>TR002</strong></div><div class="spec"><span>Body</span><strong>Sedan</strong></div></div><div class="card-actions"><a class="button button-ghost" href="/inventory/2019-bmw-4-series-430i-gran-coupe-kbm17429/" data-details="bmw-4-series-tr002">View Details</a><button class="button button-primary" type="button" data-inquire="bmw-4-series-tr002">I'm Interested</button></div></div></article></div>
       </div>
     </section>
 
@@ -584,6 +622,14 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     const search = document.querySelector("#search");
     const bodyFilter = document.querySelector("#bodyFilter");
     const priceFilter = document.querySelector("#priceFilter");
+    const makeFilter = document.querySelector("#makeFilter");
+    const modelFilter = document.querySelector("#modelFilter");
+    const yearFilter = document.querySelector("#yearFilter");
+    const mileageFilter = document.querySelector("#mileageFilter");
+    const filters = document.querySelector("#inventoryFilters");
+    const filterToggle = document.querySelector("#filterToggle");
+    const filterControls = [search, makeFilter, modelFilter, yearFilter, bodyFilter, priceFilter, mileageFilter];
+    const inventoryCards = new Map([...grid.querySelectorAll(".vehicle-image-wrap")].map(link => [link.dataset.details, link.closest(".vehicle-card")]));
     const modal = document.querySelector("#vehicleModal");
     const fullscreenViewer = document.querySelector("#fullscreenViewer");
     const vehicleSelect = document.querySelector("#vehicleSelect");
@@ -618,17 +664,20 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       let timer;
       let swiped = false;
 
-      document.querySelector("#heroInventoryLabel").textContent = `${vehicles.length} vehicles available`;
-      track.innerHTML = vehicles.map(vehicle => {
-        const media = vehicle.images.length
-          ? `<img class="hero-inventory-image" src="${vehicle.images[0]}" alt="${vehicle.year} ${vehicle.make} ${vehicle.model}">`
-          : `<div class="hero-inventory-placeholder" aria-hidden="true">${vehicle.make.slice(0, 3).toUpperCase()}</div>`;
-        return `<a class="hero-inventory-item" href="${listingUrl(vehicle.id)}" data-details="${vehicle.id}">${media}<span class="hero-inventory-copy"><span class="hero-inventory-name">${vehicle.year} ${vehicle.make} ${vehicle.model}</span><span class="hero-inventory-meta">${number(vehicle.miles)} miles</span><strong>${money(vehicle.price)}</strong></span></a>`;
-      }).join("");
-      dots.innerHTML = vehicles.map((vehicle, dotIndex) => `<button class="hero-carousel-dot${dotIndex === 0 ? " active" : ""}" type="button" data-carousel-index="${dotIndex}" aria-label="Show ${vehicle.year} ${vehicle.make} ${vehicle.model}"></button>`).join("");
+      const slides = [...track.querySelectorAll(".hero-inventory-item")];
 
       const show = nextIndex => {
         index = (nextIndex + vehicles.length) % vehicles.length;
+        const pending = slides[index].querySelector("template");
+        if (pending) {
+          const image = pending.content.firstElementChild;
+          if (image.dataset.srcset) {
+            image.sizes = image.dataset.sizes;
+            image.srcset = image.dataset.srcset;
+          }
+          image.src = image.dataset.src;
+          pending.replaceWith(image);
+        }
         track.style.transform = `translateX(-${index * 100}%)`;
         dots.querySelectorAll(".hero-carousel-dot").forEach((dot, dotIndex) => dot.classList.toggle("active", dotIndex === index));
       };
@@ -661,23 +710,33 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       }, { passive: true });
     }
 
+    function filterOptions(select, values) {
+      const selected = select.value;
+      select.length = 1;
+      [...new Set(values)].forEach(value => select.add(new Option(value, value)));
+      select.value = [...select.options].some(option => option.value === selected) ? selected : "";
+    }
+
+    function updateModels() {
+      filterOptions(modelFilter, vehicles.filter(v => !makeFilter.value || v.make === makeFilter.value).map(v => v.baseModel).sort());
+    }
+
     function renderInventory() {
-      const query = search.value.toLowerCase().trim();
-      const body = bodyFilter.value;
-      const maxPrice = Number(priceFilter.value) || Infinity;
-      const filtered = vehicles.filter(vehicle => `${vehicle.year} ${vehicle.make} ${vehicle.model} ${vehicle.trim}`.toLowerCase().includes(query) && (!body || vehicle.body === body) && (vehicle.price == null ? maxPrice === Infinity : vehicle.price <= maxPrice));
-      grid.innerHTML = "";
-      if (!filtered.length) { grid.innerHTML = '<p class="empty">No vehicles match those filters. Try broadening your search.</p>'; return; }
-      filtered.forEach(vehicle => {
-        const card = document.createElement("article");
-        card.className = "vehicle-card";
-        const media = vehicle.images.length
-          ? `<img class="vehicle-image" src="${vehicle.images[0]}" alt="${vehicle.year} ${vehicle.make} ${vehicle.model}">`
-          : `<div class="vehicle-placeholder"><div class="vehicle-placeholder-inner"><span class="vehicle-placeholder-mark">${vehicle.make.slice(0, 3).toUpperCase()}</span><span class="vehicle-placeholder-name">Photos coming soon</span></div></div>`;
-        const href = listingUrl(vehicle.id);
-        card.innerHTML = `<a class="vehicle-image-wrap" href="${href}" data-details="${vehicle.id}">${media}</a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">${vehicle.year} ${vehicle.make} ${vehicle.model}</h3><p class="vehicle-trim">${vehicle.trim}</p></div><strong class="vehicle-price">${money(vehicle.price)}</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>${vehicle.miles == null ? "Contact us" : `${number(vehicle.miles)} mi`}</strong></div><div class="spec"><span>Stock</span><strong>${vehicle.stock}</strong></div><div class="spec"><span>Body</span><strong>${vehicle.body}</strong></div></div><div class="card-actions"><a class="button button-ghost" href="${href}" data-details="${vehicle.id}">View Details</a><button class="button button-primary" type="button" data-inquire="${vehicle.id}">I'm Interested</button></div></div>`;
-        grid.appendChild(card);
+      const query = search.value.trim().toLowerCase();
+      let count = 0;
+      vehicles.forEach(v => {
+        const matches = (!makeFilter.value || v.make === makeFilter.value) &&
+          (!modelFilter.value || v.baseModel === modelFilter.value) &&
+          (!yearFilter.value || v.year === Number(yearFilter.value)) &&
+          (!bodyFilter.value || v.body === bodyFilter.value) &&
+          (!priceFilter.value || (v.price != null && v.price <= Number(priceFilter.value))) &&
+          (!mileageFilter.value || (v.miles != null && v.miles <= Number(mileageFilter.value))) &&
+          `${v.year} ${v.make} ${v.model} ${v.trim}`.toLowerCase().includes(query);
+        inventoryCards.get(v.id).hidden = !matches;
+        if (matches) count++;
       });
+      document.querySelector("#inventoryCount").textContent = `${count} vehicle${count === 1 ? "" : "s"} ${filterControls.some(control => control.value) ? "matching" : "available"}`;
+      document.querySelector("#inventoryEmpty").hidden = count !== 0;
     }
 
     function updateGallery() {
@@ -740,8 +799,28 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
 
     vehicles.forEach(vehicle => { const option = document.createElement("option"); option.value = vehicle.id; option.textContent = `${vehicle.year} ${vehicle.make} ${vehicle.model} · Stock ${vehicle.stock}`; vehicleSelect.appendChild(option); });
     grid.addEventListener("click", event => { const details = event.target.closest("[data-details]"); const inquiry = event.target.closest("[data-inquire]"); if (details) { event.preventDefault(); openModal(details.dataset.details); } if (inquiry) selectVehicle(inquiry.dataset.inquire); });
-    [search, bodyFilter, priceFilter].forEach(control => control.addEventListener("input", renderInventory));
-    document.querySelector("#clearFilters").addEventListener("click", () => { search.value = ""; bodyFilter.value = ""; priceFilter.value = ""; renderInventory(); });
+    filterOptions(makeFilter, vehicles.map(v => v.make).sort());
+    filterOptions(yearFilter, vehicles.map(v => v.year).sort((a, b) => b - a));
+    updateModels();
+    filters.hidden = false;
+    filterToggle.hidden = false;
+    filterToggle.addEventListener("click", () => {
+      filterToggle.setAttribute("aria-expanded", String(filters.classList.toggle("is-open")));
+    });
+    filterControls.forEach(control => control.addEventListener("input", () => {
+      if (control === makeFilter) updateModels();
+      renderInventory();
+    }));
+    function clearInventoryFilters() {
+      filterControls.forEach(control => { control.value = ""; });
+      updateModels();
+      renderInventory();
+    }
+    document.querySelector("#clearFilters").addEventListener("click", clearInventoryFilters);
+    document.querySelector("#resetEmpty").addEventListener("click", () => {
+      clearInventoryFilters();
+      (filterToggle.getClientRects().length ? filterToggle : search).focus();
+    });
     document.querySelector("#modalClose").addEventListener("click", closeModal);
     modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
     document.querySelector("#modalImage").addEventListener("click", openFullscreen);

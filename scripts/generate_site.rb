@@ -125,10 +125,33 @@ class SiteGenerator
     ])
   end
 
+  def homepage_image(vehicle, hero: false, deferred: false)
+    path = "/#{image_url(vehicle, 0)}"
+    image = @homepage_images.fetch(vehicle.fetch("id"), nil)
+    image = nil unless image && image["source"] == path.delete_prefix("/").split("?").first
+    sizing = if hero
+               "(max-width: 680px) 454px, (max-width: 980px) calc(100vw - 98px), 470px"
+             else
+               "(max-width: 680px) calc(100vw - 26px), (max-width: 980px) calc((100vw - 54px) / 2), (max-width: 1212px) calc((100vw - 74px) / 3), 380px"
+             end
+    src = image ? image.fetch("candidates").values.first : path
+    prefix = deferred ? "data-" : ""
+    attrs = { "class" => hero ? "hero-inventory-image" : "vehicle-image", "alt" => full_name(vehicle) }
+    attrs.merge!("loading" => "lazy", "decoding" => "async") unless hero
+    attrs["fetchpriority"] = "high" if hero && !deferred
+    if image
+      attrs.merge!("width" => image.fetch("width"), "height" => image.fetch("height"))
+      attrs["#{prefix}sizes"] = sizing
+      attrs["#{prefix}srcset"] = image.fetch("candidates").map { |width, url| "#{url} #{width}w" }.join(", ")
+    end
+    attrs["#{prefix}src"] = src
+    "<img #{attrs.map { |key, value| %(#{key}=\"#{h(value)}\") }.join(' ')}>"
+  end
+
   def homepage_cards
     active_vehicles.map do |vehicle|
       <<~HTML.chomp
-        <article class="vehicle-card"><a class="vehicle-image-wrap" href="/#{h(vehicle.fetch("slug"))}" data-details="#{h(vehicle.fetch("id"))}"><img class="vehicle-image" src="#{h(image_url(vehicle, 0))}" alt="#{h(full_name(vehicle))}"></a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">#{h(full_name(vehicle))}</h3><p class="vehicle-trim">#{h(vehicle.fetch("configuration"))}</p></div><strong class="vehicle-price">#{money(vehicle.fetch("price"))}</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>#{number(vehicle.fetch("mileage"))} mi</strong></div><div class="spec"><span>Stock</span><strong>#{h(vehicle.fetch("stockNumber"))}</strong></div><div class="spec"><span>Body</span><strong>#{h(vehicle.fetch("bodyStyle"))}</strong></div></div><div class="card-actions"><a class="button button-ghost" href="/#{h(vehicle.fetch("slug"))}" data-details="#{h(vehicle.fetch("id"))}">View Details</a><button class="button button-primary" type="button" data-inquire="#{h(vehicle.fetch("id"))}">I'm Interested</button></div></div></article>
+        <article class="vehicle-card"><a class="vehicle-image-wrap" href="/#{h(vehicle.fetch("slug"))}" data-details="#{h(vehicle.fetch("id"))}">#{homepage_image(vehicle)}</a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">#{h(full_name(vehicle))}</h3><p class="vehicle-trim">#{h(vehicle.fetch("configuration"))}</p></div><strong class="vehicle-price">#{money(vehicle.fetch("price"))}</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>#{number(vehicle.fetch("mileage"))} mi</strong></div><div class="spec"><span>Stock</span><strong>#{h(vehicle.fetch("stockNumber"))}</strong></div><div class="spec"><span>Body</span><strong>#{h(vehicle.fetch("bodyStyle"))}</strong></div></div><div class="card-actions"><a class="button button-ghost" href="/#{h(vehicle.fetch("slug"))}" data-details="#{h(vehicle.fetch("id"))}">View Details</a><button class="button button-primary" type="button" data-inquire="#{h(vehicle.fetch("id"))}">I'm Interested</button></div></div></article>
       HTML
     end.join("\n")
   end
@@ -224,6 +247,8 @@ class SiteGenerator
   private
 
   def render_homepage
+    manifest = root.join("data/homepage-images.json")
+    @homepage_images = manifest.file? ? JSON.parse(manifest.read) : {}
     render("index.html.erb", "index.html")
   end
 
