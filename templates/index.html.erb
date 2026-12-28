@@ -162,9 +162,10 @@
     .hero-inventory-copy strong { grid-column: 2; grid-row: 1 / 3; align-self: end; color: var(--accent); font-size: 29px; white-space: nowrap; text-shadow: 0 2px 16px rgba(0,0,0,.7); }
     .hero-carousel-controls { position: relative; display: flex; align-items: center; justify-content: space-between; gap: 14px; }
     .hero-carousel-button { display: grid; width: 38px; height: 38px; place-items: center; border: 1px solid var(--line); border-radius: 50%; background: rgba(255,255,255,.055); color: var(--text); font-size: 18px; }
-    .hero-carousel-dots { display: flex; justify-content: center; gap: 7px; }
-    .hero-carousel-dot { width: 7px; height: 7px; border: 0; border-radius: 50%; background: rgba(255,255,255,.25); padding: 0; }
-    .hero-carousel-dot.active { background: var(--accent); }
+    .hero-carousel-dots { display: flex; flex-wrap: wrap; justify-content: center; }
+    .hero-carousel-dot { display: grid; width: 24px; height: 24px; place-items: center; border: 0; background: transparent; padding: 0; }
+    .hero-carousel-dot::after { content: ""; width: 7px; height: 7px; border-radius: 50%; background: rgba(255,255,255,.45); }
+    .hero-carousel-dot.active::after { background: var(--accent); }
     .hero-card { position: absolute; right: -18px; bottom: 24px; width: min(310px, 78%); border: 1px solid var(--line); border-radius: var(--radius); background: rgba(15,15,17,.88); padding: 22px; backdrop-filter: blur(18px); box-shadow: var(--shadow); }
     .hero-card-label { margin-bottom: 7px; color: var(--accent); font-size: 11px; font-weight: 900; letter-spacing: .13em; text-transform: uppercase; }
     .hero-card strong { display: block; margin-bottom: 3px; font-size: 22px; }
@@ -181,7 +182,13 @@
     .kicker { margin-bottom: 10px; color: var(--accent); font-size: 12px; font-weight: 900; letter-spacing: .15em; text-transform: uppercase; }
     h2 { margin-bottom: 0; font-size: clamp(36px, 5vw, 58px); line-height: 1; letter-spacing: -.04em; }
     .section-note { max-width: 430px; margin: 0; color: var(--muted); }
-    .filters { display: grid; grid-template-columns: 2fr 1fr 1fr auto; gap: 8px; margin-bottom: 20px; border: 1px solid var(--line); border-radius: 11px; background: var(--panel); padding: 9px; }
+    .inventory-filter-head { align-items: center; margin-bottom: 16px; }
+    .inventory-filter-head h2 { margin-bottom: 4px; }
+    .inventory-count { margin: 0; color: var(--muted); font-size: 14px; }
+    .filter-toggle { display: none; }
+    .filters { display: grid; grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr)); gap: 8px; margin-bottom: 20px; border: 1px solid var(--line); border-radius: 11px; background: var(--panel); padding: 9px; }
+    .filters[hidden], .empty[hidden] { display: none; }
+    .filters .control { min-width: 0; }
     .filters .button { min-height: 42px; padding: 0 17px; font-size: 13px; }
     .control { width: 100%; min-height: 42px; border: 1px solid var(--line); border-radius: 8px; outline: 0; background: rgba(255,255,255,.055); color: var(--text); padding: 0 12px; font-size: 13px; }
     .control:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(214,255,79,.1); }
@@ -208,7 +215,7 @@
     .vehicle-specs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin: 18px 0; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 0; }
     .spec { border-right: 1px solid var(--line); }
     .spec:last-child { border-right: 0; }
-    .spec span { display: block; color: var(--faint); font-size: 10px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+    .spec span { display: block; color: var(--muted); font-size: 10px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
     .spec strong { display: block; margin-top: 3px; font-size: 13px; }
     .card-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 9px; }
     .card-actions .button { min-height: 43px; padding: 0 14px; font-size: 13px; }
@@ -260,6 +267,7 @@
     .footer { border-top: 1px solid var(--line); padding: 28px 0; color: var(--faint); font-size: 13px; }
     .footer-inner { display: flex; justify-content: space-between; gap: 20px; }
     .footer-links { display: flex; gap: 18px; }
+    .footer-links a { color: var(--muted); }
     .footer a:hover { color: var(--text); }
 
     .modal { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 20px; background: rgba(0,0,0,.78); opacity: 0; visibility: hidden; transition: opacity .18s ease, visibility .18s ease; backdrop-filter: blur(10px); }
@@ -371,6 +379,11 @@
       .auction-panel { gap: 26px; border-radius: 14px; padding: 24px 18px; }
       .auction-copy > p:not(.kicker) { font-size: 15px; }
       .section-head { align-items: stretch; flex-direction: column; }
+      .inventory-filter-head { align-items: center; flex-direction: row; gap: 12px; }
+      .inventory-filter-head h2 { font-size: clamp(22px, 6vw, 28px); }
+      .filter-toggle:not([hidden]) { display: inline-flex; flex-shrink: 0; min-height: 44px; padding-inline: 14px; }
+      .filter-toggle[aria-expanded="true"] .filter-chevron { transform: rotate(180deg); }
+      .filters:not(.is-open) { display: none; }
       .inventory-grid, .process-grid, .seo-link-grid { grid-template-columns: 1fr; }
       .filters { grid-template-columns: 1fr 1fr; gap: 7px; padding: 8px; }
       .filters #search, .filters .button { grid-column: 1 / -1; }
@@ -419,11 +432,19 @@
         </div>
         <div class="hero-visual">
           <div class="hero-inventory">
-            <span id="heroInventoryLabel" class="hero-inventory-label"></span>
-            <div id="heroCarousel" class="hero-carousel"><div id="heroCarouselTrack" class="hero-carousel-track"></div></div>
+            <span id="heroInventoryLabel" class="hero-inventory-label"><%= active_vehicles.size %> vehicles available</span>
+            <div id="heroCarousel" class="hero-carousel"><div id="heroCarouselTrack" class="hero-carousel-track">
+<% active_vehicles.each_with_index do |vehicle, index| -%>
+              <a class="hero-inventory-item" href="/<%= h(vehicle.fetch("slug")) %>" data-details="<%= h(vehicle.fetch("id")) %>"><% if index.zero? %><%= homepage_image(vehicle, hero: true) %><% else %><template><%= homepage_image(vehicle, hero: true, deferred: true) %></template><% end %><span class="hero-inventory-copy"><span class="hero-inventory-name"><%= h(full_name(vehicle)) %></span><span class="hero-inventory-meta"><%= number(vehicle.fetch("mileage")) %> miles</span><strong><%= money(vehicle.fetch("price")) %></strong></span></a>
+<% end -%>
+            </div></div>
             <div class="hero-carousel-controls">
               <button id="heroCarouselPrev" class="hero-carousel-button" type="button" aria-label="Previous vehicle">&larr;</button>
-              <div id="heroCarouselDots" class="hero-carousel-dots" aria-label="Select a vehicle"></div>
+              <div id="heroCarouselDots" class="hero-carousel-dots" aria-label="Select a vehicle">
+<% active_vehicles.each_with_index do |vehicle, index| -%>
+                <button class="hero-carousel-dot<%= " active" if index.zero? %>" type="button" data-carousel-index="<%= index %>" aria-label="Show <%= h(full_name(vehicle)) %>"></button>
+<% end -%>
+              </div>
               <button id="heroCarouselNext" class="hero-carousel-button" type="button" aria-label="Next vehicle">&rarr;</button>
             </div>
           </div>
@@ -442,16 +463,21 @@
 
     <section id="inventory" class="section">
       <div class="container">
-        <div class="section-head">
-          <div><p class="kicker">Available now</p><h2>Current Inventory</h2></div>
-          <p class="section-note">Every vehicle is shown with key specs, pricing, and a direct way to reach our team.</p>
+        <div class="section-head inventory-filter-head">
+          <div><h2>Current Inventory</h2><p class="inventory-count" id="inventoryCount" role="status"><%= active_vehicles.size %> vehicles available</p></div>
+          <button id="filterToggle" class="button button-primary filter-toggle" type="button" aria-expanded="false" aria-controls="inventoryFilters" hidden>Filters <span class="filter-chevron" aria-hidden="true">&#8964;</span></button>
         </div>
-        <div class="filters">
+        <div id="inventoryFilters" class="filters" hidden>
           <input id="search" class="control" type="search" placeholder="Search make, model or year" aria-label="Search inventory">
+          <select id="makeFilter" class="control" aria-label="Filter by make"><option value="">All Makes</option></select>
+          <select id="modelFilter" class="control" aria-label="Filter by model"><option value="">All Models</option></select>
+          <select id="yearFilter" class="control" aria-label="Filter by year"><option value="">All Years</option></select>
           <select id="bodyFilter" class="control" aria-label="Filter by body style"><option value="">All Body Styles</option><option>SUV</option><option>Sedan</option></select>
           <select id="priceFilter" class="control" aria-label="Filter by price"><option value="">Any Price</option><option value="20000">Under $20,000</option><option value="25000">Under $25,000</option><option value="30000">Under $30,000</option></select>
-          <button id="clearFilters" class="button button-ghost" type="button">Clear</button>
+          <select id="mileageFilter" class="control" aria-label="Filter by mileage"><option value="">Any Mileage</option><option value="50000">Up to 50,000 miles</option><option value="75000">Up to 75,000 miles</option><option value="100000">Up to 100,000 miles</option></select>
+          <button id="clearFilters" class="button button-ghost" type="button">Clear Filters</button>
         </div>
+        <div id="inventoryEmpty" class="empty" hidden><p>No vehicles match these filters. Try a higher price or mileage limit, or reset your filters.</p><button id="resetEmpty" class="button button-ghost" type="button">Clear Filters</button></div>
         <div id="inventoryGrid" class="inventory-grid"><%= homepage_cards %></div>
       </div>
     </section>
@@ -571,6 +597,14 @@
     const search = document.querySelector("#search");
     const bodyFilter = document.querySelector("#bodyFilter");
     const priceFilter = document.querySelector("#priceFilter");
+    const makeFilter = document.querySelector("#makeFilter");
+    const modelFilter = document.querySelector("#modelFilter");
+    const yearFilter = document.querySelector("#yearFilter");
+    const mileageFilter = document.querySelector("#mileageFilter");
+    const filters = document.querySelector("#inventoryFilters");
+    const filterToggle = document.querySelector("#filterToggle");
+    const filterControls = [search, makeFilter, modelFilter, yearFilter, bodyFilter, priceFilter, mileageFilter];
+    const inventoryCards = new Map([...grid.querySelectorAll(".vehicle-image-wrap")].map(link => [link.dataset.details, link.closest(".vehicle-card")]));
     const modal = document.querySelector("#vehicleModal");
     const fullscreenViewer = document.querySelector("#fullscreenViewer");
     const vehicleSelect = document.querySelector("#vehicleSelect");
@@ -605,17 +639,20 @@
       let timer;
       let swiped = false;
 
-      document.querySelector("#heroInventoryLabel").textContent = `${vehicles.length} vehicles available`;
-      track.innerHTML = vehicles.map(vehicle => {
-        const media = vehicle.images.length
-          ? `<img class="hero-inventory-image" src="${vehicle.images[0]}" alt="${vehicle.year} ${vehicle.make} ${vehicle.model}">`
-          : `<div class="hero-inventory-placeholder" aria-hidden="true">${vehicle.make.slice(0, 3).toUpperCase()}</div>`;
-        return `<a class="hero-inventory-item" href="${listingUrl(vehicle.id)}" data-details="${vehicle.id}">${media}<span class="hero-inventory-copy"><span class="hero-inventory-name">${vehicle.year} ${vehicle.make} ${vehicle.model}</span><span class="hero-inventory-meta">${number(vehicle.miles)} miles</span><strong>${money(vehicle.price)}</strong></span></a>`;
-      }).join("");
-      dots.innerHTML = vehicles.map((vehicle, dotIndex) => `<button class="hero-carousel-dot${dotIndex === 0 ? " active" : ""}" type="button" data-carousel-index="${dotIndex}" aria-label="Show ${vehicle.year} ${vehicle.make} ${vehicle.model}"></button>`).join("");
+      const slides = [...track.querySelectorAll(".hero-inventory-item")];
 
       const show = nextIndex => {
         index = (nextIndex + vehicles.length) % vehicles.length;
+        const pending = slides[index].querySelector("template");
+        if (pending) {
+          const image = pending.content.firstElementChild;
+          if (image.dataset.srcset) {
+            image.sizes = image.dataset.sizes;
+            image.srcset = image.dataset.srcset;
+          }
+          image.src = image.dataset.src;
+          pending.replaceWith(image);
+        }
         track.style.transform = `translateX(-${index * 100}%)`;
         dots.querySelectorAll(".hero-carousel-dot").forEach((dot, dotIndex) => dot.classList.toggle("active", dotIndex === index));
       };
@@ -648,23 +685,33 @@
       }, { passive: true });
     }
 
+    function filterOptions(select, values) {
+      const selected = select.value;
+      select.length = 1;
+      [...new Set(values)].forEach(value => select.add(new Option(value, value)));
+      select.value = [...select.options].some(option => option.value === selected) ? selected : "";
+    }
+
+    function updateModels() {
+      filterOptions(modelFilter, vehicles.filter(v => !makeFilter.value || v.make === makeFilter.value).map(v => v.baseModel).sort());
+    }
+
     function renderInventory() {
-      const query = search.value.toLowerCase().trim();
-      const body = bodyFilter.value;
-      const maxPrice = Number(priceFilter.value) || Infinity;
-      const filtered = vehicles.filter(vehicle => `${vehicle.year} ${vehicle.make} ${vehicle.model} ${vehicle.trim}`.toLowerCase().includes(query) && (!body || vehicle.body === body) && (vehicle.price == null ? maxPrice === Infinity : vehicle.price <= maxPrice));
-      grid.innerHTML = "";
-      if (!filtered.length) { grid.innerHTML = '<p class="empty">No vehicles match those filters. Try broadening your search.</p>'; return; }
-      filtered.forEach(vehicle => {
-        const card = document.createElement("article");
-        card.className = "vehicle-card";
-        const media = vehicle.images.length
-          ? `<img class="vehicle-image" src="${vehicle.images[0]}" alt="${vehicle.year} ${vehicle.make} ${vehicle.model}">`
-          : `<div class="vehicle-placeholder"><div class="vehicle-placeholder-inner"><span class="vehicle-placeholder-mark">${vehicle.make.slice(0, 3).toUpperCase()}</span><span class="vehicle-placeholder-name">Photos coming soon</span></div></div>`;
-        const href = listingUrl(vehicle.id);
-        card.innerHTML = `<a class="vehicle-image-wrap" href="${href}" data-details="${vehicle.id}">${media}</a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">${vehicle.year} ${vehicle.make} ${vehicle.model}</h3><p class="vehicle-trim">${vehicle.trim}</p></div><strong class="vehicle-price">${money(vehicle.price)}</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>${vehicle.miles == null ? "Contact us" : `${number(vehicle.miles)} mi`}</strong></div><div class="spec"><span>Stock</span><strong>${vehicle.stock}</strong></div><div class="spec"><span>Body</span><strong>${vehicle.body}</strong></div></div><div class="card-actions"><a class="button button-ghost" href="${href}" data-details="${vehicle.id}">View Details</a><button class="button button-primary" type="button" data-inquire="${vehicle.id}">I'm Interested</button></div></div>`;
-        grid.appendChild(card);
+      const query = search.value.trim().toLowerCase();
+      let count = 0;
+      vehicles.forEach(v => {
+        const matches = (!makeFilter.value || v.make === makeFilter.value) &&
+          (!modelFilter.value || v.baseModel === modelFilter.value) &&
+          (!yearFilter.value || v.year === Number(yearFilter.value)) &&
+          (!bodyFilter.value || v.body === bodyFilter.value) &&
+          (!priceFilter.value || (v.price != null && v.price <= Number(priceFilter.value))) &&
+          (!mileageFilter.value || (v.miles != null && v.miles <= Number(mileageFilter.value))) &&
+          `${v.year} ${v.make} ${v.model} ${v.trim}`.toLowerCase().includes(query);
+        inventoryCards.get(v.id).hidden = !matches;
+        if (matches) count++;
       });
+      document.querySelector("#inventoryCount").textContent = `${count} vehicle${count === 1 ? "" : "s"} ${filterControls.some(control => control.value) ? "matching" : "available"}`;
+      document.querySelector("#inventoryEmpty").hidden = count !== 0;
     }
 
     function updateGallery() {
@@ -732,8 +779,28 @@
 
     vehicles.forEach(vehicle => { const option = document.createElement("option"); option.value = vehicle.id; option.textContent = `${vehicle.year} ${vehicle.make} ${vehicle.model} · Stock ${vehicle.stock}`; vehicleSelect.appendChild(option); });
     grid.addEventListener("click", event => { const details = event.target.closest("[data-details]"); const inquiry = event.target.closest("[data-inquire]"); if (details) { event.preventDefault(); openModal(details.dataset.details); } if (inquiry) selectVehicle(inquiry.dataset.inquire); });
-    [search, bodyFilter, priceFilter].forEach(control => control.addEventListener("input", renderInventory));
-    document.querySelector("#clearFilters").addEventListener("click", () => { search.value = ""; bodyFilter.value = ""; priceFilter.value = ""; renderInventory(); });
+    filterOptions(makeFilter, vehicles.map(v => v.make).sort());
+    filterOptions(yearFilter, vehicles.map(v => v.year).sort((a, b) => b - a));
+    updateModels();
+    filters.hidden = false;
+    filterToggle.hidden = false;
+    filterToggle.addEventListener("click", () => {
+      filterToggle.setAttribute("aria-expanded", String(filters.classList.toggle("is-open")));
+    });
+    filterControls.forEach(control => control.addEventListener("input", () => {
+      if (control === makeFilter) updateModels();
+      renderInventory();
+    }));
+    function clearInventoryFilters() {
+      filterControls.forEach(control => { control.value = ""; });
+      updateModels();
+      renderInventory();
+    }
+    document.querySelector("#clearFilters").addEventListener("click", clearInventoryFilters);
+    document.querySelector("#resetEmpty").addEventListener("click", () => {
+      clearInventoryFilters();
+      (filterToggle.getClientRects().length ? filterToggle : search).focus();
+    });
     document.querySelector("#modalClose").addEventListener("click", closeModal);
     modal.addEventListener("click", event => { if (event.target === modal) closeModal(); });
     document.querySelector("#modalImage").addEventListener("click", openFullscreen);
