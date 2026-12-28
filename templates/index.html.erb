@@ -188,22 +188,18 @@
     select.control { appearance: none; }
     select.control option { background: var(--panel); }
     .inventory-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 18px; }
-    .vehicle-card { overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); transition: transform .18s ease, border-color .18s ease; }
-    .vehicle-card:hover { transform: translateY(-4px); border-color: rgba(214,255,79,.35); }
-    .vehicle-image-wrap { position: relative; aspect-ratio: 4 / 3; overflow: hidden; background: var(--panel-2); cursor: pointer; }
-    .vehicle-image { width: 100%; height: 100%; object-fit: cover; transition: transform .35s ease; }
-    .vehicle-card:hover .vehicle-image { transform: scale(1.025); }
+    .vehicle-card { position: relative; min-width: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel); }
+    @media (min-width: 981px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+      .vehicle-card { transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease; }
+      .vehicle-card:hover { z-index: 1; transform: translateY(-3px) scale(1.05); border-color: rgba(214,255,79,.45); box-shadow: 0 8px 22px rgba(0,0,0,.35); }
+    }
+    .vehicle-image-wrap { display: block; position: relative; aspect-ratio: 4 / 3; background: #08080a; cursor: pointer; }
+    .vehicle-image { display: block; width: 100%; height: 100%; object-fit: contain; }
     .vehicle-placeholder { display: grid; width: 100%; height: 100%; place-items: center; background: radial-gradient(circle at 72% 18%, rgba(214,255,79,.18), transparent 32%), linear-gradient(145deg, #29292e, #121215); color: var(--text); text-align: center; }
     .vehicle-placeholder::before { content: ""; position: absolute; inset: 18px; border: 1px solid rgba(255,255,255,.07); border-radius: 10px; }
     .vehicle-placeholder-inner { position: relative; z-index: 1; padding: 24px; }
     .vehicle-placeholder-mark { display: block; margin-bottom: 8px; color: rgba(255,255,255,.08); font-size: clamp(58px,8vw,94px); font-weight: 950; line-height: .9; letter-spacing: -.08em; }
     .vehicle-placeholder-name { color: var(--muted); font-size: 12px; font-weight: 850; letter-spacing: .1em; text-transform: uppercase; }
-    .vehicle-badge { position: absolute; left: 14px; top: 14px; border-radius: 999px; background: var(--accent); color: var(--ink); padding: 7px 11px; font-size: 10px; font-weight: 950; letter-spacing: .08em; text-transform: uppercase; }
-    .vehicle-preview-info { position: absolute; right: 0; bottom: 0; left: 0; z-index: 1; display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 3px 12px; align-items: end; padding: 56px 16px 16px; background: linear-gradient(transparent,rgba(8,8,10,.94)); }
-    .vehicle-preview-name { overflow: visible; font-size: 18px; font-weight: 900; line-height: 1.15; text-overflow: clip; white-space: normal; }
-    .vehicle-preview-meta { color: rgba(255,255,255,.76); font-size: 12px; font-weight: 750; }
-    .vehicle-preview-price { grid-column: 2; grid-row: 1 / 3; align-self: end; color: var(--accent); font-size: 21px; font-weight: 950; white-space: nowrap; }
-    .photo-count { position: absolute; z-index: 2; right: 14px; top: 14px; border: 1px solid var(--line); border-radius: 999px; background: rgba(11,11,13,.78); padding: 6px 10px; font-size: 11px; backdrop-filter: blur(10px); }
     .vehicle-body { padding: 20px; }
     .vehicle-title-row { display: flex; align-items: start; justify-content: space-between; gap: 16px; }
     .vehicle-title { margin-bottom: 5px; font-size: 21px; line-height: 1.15; }
@@ -342,10 +338,6 @@
       .hero-inventory-meta { font-size: 14px; }
       .hero-inventory-copy strong { grid-column: 1; grid-row: auto; font-size: 30px; line-height: 1.1; }
       .inventory-grid { grid-template-columns: repeat(2,1fr); }
-      .vehicle-preview-info { grid-template-columns: 1fr; gap: 6px; padding: 17px 18px 19px; border-top: 1px solid rgba(255,255,255,.12); background: rgba(8,8,10,.9); backdrop-filter: blur(12px); }
-      .vehicle-preview-name { font-size: 19px; line-height: 1.25; }
-      .vehicle-preview-meta { font-size: 13px; line-height: 1.3; }
-      .vehicle-preview-price { grid-column: 1; grid-row: auto; font-size: 26px; line-height: 1.1; }
       .filters { grid-template-columns: 1fr 1fr; }
       .contact-grid { grid-template-columns: 1fr; }
       .auction-panel { grid-template-columns: 1fr; gap: 32px; padding: 34px; }
@@ -382,10 +374,6 @@
       .inventory-grid, .process-grid, .seo-link-grid { grid-template-columns: 1fr; }
       .filters { grid-template-columns: 1fr 1fr; gap: 7px; padding: 8px; }
       .filters #search, .filters .button { grid-column: 1 / -1; }
-      .vehicle-preview-info { gap: 6px; padding: 17px 18px 19px; background: rgba(8,8,10,.95); }
-      .vehicle-preview-name { font-size: 19px; }
-      .vehicle-preview-meta { color: rgba(255,255,255,.88); font-size: 14px; }
-      .vehicle-preview-price { font-size: 27px; }
       .filters .button { width: 100%; min-height: 42px; }
       .contact-form { grid-template-columns: 1fr; padding: 22px; }
       .field-full, .contact-form .button, .form-note, .form-success { grid-column: auto; }
@@ -674,7 +662,7 @@
           ? `<img class="vehicle-image" src="${vehicle.images[0]}" alt="${vehicle.year} ${vehicle.make} ${vehicle.model}">`
           : `<div class="vehicle-placeholder"><div class="vehicle-placeholder-inner"><span class="vehicle-placeholder-mark">${vehicle.make.slice(0, 3).toUpperCase()}</span><span class="vehicle-placeholder-name">Photos coming soon</span></div></div>`;
         const href = listingUrl(vehicle.id);
-        card.innerHTML = `<a class="vehicle-image-wrap" href="${href}" data-details="${vehicle.id}">${media}<span class="vehicle-badge">${vehicle.badge}</span><span class="photo-count">${vehicle.images.length ? `${vehicle.images.length} photo${vehicle.images.length === 1 ? "" : "s"}` : "Details"}</span><span class="vehicle-preview-info"><span class="vehicle-preview-name">${vehicle.year} ${vehicle.make} ${vehicle.model}</span><span class="vehicle-preview-meta">${number(vehicle.miles)} miles</span><strong class="vehicle-preview-price">${money(vehicle.price)}</strong></span></a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">${vehicle.year} ${vehicle.make} ${vehicle.model}</h3><p class="vehicle-trim">${vehicle.trim}</p></div><strong class="vehicle-price">${money(vehicle.price)}</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>${vehicle.miles == null ? "Contact us" : `${number(vehicle.miles)} mi`}</strong></div><div class="spec"><span>Stock</span><strong>${vehicle.stock}</strong></div><div class="spec"><span>Body</span><strong>${vehicle.body}</strong></div></div><div class="card-actions"><a class="button button-ghost" href="${href}" data-details="${vehicle.id}">View Details</a><button class="button button-primary" type="button" data-inquire="${vehicle.id}">I'm Interested</button></div></div>`;
+        card.innerHTML = `<a class="vehicle-image-wrap" href="${href}" data-details="${vehicle.id}">${media}</a><div class="vehicle-body"><div class="vehicle-title-row"><div><h3 class="vehicle-title">${vehicle.year} ${vehicle.make} ${vehicle.model}</h3><p class="vehicle-trim">${vehicle.trim}</p></div><strong class="vehicle-price">${money(vehicle.price)}</strong></div><div class="vehicle-specs"><div class="spec"><span>Mileage</span><strong>${vehicle.miles == null ? "Contact us" : `${number(vehicle.miles)} mi`}</strong></div><div class="spec"><span>Stock</span><strong>${vehicle.stock}</strong></div><div class="spec"><span>Body</span><strong>${vehicle.body}</strong></div></div><div class="card-actions"><a class="button button-ghost" href="${href}" data-details="${vehicle.id}">View Details</a><button class="button button-primary" type="button" data-inquire="${vehicle.id}">I'm Interested</button></div></div>`;
         grid.appendChild(card);
       });
     }
